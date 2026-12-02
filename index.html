@@ -83,6 +83,7 @@ main{padding-top:56px;min-height:calc(100vh - 40px)}
 .ilha{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;background:#000;color:#fff;border-radius:999px;
   height:38px;min-width:132px;padding:0 16px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;
   box-shadow:0 10px 30px -8px rgba(0,0,0,.45);transition:all .5s cubic-bezier(.2,.9,.25,1.15);cursor:default;max-width:calc(100vw - 24px);overflow:hidden;white-space:nowrap}
+.ilha.repouso{justify-content:center}
 .ilha.larga{height:54px;padding:0 10px 0 18px;border-radius:28px}
 .ilha.aberta{height:auto;padding:14px 16px 14px 20px;border-radius:30px;white-space:normal;flex-wrap:wrap;width:min(560px,calc(100vw - 24px))}
 .ilha .pt{width:9px;height:9px;border-radius:50%;background:var(--rec);flex:none;animation:piscar 1.2s ease-in-out infinite}
@@ -280,6 +281,47 @@ dialog::backdrop{background:rgba(8,14,26,.35);-webkit-backdrop-filter:blur(6px);
 .zerar[hidden]{display:none}
 @media(max-width:600px){.relogio-box{align-items:flex-start}}
 
+/* perfil, documentos, pauta e perguntas */
+.av-foto{border-radius:50%;object-fit:cover;flex:none;display:block;box-shadow:0 0 0 2px #fff,0 4px 12px -4px rgba(15,35,66,.45)}
+.av-ini{border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(145deg,#2F5EA8,#0F2342);box-shadow:0 0 0 2px #fff}
+.perfil-chip{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;text-decoration:none;color:var(--ink);margin-top:auto}
+.perfil-chip:hover{background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.06))}
+.perfil-chip b{display:block;font-size:13.5px;line-height:1.2}.perfil-chip small{display:block;font-size:11.5px;color:var(--mut)}
+.perfil-chip[hidden],.perfil-topo[hidden]{display:none}
+.lado .perfil-chip + .pe{margin-top:0}
+.perfil-topo{display:none}
+.perfil{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.perfil-foto{position:relative;width:148px;height:148px;border-radius:50%;cursor:pointer;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#2F5EA8,#0F2342);color:#fff;font:700 48px/1 var(--fd);box-shadow:0 0 0 4px #fff,0 18px 40px -18px rgba(15,35,66,.6)}
+.perfil-foto img{width:100%;height:100%;object-fit:cover}
+.perfil-foto em{position:absolute;left:0;right:0;bottom:0;padding:8px 0 12px;text-align:center;font-size:12px;font-weight:600;line-height:1;font-family:inherit;font-style:normal;background:linear-gradient(transparent,rgba(10,20,40,.75));color:#fff}
+.equipe-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.eq-p{display:flex;align-items:center;gap:12px}.eq-p b{display:block}.eq-p small{display:block;color:var(--mut);font-size:12.5px}
+.quem-reg{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mut)}.quem-reg b{color:var(--ink)}
+.doc{border-top:1px solid var(--line);padding:14px 0 6px}.doc:first-of-type{border-top:0}
+.doc-cab{display:flex;align-items:center;gap:12px;margin-bottom:8px}.doc-cab b{display:block;overflow-wrap:anywhere}.doc-cab small{display:block;color:var(--mut);font-size:12px}
+.doc-ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:light-dark(#EAF0FA,rgba(255,255,255,.08));color:var(--navy);flex:none}.doc-ico svg{width:19px;height:19px}
+.doc-acoes{margin-left:auto;display:flex;gap:4px;flex:none}
+.doc-tit{font-size:16px;margin:4px 0 2px}
+.doc-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}
+.doc-nums div{padding:10px 12px;border-radius:12px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05));border:1px solid var(--line)}
+.doc-nums span{display:block;font-size:12px;color:var(--mut)}.doc-nums b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.doc-nums small{display:block;font-size:11.5px;color:var(--mut)}
+.doc-ul{margin:4px 0 0;padding-left:20px}.doc-ul li{margin:3px 0}
+.pauta{margin:8px 0 6px;padding-left:22px}.pauta li{margin:8px 0}.pauta p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.pauta .min{margin-left:8px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cont{display:grid;gap:10px}.cont-i{display:flex;gap:12px;align-items:flex-start}.cont-i p{margin:0}
+.cont-t{flex:none;min-width:104px;text-align:center;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:999px;background:light-dark(#EEF2F8,rgba(255,255,255,.08));text-transform:capitalize}
+.cont-t.cumprido{background:#E3F4EA;color:#1F7A45}.cont-t.nao-citado{background:#FCEAEA;color:#B42318}.cont-t.mudou,.cont-t.voltou{background:#FFF4E0;color:#93600F}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sugs .chip{cursor:pointer;font-size:13px}
+.fontes{margin-top:12px;display:grid;gap:8px}
+.fonte{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-decoration:none;color:inherit}.fonte a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.fonte svg{width:18px;height:18px;color:var(--navy);flex:none}.fonte b{display:block;font-size:14px}.fonte small{display:block;font-size:12px;color:var(--mut)}
+@media(max-width:900px){
+  .perfil-topo{display:block;position:fixed;top:12px;right:12px;z-index:40;border-radius:50%}
+  .perfil-topo[hidden]{display:none}
+  .lado .perfil-chip{display:none}
+}
+@media(max-width:600px){.perfil{grid-template-columns:1fr;justify-items:center;text-align:center}.perfil-campos{width:100%;text-align:left}.cont-i{flex-direction:column;gap:4px}}
+
 /* entrar e ajustes */
 .entrar{max-width:460px;margin:min(8vh,60px) auto 0}
 .entrar h1{margin:18px 0 6px}
@@ -327,6 +369,7 @@ details summary{cursor:pointer}
 </head>
 <body>
 <div class="ilha" id="ilha" role="status" aria-live="polite"></div>
+<a class="perfil-topo" id="perfilTopo" href="#perfil" aria-label="Seu perfil" hidden></a>
 <div class="app">
   <aside class="lado vidro" aria-label="Menu">
     <div class="marca-rf"><img src="data:image/png;base64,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" alt="Real Forte Consultoria"></div>
@@ -336,8 +379,10 @@ details summary{cursor:pointer}
     <a class="nav" href="#reunioes" data-nav="reunioes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M4 9h16M8 13h5M8 17h8"/></svg>Reuniões<span class="n" id="nReun"></span></a>
     <a class="nav" href="#nova" data-nav="nova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>Gravar</a>
     <a class="nav" href="#empresas" data-nav="empresas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21V7l6-3v17M10 21h10V10l-6-2"/><path d="M7 9v.01M7 13v.01M7 17v.01M14 13h2M14 17h2"/></svg>Empresas<span class="n" id="nEmp"></span></a>
+    <a class="nav" href="#perguntar" data-nav="perguntar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z"/><path d="M9.8 9.6a2.3 2.3 0 114 1.6c-.7.6-1.8 1-1.8 2.1M12 16.3v.01"/></svg>Perguntar</a>
     <a class="nav" href="#ajustes" data-nav="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Ajustes</a>
     <div class="sep"></div>
+    <a class="perfil-chip" id="perfilChip" href="#perfil" hidden></a>
     <div class="pe" id="pe"></div>
   </aside>
   <main id="tela" tabindex="-1"></main>
@@ -378,6 +423,7 @@ const duracaoTxt = (seg) => { const m = Math.round((seg || 0) / 60); if (m < 1) 
 function norm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9%]+/g, " ").replace(/\s+/g, " ").trim(); }
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 3200); }
 const ICO = {
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
   info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   alerta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/></svg>',
   mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -412,8 +458,8 @@ const ESCOPOS = { setor: "Um setor", empresa: "Empresa toda", comite: "Comitê /
 const CORES_MOMENTO = ["#0F2342", "#2F5EA8", "#7FA3E0", "#1C3A69", "#A9B9D3", "#3E6DB5", "#596B8A", "#C9D4E5"];
 
 /* ---------- estado ---------- */
-const COLECOES = ["empresas", "setores", "pessoas", "reunioes"];
-const S = { empresas: [], setores: [], pessoas: [], reunioes: [], recebidos: new Set(), carregado: false, modo: "carregando", erro: "", usuario: "" };
+const COLECOES = ["empresas", "setores", "pessoas", "reunioes", "documentos", "perfis"];
+const S = { empresas: [], setores: [], pessoas: [], reunioes: [], documentos: [], perfis: [], recebidos: new Set(), carregado: false, modo: "carregando", erro: "", usuario: "" };
 const LOCAL_TRANSC = {};            // transcrições enquanto o banco não abriu
 const TRANSC_CACHE = {};            // transcrições já lidas nesta sessão
 let db = null, ia = null, baixador = null, quem = null;
@@ -698,7 +744,7 @@ function iniciar() {
   window.addEventListener("beforeinstallprompt", (ev) => { ev.preventDefault(); PEDIDO_INSTALAR = ev; if (rota().v === "ajustes") render(); });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   baixador = baixadorLocal;
-  quem = { id: async () => AJ.ler("nome", "") };
+  quem = { id: async () => meuPerfil().nome || AJ.ler("nome", "") || S.usuario };
   DIT.obj = ditadoDoNavegador(); if (DIT.obj) ligarDitado(DIT.obj);
   montarIA();
   const cfg = configNuvem();
@@ -805,7 +851,7 @@ function pintarIlha() {
     el.innerHTML = `<span class="ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><span>Análise pronta</span><small>${esc((reuniao(pronto.id) || {}).titulo || "")}</small></span><button class="ib lar" data-ilha="ver" data-id="${esc(pronto.id)}">Ver</button>`;
     return;
   }
-  el.className = "ilha";
+  el.className = "ilha repouso";
   el.innerHTML = `<span class="pt calmo" style="background:${S.modo === "nuvem" ? "#34C759" : "#8E8E93"}"></span><span>Quórum</span>`;
 }
 function ultimasPalavras() { const t = (FORM && FORM.transcricao) || ""; return t.length > 160 ? "…" + t.slice(-160) : t || "Fale normalmente. O texto vai aparecendo."; }
@@ -829,13 +875,15 @@ function rota() {
   if (h === "empresas") return { v: "empresas" };
   if ((m = h.match(/^e-(.+)$/))) return { v: "empresa", id: m[1] };
   if (h === "ajustes") return { v: "ajustes" };
+  if (h === "perguntar") return { v: "perguntar" };
+  if (h === "perfil") return { v: "perfil" };
   return { v: "reunioes" };
 }
 function render() {
   // guarda o foco e a posição do cursor para redesenhar sem atrapalhar quem está digitando
   const at = document.activeElement, focoId = at && at.id && $("#tela").contains(at) ? at.id : "", sel = focoId && "selectionStart" in at ? [at.selectionStart, at.selectionEnd] : null;
   const R = rota();
-  $$(".nav").forEach((n) => n.classList.toggle("ativo", n.dataset.nav === (R.v === "editar" ? "nova" : R.v === "reuniao" ? "reunioes" : R.v === "empresa" ? "empresas" : R.v)));
+  $$(".nav").forEach((n) => n.classList.toggle("ativo", n.dataset.nav === (R.v === "editar" ? "nova" : R.v === "reuniao" ? "reunioes" : R.v === "empresa" ? "empresas" : R.v === "perfil" ? "ajustes" : R.v)));
   $("#nReun").textContent = S.reunioes.length || ""; $("#nEmp").textContent = S.empresas.length || "";
   $("#pe").innerHTML = S.modo === "nuvem" ? (S.usuario ? "<b>Nuvem da equipe.</b> " + esc(S.usuario) + ". Os sócios veem as mesmas reuniões." : "<b>Nuvem da equipe.</b> Entre com seu e-mail.")
     : S.modo === "local" ? "<b>Guardado neste aparelho.</b> Para dividir com os sócios, ligue a nuvem em Ajustes." : S.modo === "semrede" ? "<b>Sem internet</b> para abrir a nuvem." : "Abrindo…";
@@ -848,11 +896,13 @@ function render() {
   else if (R.v === "reuniao") html = telaReuniao(R);
   else if (R.v === "empresas") html = telaEmpresas();
   else if (R.v === "empresa") html = telaEmpresa(R.id);
+  else if (R.v === "perguntar") html = telaPerguntar();
+  else if (R.v === "perfil") html = telaPerfil();
   else html = telaReunioes();
   if (S.erro && R.v !== "ajustes") html = `<div class="aviso">${ICO.alerta}<div>${S.erro === "permission-denied" ? "Este e-mail não tem acesso à nuvem da equipe. Peça para incluírem o seu e-mail nas regras do Firebase." : "Não deu para ler os dados (" + esc(S.erro) + "). Recarregue a página."}</div></div>` + html;
   $("#tela").innerHTML = html;
   if (focoId) { const el = document.getElementById(focoId); if (el) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (_) {} } }
-  pintarGravador(); pintarIlha(); depoisDeDesenhar(R);
+  pintarGravador(); pintarIlha(); pintarChipPerfil(); depoisDeDesenhar(R);
 }
 
 /* ---------- tela: lista de reuniões ---------- */
@@ -968,6 +1018,7 @@ function telaReuniao(R) {
   const onde = [e ? e.nome : "", r.escopo === "empresa" ? "Empresa toda" : (r.setorIds || []).map((id) => (setor(id) || {}).nome).filter(Boolean).join(", "), ESCOPOS[r.escopo] && r.escopo !== "setor" ? ESCOPOS[r.escopo] : ""].filter(Boolean);
   const cab = `<header class="cab"><div><p class="olho">${esc(onde.join(" · "))}</p><h1>${esc(r.titulo || "Reunião sem título")}</h1>
       <p class="sub">${dataLonga(r.data)}${r.duracaoSeg ? " · " + duracaoTxt(r.duracaoSeg) + " gravados" : ""}${r.palavras ? " · " + plural(r.palavras, "palavra", "palavras") : ""}</p>
+      ${r.criadoPor ? `<p class="quem-reg">${avatar(perfilPorNome(r.criadoPor) || { nome: r.criadoPor }, 26)}<span>Registrada por <b>${esc(r.criadoPor)}</b></span></p>` : ""}
       <div class="participantes">${(r.participantes || []).map((p) => `<span class="chip ${p.lado === "rf" ? "rf" : ""}"><span class="av">${esc(iniciais(p.nome))}</span><span>${esc(p.nome)}${p.cargo ? ` <small>· ${esc(p.cargo)}</small>` : ""}</span></span>`).join("")}</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="bt" href="#editar-${esc(r.id)}">${ICO.editar}Editar</a>
       ${an && an.ativo ? `<button class="bt" data-acao="pararAnalise" data-id="${esc(r.id)}">Parar análise</button>` : `<button class="bt acc" data-acao="analisar" data-id="${esc(r.id)}">${ICO.ia}${r.analise ? "Analisar de novo" : "Analisar"}</button>`}</div></header>`;
@@ -1014,6 +1065,7 @@ function telaInteligencia(r) {
   html.push(`<section class="vidro cartao"><p class="olho">Resumo executivo</p><p class="manchete">${esc(Si.manchete || Pa.tema_central || "")}</p><p class="resumo">${esc(Si.resumo_executivo || "")}</p>
     ${(Si.mensagens_chave || []).length ? `<div class="chaves">${Si.mensagens_chave.slice(0, 3).map((m, i) => `<div class="chave"><b>MENSAGEM ${i + 1}</b>${esc(m)}</div>`).join("")}</div>` : ""}
     ${Si.recomendacao ? `<div class="aviso info" style="margin-top:16px">${ICO.ia}<div><b>Leitura para a Real Forte:</b> ${esc(Si.recomendacao)}</div></div>` : ""}</section>`);
+  if ((Si.continuidade || []).length) html.push(sec("Desde as reuniões anteriores", "Comparação com o que foi combinado e dito antes com esta empresa.", `<div class="cont">${Si.continuidade.map((c) => `<div class="cont-i"><span class="cont-t ${esc(norm(c.situacao).replace(/ /g, "-"))}">${esc(c.situacao || "—")}</span><p>${esc(c.texto)}</p></div>`).join("")}</div>`));
   html.push(`<div class="kpis">${kpis.map(([a, b, c]) => `<div class="kpi vidro"><span>${a}</span><b>${b}</b>${c ? `<small>${esc(c)}</small>` : ""}</div>`).join("")}</div>`);
   html.push(sec("Linha do tempo da conversa", "Da abertura ao encerramento, no tamanho que cada parte ocupou na conversa.", momentos.length ? `<div class="tempo-linha">${momentos.map((m, i) => `<i title="${esc(m.titulo)}" style="width:${(m.peso * 100).toFixed(1)}%;background:${CORES_MOMENTO[i % CORES_MOMENTO.length]}"></i>`).join("")}</div>
     <div class="momentos">${momentos.map((m, i) => `<div class="momento"><span class="num" style="background:${CORES_MOMENTO[i % CORES_MOMENTO.length]}">${i + 1}</span><div><h3>${esc(m.titulo)} <span class="meta">· ${Math.round(m.peso * 100)}%</span></h3><p>${esc(m.resumo)}</p></div></div>`).join("")}</div>` : ""));
@@ -1041,7 +1093,7 @@ EMPRESA: ${e.nome || "não informada"}${e.segmento ? " (" + e.segmento + ")" : "
 CONVERSA COM: ${ESCOPOS[r.escopo] || "—"}${(r.setorIds || []).length ? " — " + r.setorIds.map((id) => (setor(id) || {}).nome).filter(Boolean).join(", ") : ""}
 OBJETIVO/PAUTA: ${r.objetivo || "não informado"}
 PARTICIPANTES (cargos informados pela consultoria):
-${ps}`;
+${ps}${memoriaDaEmpresa(r)}`;
 }
 const REGRAS = `REGRAS (obrigatórias):
 - Use SOMENTE o que está na TRANSCRIÇÃO. Não invente nomes, cargos, números, prazos, valores ou fatos.
@@ -1072,8 +1124,9 @@ Sua tarefa:
 1) Escrever o resumo executivo da reunião para um sócio da consultoria que não estava na sala: direto, sem enfeite, com o que importa.
 2) Apontar em "repetidos" os códigos de itens que repetem a mesma ideia de outro item (mantenha o mais completo; liste só o que deve sair).
 3) Dizer o que a consultoria deveria fazer a seguir, com base só no que foi dito.
+4) Se houver REUNIÕES ANTERIORES no contexto, preencher "continuidade": o que foi cumprido do que tinha sido combinado, o que não foi citado, que número mudou e o que voltou a aparecer. Sem reuniões anteriores, devolva a lista vazia.
 Não invente nada que não esteja nos achados ou na transcrição.
-{"manchete":"até 16 palavras: o que esta reunião significa","resumo_executivo":"4 a 6 frases","mensagens_chave":["3 mensagens, até 22 palavras cada"],"recomendacao":"2 a 3 frases","repetidos":["códigos"]}
+{"manchete":"até 16 palavras: o que esta reunião significa","resumo_executivo":"4 a 6 frases","mensagens_chave":["3 mensagens, até 22 palavras cada"],"recomendacao":"2 a 3 frases","repetidos":["códigos"],"continuidade":[{"situacao":"cumprido|em andamento|nao citado|mudou|voltou","texto":"até 30 palavras"}]}
 Responda só com JSON válido.
 
 ${contextoDaReuniao(r)}
@@ -1165,7 +1218,8 @@ async function analisar(id) {
     const acoes = limpo.passos.acoes;
     const A = {
       em: new Date().toISOString(), resultados: limpo, descartados: cont.n,
-      sintese: { manchete: String(sintese.manchete || ""), resumo_executivo: String(sintese.resumo_executivo || ""), mensagens_chave: (Array.isArray(sintese.mensagens_chave) ? sintese.mensagens_chave : []).map(String).slice(0, 3), recomendacao: String(sintese.recomendacao || "") },
+      sintese: { manchete: String(sintese.manchete || ""), resumo_executivo: String(sintese.resumo_executivo || ""), mensagens_chave: (Array.isArray(sintese.mensagens_chave) ? sintese.mensagens_chave : []).map(String).slice(0, 3), recomendacao: String(sintese.recomendacao || ""),
+        continuidade: reunioesAnteriores(r).length ? (Array.isArray(sintese.continuidade) ? sintese.continuidade : []).filter((c) => c && c.texto).slice(0, 8).map((c) => ({ situacao: String(c.situacao || ""), texto: String(c.texto) })) : [] },
       linhaDoTempo: linhaDoTempo(limpo.panorama.momentos, tn),
       estatisticas: { acoesComDono: acoes.filter((x) => String(x.responsavel || "").trim()).length, acoesComPrazo: acoes.filter((x) => String(x.prazo || "").trim()).length, riscosAltos: limpo.riscos.riscos.filter((x) => x.gravidade === "alta").length }
     };
@@ -1274,6 +1328,7 @@ function relatorioHTML(r) {
     <section class="rel-sec" style="margin-top:0"><p class="rel-et">Resumo executivo</p>${Si.manchete ? `<p class="rel-manch">${esc(Si.manchete)}</p>` : ""}<p class="rel-res">${esc(Si.resumo_executivo || Pa.tema_central || "")}</p>
       ${(Si.mensagens_chave || []).length ? `<div class="rel-msgs">${Si.mensagens_chave.map((m) => `<div class="rel-msg">${esc(m)}</div>`).join("")}</div>` : ""}
       <div class="rel-kpis">${kp.map(([a, b]) => `<div class="rel-kpi"><span>${a}</span><b>${esc(b)}</b></div>`).join("")}</div></section>
+    ${(Si.continuidade || []).length ? sec("Acompanhamento", "Desde as reuniões anteriores", Si.continuidade.map((c) => `<div class="rel-it"><b>${esc(c.situacao ? c.situacao.charAt(0).toUpperCase() + c.situacao.slice(1) : "")}</b><p>${esc(c.texto)}</p></div>`).join("")) : ""}
     ${sec("Como a conversa andou", "Linha do tempo", tl.length ? `<div class="rel-tl">${tl.map((m, i) => `<i style="width:${(m.peso * 100).toFixed(1)}%;background:${CORES_MOMENTO[i % CORES_MOMENTO.length]}"></i>`).join("")}</div>${tl.map((m, i) => `<div class="rel-mom"><span class="n" style="background:${CORES_MOMENTO[i % CORES_MOMENTO.length]}">${i + 1}</span><div><b>${esc(m.titulo)}</b><p>${esc(m.resumo)}</p></div><span class="pct">${Math.round(m.peso * 100)}%</span></div>`).join("")}` : "")}
     ${sec("Diagnóstico", "O que está acontecendo", (St.situacoes || []).length || St.contexto ? `${St.contexto ? `<p class="rel-res" style="margin-bottom:8px">${esc(St.contexto)}</p>` : ""}${(St.situacoes || []).map((x) => `<div class="rel-it"><b>${esc(x.titulo)}</b><p>${esc(x.descricao)}${x.causa_apontada ? " <i>Causa apontada:</i> " + esc(x.causa_apontada) : ""}${x.impacto ? " <i>Impacto:</i> " + esc(x.impacto) : ""}</p>${q(x.trecho)}</div>`).join("")}` : "")}
     <section class="rel-sec"><p class="rel-et">Indicadores da reunião</p><h2>Clareza e atenção</h2><div class="rel-graf">
@@ -1331,6 +1386,10 @@ function telaEmpresa(id) {
   const rs = reunioesOrd().filter((r) => r.empresaId === id);
   return `<header class="cab"><div><p class="olho"><a href="#empresas" style="color:inherit;text-decoration:none">Empresas</a></p><h1>${esc(e.nome)}</h1><p class="sub">${esc([e.segmento, e.cidade].filter(Boolean).join(" · "))}</p></div>
     <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt" data-acao="editarEmpresa" data-id="${esc(id)}">${ICO.editar}Editar</button><a class="bt acc" href="#nova" data-acao="gravarNaEmpresa" data-id="${esc(id)}"><span class="btn-nova ponto" style="all:unset;width:9px;height:9px;border-radius:50%;background:#fff"></span>Nova reunião</a></span></header>
+    ${cartaoPauta(e)}
+    <section class="vidro cartao"><div class="cartao-cab"><div><h2>Documentos e planilhas</h2><p>Mande uma planilha ou texto da empresa (vendas, estoque, DRE, folha…). A IA lê, explica o que está acontecendo e usa isso nas próximas análises.</p></div>
+      <label class="bt peq">${ICO.subir}Enviar arquivo<input type="file" id="docArq" data-id="${esc(id)}" accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.md,.json" hidden></label></div>
+      ${documentosDa(id).map(cartaoDocumento).join("") || '<p class="meta">Nenhum documento ainda. Planilhas (.xlsx, .xls, .csv) e textos (.txt) funcionam.</p>'}</section>
     <section class="vidro cartao"><div class="cartao-cab"><div><h2>Setores</h2><p>Áreas da empresa que participam das conversas.</p></div><button class="bt peq" data-acao="novoSetorEmp" data-id="${esc(id)}">${ICO.mais}Setor</button></div>
       ${setoresDa(id).map((s) => `<div class="setor-l"><span><b>${esc(s.nome)}</b>${s.responsavel ? `<div class="meta">Responsável: ${esc(s.responsavel)}</div>` : ""}</span><span><button class="bt peq fant" data-acao="editarSetor" data-id="${esc(s.id)}" aria-label="Editar ${esc(s.nome)}">${ICO.editar}</button></span></div>`).join("") || '<p class="meta">Nenhum setor ainda.</p>'}</section>
     <section class="vidro cartao"><div class="cartao-cab"><div><h2>Reuniões</h2></div></div><div class="lista">${rs.map(itemReuniao).join("") || '<p class="meta">Nenhuma reunião com esta empresa ainda.</p>'}</div></section>`;
@@ -1375,6 +1434,286 @@ function dialogoPessoa(p, empresaId) {
   p ? `<button type="button" class="bt fant perigo" style="margin-right:auto" data-x="apagarPessoa">${ICO.lixo}Excluir</button>` : "");
   if (p) $("[data-x=apagarPessoa]", dlg).addEventListener("click", async () => { await apagar("pessoas", p.id); dlg.close(); toast("Pessoa excluída."); });
 }
+/* =====================================================================================
+   PERFIL — nome, cargo e foto de quem usa (fica na nuvem, coleção "perfis")
+   ===================================================================================== */
+function chavePerfil() { return String(S.usuario || "este-aparelho").toLowerCase().replace(/[^a-z0-9]+/g, "_"); }
+function meuPerfil() { return S.perfis.find((p) => p.id === chavePerfil()) || { nome: AJ.ler("nome", ""), cargo: "", foto: "" }; }
+function perfilPorNome(nome) { const n = norm(nome); return n ? S.perfis.find((p) => norm(p.nome) === n) : null; }
+function avatar(p, tam) {
+  const t = tam || 36, nome = (p && p.nome) || S.usuario || "?";
+  return p && p.foto ? `<img class="av-foto" src="${esc(p.foto)}" alt="" style="width:${t}px;height:${t}px">`
+    : `<span class="av-ini" style="width:${t}px;height:${t}px;font-size:${Math.round(t * .38)}px">${esc(iniciais(nome))}</span>`;
+}
+// Recorta a foto no quadrado do meio e reduz para 320 px (fica leve para a nuvem)
+function reduzirFoto(arq) {
+  return new Promise((ok, falha) => {
+    if (!/^image\//.test(arq.type || "")) { falha(new Error("Escolha uma imagem (JPG ou PNG).")); return; }
+    const url = URL.createObjectURL(arq), img = new Image();
+    img.onload = () => { const L = 320, c = document.createElement("canvas"), lado = Math.min(img.naturalWidth, img.naturalHeight);
+      c.width = L; c.height = L; c.getContext("2d").drawImage(img, (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado, 0, 0, L, L);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.85)); };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(new Error("Não deu para abrir essa imagem.")); };
+    img.src = url;
+  });
+}
+let FOTO_NOVA = null;   // foto escolhida e ainda não salva
+const PERF_RASC = {};    // o que a pessoa já digitou no perfil (a tela redesenha quando chegam dados da nuvem)
+function telaPerfil() {
+  const p = meuPerfil(), foto = FOTO_NOVA != null ? FOTO_NOVA : p.foto, outros = S.perfis.filter((x) => x.id !== chavePerfil() && x.nome);
+  return `<header class="cab"><div><p class="olho">Quórum</p><h1>Seu perfil</h1><p class="sub">Seu nome e sua foto aparecem nas reuniões que você registrar.</p></div></header>
+  <section class="vidro cartao perfil">
+    <label class="perfil-foto" title="Trocar a foto">${foto ? `<img src="${esc(foto)}" alt="Sua foto">` : `<span>${esc(iniciais(p.nome || S.usuario))}</span>`}
+      <em>${foto ? "Trocar foto" : "Pôr foto"}</em><input type="file" id="perfilArq" accept="image/*" hidden></label>
+    <div class="perfil-campos">
+      <div class="campos" style="grid-template-columns:1fr"><label class="campo">Nome<input type="text" id="perNome" value="${esc(PERF_RASC.nome != null ? PERF_RASC.nome : p.nome || "")}" placeholder="Ex.: Wanderley Dadalto"></label>
+        <label class="campo">Cargo<input type="text" id="perCargo" value="${esc(PERF_RASC.cargo != null ? PERF_RASC.cargo : p.cargo || "")}" placeholder="Ex.: Sócio-diretor"></label></div>
+      <p class="meta" style="margin:10px 0">${S.usuario ? "Conta: " + esc(S.usuario) : "Usando só neste aparelho."}</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt prim" data-acao="salvarPerfil">Salvar perfil</button>${foto ? `<button class="bt fant" data-acao="tirarFoto">Tirar foto</button>` : ""}
+        ${S.modo === "nuvem" && S.usuario ? `<button class="bt fant perigo" data-acao="sair" style="margin-left:auto">Sair da conta</button>` : ""}</p>
+    </div></section>
+  ${outros.length ? `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Equipe</h2><p>Quem já montou o perfil no Quórum.</p></div></div>
+    <div class="equipe-l">${outros.map((x) => `<div class="eq-p">${avatar(x, 44)}<div><b>${esc(x.nome)}</b><small>${esc(x.cargo || "")}</small></div></div>`).join("")}</div></section>` : ""}`;
+}
+async function salvarPerfil() {
+  const nome = $("#perNome").value.trim(), cargo = $("#perCargo").value.trim(), atual = meuPerfil();
+  if (!nome) { toast("Escreva seu nome."); return; }
+  const dados = { nome, cargo, foto: FOTO_NOVA != null ? FOTO_NOVA : atual.foto || "", email: S.usuario || "", atualizadoEm: new Date().toISOString() };
+  try { await gravar("perfis", chavePerfil(), dados); AJ.gravar("nome", nome); FOTO_NOVA = null; delete PERF_RASC.nome; delete PERF_RASC.cargo; toast("Perfil salvo."); render(); }
+  catch (_) { toast("Não deu para salvar o perfil."); }
+}
+function pintarChipPerfil() {
+  const p = meuPerfil(), logado = S.modo === "local" || !!S.usuario;
+  const html = logado ? `${avatar(p, 34)}<span><b>${esc(p.nome || "Montar perfil")}</b><small>${esc(p.cargo || (p.nome ? "Ver perfil" : "Nome e foto"))}</small></span>` : "";
+  const c = $("#perfilChip"); if (c) { c.innerHTML = html; c.hidden = !logado; }
+  const m = $("#perfilTopo"); if (m) { m.innerHTML = logado ? avatar(p, 38) : ""; m.hidden = !logado; }
+}
+
+/* =====================================================================================
+   DOCUMENTOS DA EMPRESA — a pessoa manda uma planilha ou texto e a IA lê
+   Guardado em "documentos" (dados e leitura) e "doctexto/{id}" (o texto do arquivo)
+   ===================================================================================== */
+const DOC_TEXTO_MAX = 300000;   // caracteres guardados do arquivo
+const DOC_IA_MAX = 150000;      // caracteres enviados à IA (o resto é avisado como cortado)
+const XLSX_URL = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+const DOC_LENDO = {};           // documentos sendo lidos pela IA agora
+const documentosDa = (id) => S.documentos.filter((d) => d.empresaId === id).sort((a, b) => String(b.enviadoEm || "").localeCompare(String(a.enviadoEm || "")));
+async function textoDoArquivo(arq) {
+  const nome = arq.name.toLowerCase();
+  if (/\.(xlsx|xlsm|xls|ods)$/.test(nome)) {
+    if (!window.XLSX) await carregarScript(XLSX_URL);
+    const wb = XLSX.read(await arq.arrayBuffer(), { type: "array", cellDates: true });
+    return wb.SheetNames.map((n) => "### Aba: " + n + "\n" + XLSX.utils.sheet_to_csv(wb.Sheets[n], { blankrows: false })).join("\n\n");
+  }
+  if (/\.(csv|tsv|txt|md|json)$/.test(nome) || /^text\//.test(arq.type || "")) return await arq.text();
+  throw new Error("Esse tipo de arquivo ainda não dá para ler. Use planilha (.xlsx, .xls, .csv) ou texto (.txt).");
+}
+async function enviarDocumento(empresaId, arq) {
+  if (!db) { toast("Entre na nuvem antes de enviar documentos."); return; }
+  let texto;
+  try { toast("Lendo o arquivo…"); texto = String(await textoDoArquivo(arq) || "").trim(); }
+  catch (x) { toast(x && x.message && !/sem rede/.test(x.message) ? x.message : "Não deu para abrir o arquivo (sem internet para carregar o leitor de planilhas?)."); return; }
+  if (texto.length < 20) { toast("O arquivo está vazio ou não tem texto legível."); return; }
+  const id = uid("d"), cortado = texto.length > DOC_TEXTO_MAX;
+  try {
+    await db.doc("doctexto/" + id).set({ texto: texto.slice(0, DOC_TEXTO_MAX) });
+    var novoDoc = { empresaId, nome: arq.name, tamanho: texto.length, cortado, enviadoEm: new Date().toISOString(), enviadoPor: meuPerfil().nome || S.usuario || "", leitura: null };
+    await gravar("documentos", id, novoDoc);
+  } catch (_) { toast("Não deu para guardar o arquivo."); return; }
+  analisarDocumento(id, Object.assign({ id }, novoDoc));
+}
+async function textoDoDocumento(id) { try { const d = await db.doc("doctexto/" + id).get(); return d && d.exists ? String((d.data() || {}).texto || "") : ""; } catch (_) { return ""; } }
+async function analisarDocumento(id, recemEnviado) {
+  const d = S.documentos.find((x) => x.id === id) || recemEnviado; if (!d || DOC_LENDO[id]) return;
+  if (!ia) { toast("Falta a chave da IA. Cadastre em Ajustes."); return; }
+  const texto = await textoDoDocumento(id); if (!texto) { toast("Não achei o texto desse arquivo."); return; }
+  const e = empresa(d.empresaId) || {};
+  DOC_LENDO[id] = true; agendar();
+  const prompt = `Você é analista da Real Forte Consultoria. A empresa ${e.nome || ""}${e.segmento ? " (" + e.segmento + ")" : ""} mandou o arquivo "${d.nome}". Leia e explique para um sócio da consultoria o que está acontecendo.
+REGRAS: use só o que está no arquivo; copie os números exatamente como aparecem; se o arquivo não permite concluir algo, diga em "limites"; não invente causa que o arquivo não mostra.
+Responda só com JSON válido:
+{"titulo":"até 10 palavras","o_que_e":"do que trata o arquivo, 1 frase","leitura":"4 a 6 frases: o que está acontecendo","numeros":[{"rotulo":"o que é","valor":"como está no arquivo","observacao":"curta"}],"alertas":[{"titulo":"curto","detalhe":"1 frase","gravidade":"alta|media|baixa"}],"tendencias":["até 4, só se o arquivo tiver períodos para comparar"],"perguntas_para_o_cliente":["até 5"],"limites":"o que o arquivo não permite concluir"}
+${texto.length > DOC_IA_MAX ? "ATENÇÃO: o arquivo foi cortado; você está vendo só o começo.\n" : ""}
+ARQUIVO:
+"""
+${texto.slice(0, DOC_IA_MAX)}
+"""`;
+  try {
+    const v = await ia.json(prompt, { modelTier: "complex" }) || {};
+    const arr = (x) => (Array.isArray(x) ? x : []);
+    const leitura = { em: new Date().toISOString(), titulo: String(v.titulo || ""), o_que_e: String(v.o_que_e || ""), leitura: String(v.leitura || ""),
+      numeros: arr(v.numeros).filter((n) => n && n.rotulo).slice(0, 12).map((n) => ({ rotulo: String(n.rotulo), valor: String(n.valor || ""), observacao: String(n.observacao || "") })),
+      alertas: arr(v.alertas).filter((a) => a && a.titulo).slice(0, 8).map((a) => ({ titulo: String(a.titulo), detalhe: String(a.detalhe || ""), gravidade: ["alta", "media", "baixa"].includes(a.gravidade) ? a.gravidade : "media" })),
+      tendencias: arr(v.tendencias).map(String).slice(0, 4), perguntas: arr(v.perguntas_para_o_cliente).map(String).slice(0, 5), limites: String(v.limites || "") };
+    const atual = S.documentos.find((x) => x.id === id) || d;
+    await gravar("documentos", id, Object.assign({}, atual, { leitura }));
+    toast("Leitura do arquivo pronta.");
+  } catch (x) { toast(msgErroIA(x)); }
+  finally { delete DOC_LENDO[id]; agendar(); }
+}
+function cartaoDocumento(d) {
+  const L = d.leitura, lendo = DOC_LENDO[d.id];
+  const cab = `<div class="doc-cab"><span class="doc-ico">${ICO.doc}</span><div><b>${esc(d.nome)}</b><small>${dataBR(String(d.enviadoEm || "").slice(0, 10))}${d.enviadoPor ? " · " + esc(d.enviadoPor) : ""}${d.cortado ? " · arquivo grande, só o começo foi lido" : ""}</small></div>
+    <span class="doc-acoes">${lendo ? "" : `<button class="bt peq fant" data-acao="lerDoc" data-id="${esc(d.id)}">${L ? "Ler de novo" : "Ler"}</button>`}<button class="bt peq fant perigo" data-acao="apagarDoc" data-id="${esc(d.id)}" aria-label="Excluir ${esc(d.nome)}">${ICO.lixo}</button></span></div>`;
+  if (lendo) return `<div class="doc">${cab}<p class="meta"><span class="spin" style="display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px"></span>A IA está lendo o arquivo…</p></div>`;
+  if (!L) return `<div class="doc">${cab}<p class="meta">Ainda não lido. Toque em Ler.</p></div>`;
+  return `<div class="doc">${cab}
+    ${L.titulo ? `<h3 class="doc-tit">${esc(L.titulo)}</h3>` : ""}${L.o_que_e ? `<p class="meta" style="margin:0 0 6px">${esc(L.o_que_e)}</p>` : ""}<p>${esc(L.leitura)}</p>
+    ${L.numeros.length ? `<div class="doc-nums">${L.numeros.map((n) => `<div><span>${esc(n.rotulo)}</span><b>${esc(n.valor)}</b>${n.observacao ? `<small>${esc(n.observacao)}</small>` : ""}</div>`).join("")}</div>` : ""}
+    ${L.alertas.length ? `<div class="itens" style="margin-top:10px">${L.alertas.map((a) => `<div class="it"><div class="it-cab"><h3>${esc(a.titulo)}</h3><span class="prio ${esc(a.gravidade)}">${{ alta: "Alta", media: "Média", baixa: "Baixa" }[a.gravidade]}</span></div><p>${esc(a.detalhe)}</p></div>`).join("")}</div>` : ""}
+    ${L.tendencias.length ? `<p style="margin-top:10px"><span class="rot">Tendências:</span> ${L.tendencias.map(esc).join(" · ")}</p>` : ""}
+    ${L.perguntas.length ? `<p style="margin-top:8px"><span class="rot">Perguntar ao cliente:</span></p><ul class="doc-ul">${L.perguntas.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>` : ""}
+    ${L.limites ? `<p class="meta" style="margin-top:8px">O arquivo não permite concluir: ${esc(L.limites)}</p>` : ""}</div>`;
+}
+
+/* =====================================================================================
+   MEMÓRIA DA EMPRESA — o que os analistas recebem das reuniões anteriores e dos documentos
+   ===================================================================================== */
+function reunioesAnteriores(r, max) {
+  const chave = (x) => String(x.data || "") + String(x.criadoEm || "");
+  return S.reunioes.filter((x) => x.empresaId === r.empresaId && x.id !== r.id && x.analise && chave(x) < chave(r)).sort((a, b) => chave(b).localeCompare(chave(a))).slice(0, max || 4);
+}
+function resumoDeReuniao(x) {
+  const R = (x.analise || {}).resultados || {}, Si = (x.analise || {}).sintese || {};
+  const L = (o, k) => ((o || {})[k] || []);
+  return [`• ${dataBR(x.data)} — ${x.titulo || "reunião"}${Si.manchete ? ": " + Si.manchete : ""}`,
+    L(R.decisoes, "decisoes").length ? "  Decisões: " + L(R.decisoes, "decisoes").map((d) => d.decisao).join("; ") : "",
+    L(R.passos, "acoes").length ? "  Ações combinadas: " + L(R.passos, "acoes").map((a) => a.acao + (a.responsavel ? " (" + a.responsavel + ")" : "") + (a.prazo ? " até " + a.prazo : "")).join("; ") : "",
+    L(R.decisoes, "pendentes").length ? "  Pendências: " + L(R.decisoes, "pendentes").map((p) => p.tema).join("; ") : "",
+    L(R.numeros, "numeros").length ? "  Números: " + L(R.numeros, "numeros").slice(0, 10).map((n) => n.o_que_e + " = " + n.valor + (n.unidade ? " " + n.unidade : "")).join("; ") : ""
+  ].filter(Boolean).join("\n");
+}
+function levantamentoDaEmpresa(empresaId, max) {
+  return documentosDa(empresaId).filter((d) => d.leitura).slice(0, max || 5).map((d) => `• Arquivo "${d.nome}" (${dataBR(String(d.enviadoEm || "").slice(0, 10))}): ${d.leitura.leitura}${d.leitura.alertas.length ? " Alertas: " + d.leitura.alertas.map((a) => a.titulo).join("; ") + "." : ""}`).join("\n");
+}
+function memoriaDaEmpresa(r) {
+  const docs = levantamentoDaEmpresa(r.empresaId), ant = reunioesAnteriores(r).map(resumoDeReuniao).join("\n");
+  return (docs ? `\nLEVANTAMENTO DA EMPRESA (leitura dos documentos enviados — use como contexto; NUNCA cite como trecho):\n${docs.slice(0, 5000)}` : "")
+    + (ant ? `\nREUNIÕES ANTERIORES COM ESTA EMPRESA (mais recentes primeiro — contexto; NUNCA cite como trecho):\n${ant.slice(0, 7000)}` : "");
+}
+
+/* =====================================================================================
+   PAUTA DA PRÓXIMA REUNIÃO
+   ===================================================================================== */
+const PAUTA_FAZENDO = {};
+async function prepararPauta(empresaId) {
+  const e = empresa(empresaId); if (!e || PAUTA_FAZENDO[empresaId]) return;
+  if (!ia) { toast("Falta a chave da IA. Cadastre em Ajustes."); return; }
+  const ant = S.reunioes.filter((x) => x.empresaId === empresaId && x.analise).sort((a, b) => String(b.data || "").localeCompare(String(a.data || ""))).slice(0, 4);
+  const docs = levantamentoDaEmpresa(empresaId);
+  if (!ant.length && !docs) { toast("Grave e analise uma reunião, ou envie um documento, antes de preparar a pauta."); return; }
+  const perguntas = ant.flatMap((x) => (((x.analise || {}).resultados || {}).passos || {}).perguntas || []).map((q) => q.pergunta).slice(0, 12);
+  const riscos = ant.flatMap((x) => (((x.analise || {}).resultados || {}).riscos || {}).riscos || []).map((q) => q.risco + " (" + q.gravidade + ")").slice(0, 10);
+  PAUTA_FAZENDO[empresaId] = true; agendar();
+  const prompt = `Você prepara a próxima reunião da Real Forte Consultoria com a empresa ${e.nome}${e.segmento ? " (" + e.segmento + ")" : ""}.
+Use só o material abaixo. Monte uma pauta prática de até 60 minutos: o que cobrar (ações combinadas), o que decidir (pendências), que dados pedir e onde ter cuidado.
+Responda só com JSON válido:
+{"objetivo":"1 frase","pauta":[{"tema":"curto","por_que":"1 frase","minutos":10}],"cobrar":[{"o_que":"ação combinada","quem":"se foi dito","combinado_em":"data da reunião"}],"perguntas":["até 6"],"pedir_ao_cliente":["dados ou documentos, até 5"],"cuidado":["pontos sensíveis, até 3"]}
+
+REUNIÕES ANTERIORES:
+${ant.map(resumoDeReuniao).join("\n").slice(0, 9000) || "nenhuma analisada"}
+PERGUNTAS QUE FICARAM EM ABERTO: ${perguntas.join("; ") || "nenhuma"}
+RISCOS APONTADOS: ${riscos.join("; ") || "nenhum"}
+LEVANTAMENTO (documentos): ${docs.slice(0, 4000) || "nenhum"}`;
+  try {
+    const v = await ia.json(prompt, { modelTier: "complex" }) || {};
+    const arr = (x) => (Array.isArray(x) ? x : []);
+    const pauta = { em: new Date().toISOString(), por: meuPerfil().nome || S.usuario || "", objetivo: String(v.objetivo || ""),
+      pauta: arr(v.pauta).filter((p) => p && p.tema).slice(0, 8).map((p) => ({ tema: String(p.tema), por_que: String(p.por_que || ""), minutos: Math.max(0, Math.round(+p.minutos || 0)) })),
+      cobrar: arr(v.cobrar).filter((c) => c && c.o_que).slice(0, 10).map((c) => ({ o_que: String(c.o_que), quem: String(c.quem || ""), combinado_em: String(c.combinado_em || "") })),
+      perguntas: arr(v.perguntas).map(String).slice(0, 6), pedir: arr(v.pedir_ao_cliente).map(String).slice(0, 5), cuidado: arr(v.cuidado).map(String).slice(0, 3) };
+    await gravar("empresas", empresaId, Object.assign({}, empresa(empresaId) || e, { pauta }));
+    toast("Pauta pronta.");
+  } catch (x) { toast(msgErroIA(x)); }
+  finally { delete PAUTA_FAZENDO[empresaId]; agendar(); }
+}
+function pautaTexto(e) {
+  const p = e.pauta; if (!p) return "";
+  return [`Pauta — ${e.nome}`, p.objetivo ? "Objetivo: " + p.objetivo : "", "",
+    ...p.pauta.map((x, i) => `${i + 1}. ${x.tema}${x.minutos ? " (" + x.minutos + " min)" : ""} — ${x.por_que}`),
+    p.cobrar.length ? "\nCobrar:\n" + p.cobrar.map((c) => "- " + c.o_que + (c.quem ? " (" + c.quem + ")" : "") + (c.combinado_em ? " — combinado em " + c.combinado_em : "")).join("\n") : "",
+    p.perguntas.length ? "\nPerguntas:\n" + p.perguntas.map((q) => "- " + q).join("\n") : "",
+    p.pedir.length ? "\nPedir ao cliente:\n" + p.pedir.map((q) => "- " + q).join("\n") : ""].filter((x) => x !== "").join("\n");
+}
+function cartaoPauta(e) {
+  const fazendo = PAUTA_FAZENDO[e.id], p = e.pauta;
+  const botoes = fazendo ? "" : `<button class="bt peq ${p ? "" : "acc"}" data-acao="prepararPauta" data-id="${esc(e.id)}">${ICO.ia}${p ? "Preparar de novo" : "Preparar pauta"}</button>`;
+  let corpo;
+  if (fazendo) corpo = `<p class="meta"><span class="spin" style="display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px"></span>Montando a pauta com as reuniões anteriores e os documentos…</p>`;
+  else if (!p) corpo = `<p class="meta">A IA junta o que ficou combinado, as pendências, as perguntas em aberto e a leitura dos documentos, e monta a pauta.</p>`;
+  else {
+    const tot = p.pauta.reduce((s, x) => s + (x.minutos || 0), 0);
+    corpo = `${p.objetivo ? `<p class="manchete" style="font-size:18px">${esc(p.objetivo)}</p>` : ""}
+      <ol class="pauta">${p.pauta.map((x) => `<li><b>${esc(x.tema)}</b>${x.minutos ? `<span class="min">${x.minutos} min</span>` : ""}<p>${esc(x.por_que)}</p></li>`).join("")}</ol>${tot ? `<p class="meta">Total: ${tot} min</p>` : ""}
+      <div class="grade2" style="margin-top:12px">
+        ${p.cobrar.length ? `<div><p class="rot">Cobrar</p><ul class="doc-ul">${p.cobrar.map((c) => `<li>${esc(c.o_que)}${c.quem ? ` <span class="meta">· ${esc(c.quem)}</span>` : ""}${c.combinado_em ? ` <span class="meta">· ${esc(c.combinado_em)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+        ${p.perguntas.length ? `<div><p class="rot">Perguntar</p><ul class="doc-ul">${p.perguntas.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
+        ${p.pedir.length ? `<div><p class="rot">Pedir ao cliente</p><ul class="doc-ul">${p.pedir.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
+        ${p.cuidado.length ? `<div><p class="rot">Cuidado</p><ul class="doc-ul">${p.cuidado.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}</div>
+      <p class="meta" style="margin-top:10px">Preparada em ${new Date(p.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}${p.por ? " por " + esc(p.por) : ""}.</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="bt peq" data-acao="copiarPauta" data-id="${esc(e.id)}">${ICO.copiar}Copiar pauta</button><button class="bt peq prim" data-acao="gravarComPauta" data-id="${esc(e.id)}">Gravar com esta pauta</button></p>`;
+  }
+  return `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Próxima reunião</h2><p>Pauta montada a partir do histórico desta empresa.</p></div>${botoes}</div>${corpo}</section>`;
+}
+
+/* =====================================================================================
+   PERGUNTE AO QUÓRUM — pergunta livre sobre as reuniões e documentos
+   ===================================================================================== */
+const PERG = { empresa: "", lista: [], fazendo: false, rascunho: "" };
+const SUGESTOES = ["O que ficou pendente e ainda não foi resolvido?", "Quais números de faturamento, custo ou estoque já foram citados?", "Quais riscos aparecem em mais de uma reunião?", "Quem é responsável pelo quê nas ações combinadas?"];
+function telaPerguntar() {
+  return `<header class="cab"><div><p class="olho">Quórum</p><h1>Perguntar</h1><p class="sub">Pergunte qualquer coisa sobre as reuniões e os documentos. A resposta vem com a fonte.</p></div></header>
+  <section class="vidro cartao">
+    <div class="campos" style="grid-template-columns:minmax(0,1fr)"><label class="campo">Sobre qual empresa?<select id="pergEmp"><option value="">Todas as empresas</option>${empresasOrd().map((e) => `<option value="${esc(e.id)}" ${PERG.empresa === e.id ? "selected" : ""}>${esc(e.nome)}</option>`).join("")}</select></label>
+      <label class="campo">Sua pergunta<textarea id="pergTxt" rows="3" placeholder="Ex.: O que a empresa falou sobre frota desde outubro?">${esc(PERG.rascunho)}</textarea></label></div>
+    <div class="sugs">${SUGESTOES.map((s) => `<button class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+    <p style="margin-top:12px"><button class="bt acc" data-acao="perguntar" ${PERG.fazendo ? "disabled" : ""}>${ICO.ia}${PERG.fazendo ? "Procurando…" : "Perguntar"}</button></p></section>
+  ${PERG.lista.map((q) => `<section class="vidro cartao resp"><p class="olho">${esc(q.escopo)}</p><h2 style="margin-bottom:8px">${esc(q.pergunta)}</h2>
+    ${q.erro ? `<p class="meta">${esc(q.erro)}</p>` : `<p class="resumo">${esc(q.resposta)}</p>
+    ${q.fontes.length ? `<div class="fontes"><p class="rot">Fontes</p>${q.fontes.map((f) => f.tipo === "documento"
+      ? `<a class="fonte" href="#e-${esc(f.empresaId)}">${ICO.doc}<span><b>${esc(f.titulo)}</b><small>${esc(f.data)}</small></span></a>`
+      : `<div class="fonte"><a href="#r-${esc(f.id)}">${ICO.ia}<span><b>${esc(f.titulo)}</b><small>${esc(f.data)}</small></span></a>${f.trecho ? trechoBt(f.trecho, f.id) : ""}</div>`).join("")}</div>` : ""}`}
+    </section>`).join("")}`;
+}
+async function perguntar() {
+  const pergunta = ($("#pergTxt").value || "").trim(); PERG.empresa = $("#pergEmp").value; PERG.rascunho = pergunta;
+  if (pergunta.length < 5) { toast("Escreva a pergunta."); return; }
+  if (!ia) { toast("Falta a chave da IA. Cadastre em Ajustes."); return; }
+  const rs = reunioesOrd().filter((r) => !PERG.empresa || r.empresaId === PERG.empresa);
+  const ds = S.documentos.filter((d) => d.leitura && (!PERG.empresa || d.empresaId === PERG.empresa));
+  if (!rs.length && !ds.length) { toast("Ainda não tem reunião nem documento para consultar."); return; }
+  PERG.fazendo = true; render();
+  // material: resumo de cada reunião analisada + leitura dos documentos + transcrições (enquanto couber)
+  const fontes = {}, partes = [];
+  rs.forEach((r, i) => { const c = "R" + (i + 1); fontes[c] = { tipo: "reuniao", id: r.id, titulo: (r.titulo || "Reunião") + " · " + ((empresa(r.empresaId) || {}).nome || ""), data: dataBR(r.data) }; if (r.analise) partes.push(`[${c}] ${(empresa(r.empresaId) || {}).nome || ""} — ${resumoDeReuniao(r)}`); });
+  ds.forEach((d, i) => { const c = "D" + (i + 1); fontes[c] = { tipo: "documento", empresaId: d.empresaId, titulo: d.nome + " · " + ((empresa(d.empresaId) || {}).nome || ""), data: dataBR(String(d.enviadoEm || "").slice(0, 10)) }; partes.push(`[${c}] Documento "${d.nome}" de ${(empresa(d.empresaId) || {}).nome || ""}: ${d.leitura.leitura} Números: ${d.leitura.numeros.map((n) => n.rotulo + " = " + n.valor).join("; ")}`); });
+  const transc = {}; let espaco = 120000;
+  for (let i = 0; i < rs.length && espaco > 3000; i++) { const t = await lerTranscricao(rs[i].id); if (!t) continue; const pedaco = t.slice(0, espaco); transc["R" + (i + 1)] = pedaco; espaco -= pedaco.length; }
+  const prompt = `Você é o assistente da Real Forte Consultoria. Responda à pergunta usando SÓ o material abaixo (resumos de reuniões, leituras de documentos e transcrições).
+Se a resposta não estiver no material, diga claramente que não encontrou. Cite as fontes pelo código ([R1], [D2]…). Quando a resposta vier de uma transcrição, copie em "trecho" de 6 a 25 palavras EXATAS da transcrição.
+Responda só com JSON válido: {"resposta":"3 a 8 frases, direta","fontes":[{"codigo":"R1","trecho":"opcional"}],"encontrou":true}
+
+PERGUNTA: ${pergunta}
+
+RESUMOS E DOCUMENTOS:
+${partes.join("\n\n").slice(0, 40000)}
+
+TRANSCRIÇÕES:
+${Object.entries(transc).map(([c, t]) => `[${c}]\n"""\n${t}\n"""`).join("\n\n")}`;
+  const escopo = PERG.empresa ? (empresa(PERG.empresa) || {}).nome || "" : "Todas as empresas";
+  try {
+    const v = await ia.json(prompt, { modelTier: "complex" }) || {};
+    const vistas = new Set();
+    const fs = (Array.isArray(v.fontes) ? v.fontes : []).map((f) => {
+      const c = String((f && f.codigo) || "").replace(/[\[\]]/g, "").trim(), base = fontes[c]; if (!base || vistas.has(c)) return null; vistas.add(c);
+      const tr = String((f && f.trecho) || ""), t = transc[c];
+      return Object.assign({}, base, { trecho: tr && t && trechoExiste(norm(t), tr) ? tr : "" });   // trecho só fica se estiver mesmo na conversa
+    }).filter(Boolean);
+    PERG.lista.unshift({ pergunta, escopo, resposta: String(v.resposta || "Não encontrei isso nas reuniões e documentos.").replace(/\s*\[(?:R|D)\d+\]/g, ""), fontes: fs });
+  } catch (x) { PERG.lista.unshift({ pergunta, escopo, erro: msgErroIA(x), fontes: [] }); }
+  finally { PERG.fazendo = false; PERG.rascunho = ""; render(); }
+}
+
 /* ---------- tela: entrar na nuvem da equipe ---------- */
 function telaEntrar() {
   return `<section class="vidro cartao entrar"><div class="entrar-marca"><img src="${LOGO_RF}" alt="Real Forte Consultoria"></div>
@@ -1396,9 +1735,9 @@ function telaAjustes() {
   const iphone = /iPhone|iPad|iPod/i.test(navigator.userAgent), instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   return `<header class="cab"><div><p class="olho">Quórum</p><h1>Ajustes</h1><p class="sub">Seu nome, a IA dos analistas, onde os dados ficam e a cópia de segurança.</p></div></header>
   <div class="grade2" style="align-items:start"><div>
-    <section class="vidro cartao"><div class="cartao-cab"><div><h2>Você</h2><p>Seu nome fica registrado em cada reunião que você criar.</p></div></div>
-      <div class="campos"><label class="campo largo">Seu nome<input type="text" id="ajNome" value="${esc(AJ.ler("nome", ""))}" placeholder="Ex.: Lucas Dadalto"></label></div>
-      <p style="margin-top:12px"><button class="bt" data-acao="salvarNome">Salvar nome</button></p></section>
+    <section class="vidro cartao"><div class="cartao-cab"><div><h2>Você</h2><p>Nome, cargo e foto que aparecem nas reuniões que você registrar.</p></div></div>
+      <a class="eq-p" href="#perfil" style="text-decoration:none;color:inherit">${avatar(meuPerfil(), 48)}<div><b>${esc(meuPerfil().nome || "Montar seu perfil")}</b><small>${esc(meuPerfil().cargo || "Toque para pôr nome, cargo e foto")}</small></div></a>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="bt" href="#perfil">Editar perfil</a>${S.modo === "nuvem" && S.usuario ? `<button class="bt fant perigo" data-acao="sair">Sair da conta</button>` : ""}</p></section>
     <section class="vidro cartao"><div class="cartao-cab"><div><h2>IA dos analistas</h2><p>Os seis analistas e a Síntese usam a API da Anthropic (o Claude), paga por uso.</p></div></div>
       ${ia ? `<div class="aviso info" style="margin:0 0 14px">${ICO.ia}<div><b>IA ligada</b> com a chave ${chaveLocal ? "deste aparelho" : "da equipe"} (${esc(mascara(chaveLocal || CHAVE_EQUIPE))}).</div></div>`
         : `<div class="aviso" style="margin:0 0 14px">${ICO.alerta}<div><b>Falta a chave.</b> Crie em console.anthropic.com › API Keys, coloque crédito e cole aqui.</div></div>`}
@@ -1445,7 +1784,7 @@ async function importarCopia(arquivo) {
 }
 
 async function baixarBackup() {
-  const dados = { geradoEm: new Date().toISOString(), empresas: S.empresas, setores: S.setores, pessoas: S.pessoas, reunioes: S.reunioes, transcricoes: {} };
+  const dados = { geradoEm: new Date().toISOString(), empresas: S.empresas, setores: S.setores, pessoas: S.pessoas, reunioes: S.reunioes, documentos: S.documentos, perfis: S.perfis, transcricoes: {} };
   for (const r of S.reunioes) { try { dados.transcricoes[r.id] = await lerTranscricao(r.id); } catch (_) {} }
   try { await baixador.save({ filename: "Quorum - copia " + hojeISO() + ".json", data: new Blob([JSON.stringify(dados, null, 1)], { type: "application/json" }) }); toast("Cópia baixada. Guarde num lugar seguro."); }
   catch (_) { toast("Não deu para baixar agora."); }
@@ -1489,6 +1828,7 @@ document.addEventListener("click", async (ev) => {
   const st = t.closest("[data-setor]"); if (st && FORM) { const id = st.dataset.setor; if (FORM.escopo === "setor") FORM.setorIds = FORM.setorIds.includes(id) ? [] : [id]; else FORM.setorIds = FORM.setorIds.includes(id) ? FORM.setorIds.filter((x) => x !== id) : FORM.setorIds.concat(id); render(); return; }
   const ps = t.closest("[data-pessoa]"); if (ps && FORM) { const p = S.pessoas.find((x) => x.id === ps.dataset.pessoa); if (!p) return; const i = FORM.participantes.findIndex((x) => x.pessoaId === p.id); if (i >= 0) FORM.participantes.splice(i, 1); else FORM.participantes.push({ pessoaId: p.id, nome: p.nome, cargo: p.cargo || "", lado: "cliente" }); render(); return; }
   const tir = t.closest("[data-tirar]"); if (tir && FORM) { FORM.participantes.splice(+tir.dataset.tirar, 1); render(); return; }
+  const sug = t.closest("[data-sug]"); if (sug) { PERG.rascunho = sug.dataset.sug; const tx = $("#pergTxt"); if (tx) { tx.value = sug.dataset.sug; tx.focus(); } return; }
   const tr = t.closest("[data-trecho]"); if (tr) { trechoPedido = { id: tr.dataset.id, t: tr.dataset.trecho }; location.hash = "r-" + tr.dataset.id + "/transcricao"; return; }
   const a = t.closest("[data-acao]"); if (!a) return;
   const acao = a.dataset.acao, id = a.dataset.id;
@@ -1526,6 +1866,17 @@ document.addEventListener("click", async (ev) => {
   else if (acao === "gravarNaEmpresa") { if (!gravando()) { FORM = novoForm(); FORM.__veioDeNova = true; FORM.empresaId = id; DIT.acumulado = 0; } location.hash = "nova"; render(); }
   else if (acao === "backup") baixarBackup();
   else if (acao === "zerarTempo") zerarTempo();
+  else if (acao === "salvarPerfil") salvarPerfil();
+  else if (acao === "tirarFoto") { FOTO_NOVA = ""; render(); }
+  else if (acao === "lerDoc") analisarDocumento(id);
+  else if (acao === "apagarDoc") {
+    if (a.dataset.ok !== "1") { a.dataset.ok = "1"; a.innerHTML = ICO.lixo + " Toque de novo"; return; }
+    try { await apagar("documentos", id); await db.doc("doctexto/" + id).delete(); } catch (_) {} toast("Documento excluído.");
+  }
+  else if (acao === "prepararPauta") prepararPauta(id);
+  else if (acao === "copiarPauta") { const e = empresa(id); if (e) copiar(pautaTexto(e), "Pauta copiada."); }
+  else if (acao === "gravarComPauta") { const e = empresa(id); if (!e) return; if (!gravando()) { FORM = novoForm(); FORM.__veioDeNova = true; FORM.empresaId = id; FORM.objetivo = pautaTexto(e).split("\n").slice(1).join("\n").trim().slice(0, 2000); DIT.acumulado = 0; } location.hash = "nova"; render(); }
+  else if (acao === "perguntar") perguntar();
   else if (acao === "imprimirRel") imprimirRelatorio(id);
   else if (acao === "entrar") entrar();
   else if (acao === "esqueci") esqueci();
@@ -1556,6 +1907,9 @@ async function copiar(texto, msg) { try { await navigator.clipboard.writeText(te
 document.addEventListener("input", (ev) => {
   const el = ev.target;
   if (el.id === "busca") { FILTRO.busca = el.value; render(); return; }
+  if (el.id === "pergTxt") { PERG.rascunho = el.value; return; }
+  if (el.id === "perNome") { PERF_RASC.nome = el.value; return; }
+  if (el.id === "perCargo") { PERF_RASC.cargo = el.value; return; }
   if (!FORM) return;
   if (el.id === "fTitulo") { FORM.titulo = el.value; const h = $("h1"); if (h) h.textContent = el.value || "Reunião sem título"; pintarIlha(); }
   else if (el.id === "fObjetivo") FORM.objetivo = el.value;
@@ -1564,6 +1918,9 @@ document.addEventListener("input", (ev) => {
 document.addEventListener("change", async (ev) => {
   const el = ev.target;
   if (el.id === "filtroEmp") { FILTRO.empresa = el.value; render(); return; }
+  if (el.id === "pergEmp") { PERG.empresa = el.value; return; }
+  if (el.id === "perfilArq" && el.files && el.files[0]) { const f = el.files[0]; el.value = ""; reduzirFoto(f).then((u) => { FOTO_NOVA = u; render(); toast("Foto escolhida. Toque em Salvar perfil."); }).catch((x) => toast(x.message)); return; }
+  if (el.id === "docArq" && el.files && el.files[0]) { const f = el.files[0], eid = el.dataset.id; el.value = ""; enviarDocumento(eid, f); return; }
   if (el.id === "ajImportar" && el.files && el.files[0]) { const f = el.files[0]; el.value = ""; importarCopia(f); return; }
   if (!FORM) return;
   if (el.id === "fEmpresa") {
