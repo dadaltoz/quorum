@@ -612,14 +612,28 @@ function ditadoDoNavegador() {
   function sessao() {
     const r = new SR();
     r.lang = "pt-BR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
-    let enviados = 0;   // quantas frases finais desta sessão já foram para o texto (evita repetir no iPhone)
+    // Cada navegador entrega o texto de um jeito:
+    //  - Chrome no computador: uma lista que cresce, uma frase por posição.
+    //  - Safari (Mac e iPhone): reaproveita a posição 0 a cada frase nova.
+    //  - Chrome no Android: às vezes manda a frase final acumulada ("bom dia" e depois "bom dia a todos").
+    // Por isso: guarda o texto final já enviado de cada posição e manda só o que é novo.
+    const finais = {};
+    let ultimoFinal = "";
     r.onstart = () => { avisar("listening"); travarTela(); };
     r.onresult = (ev) => {
       ouviu = true; falhas = 0; let parcial = "";
-      for (let i = enviados; i < ev.results.length; i++) {
+      const ini = typeof ev.resultIndex === "number" ? ev.resultIndex : 0;
+      for (let i = ini; i < ev.results.length; i++) {
         const res = ev.results[i], t = ((res[0] && res[0].transcript) || "").trim();
-        if (res.isFinal && i === enviados) { enviados = i + 1; if (t) cb.final({ text: " " + t }); }
-        else parcial += (parcial ? " " : "") + t;
+        if (!t) continue;
+        if (res.isFinal) {
+          if (finais[i] === t) continue;   // a mesma frase mandada de novo: não repete
+          finais[i] = t;
+          let novo = t;
+          if (ultimoFinal.length >= 12 && t.toLowerCase().startsWith(ultimoFinal.toLowerCase())) novo = t.slice(ultimoFinal.length).trim();
+          ultimoFinal = t;
+          if (novo) cb.final({ text: " " + novo });
+        } else parcial += (parcial ? " " : "") + t;
       }
       ultimoParcial = parcial; cb.parcial({ text: parcial });
     };
