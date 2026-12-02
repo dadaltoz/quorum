@@ -274,6 +274,12 @@ dialog::backdrop{background:rgba(8,14,26,.35);-webkit-backdrop-filter:blur(6px);
 .dlg .acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
 .dlg .campos{grid-template-columns:1fr}
 
+/* cronômetro com o botão de zerar embaixo */
+.relogio-box{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.zerar{font-size:12px;min-height:30px;padding:4px 10px}
+.zerar[hidden]{display:none}
+@media(max-width:600px){.relogio-box{align-items:flex-start}}
+
 /* entrar e ajustes */
 .entrar{max-width:460px;margin:min(8vh,60px) auto 0}
 .entrar h1{margin:18px 0 6px}
@@ -745,8 +751,14 @@ function ligarDitado(d) {
   });
 }
 function segundosGravados() { return DIT.acumulado + (DIT.inicio ? (Date.now() - DIT.inicio) / 1000 : 0); }
-function tic() { const r = $("#fRelogio"); if (r) r.textContent = tempoTxt(segundosGravados()); const t = $("#ilhaTempo"); if (t) t.textContent = tempoTxt(segundosGravados()); }
+function tic() { const r = $("#fRelogio"); if (r) r.textContent = tempoTxt(segundosGravados()); const z = $("#fZerar"); if (z && z.hidden && segundosGravados() >= 1) z.hidden = false; const t = $("#ilhaTempo"); if (t) t.textContent = tempoTxt(segundosGravados()); }
 function gravando() { return DIT.estado !== "idle"; }
+// Volta o cronômetro para 00:00 (o texto fica). Gravando: conta de novo a partir de agora.
+function zerarTempo() {
+  DIT.acumulado = 0; if (DIT.inicio) DIT.inicio = Date.now();
+  if (FORM) { FORM.duracaoSeg = 0; if (FORM.salvoEm || FORM.id) autoSalvar(true); }
+  tic(); pintarGravador(); toast("Tempo zerado. O texto continua.");
+}
 // Gravar/parar: o start precisa sair direto do clique (nada de esperar antes)
 function alternarGravacao() {
   const d = DIT.obj; if (!d) return;
@@ -899,7 +911,7 @@ function telaForm(R) {
   const semMic = DIT.obj === null;
   const grav = `<section class="vidro cartao" style="padding:0;overflow:hidden" id="gravCartao">
       <div class="grav"><button class="rec" id="rec" ${DIT.obj ? "" : "disabled"} aria-label="Gravar"><span></span></button>
-        <div class="grav-info"><b id="recRot">Gravar</b><small id="recAjuda"></small></div><div class="relogio" id="fRelogio">${tempoTxt(segundosGravados())}</div></div>
+        <div class="grav-info"><b id="recRot">Gravar</b><small id="recAjuda"></small></div><div class="relogio-box"><div class="relogio" id="fRelogio">${tempoTxt(segundosGravados())}</div><button type="button" class="bt peq fant zerar" id="fZerar" data-acao="zerarTempo" title="Volta o cronômetro para 00:00. O texto não é apagado.">↺ Zerar tempo</button></div></div>
       <div class="ondas" aria-hidden="true">${Array.from({ length: 64 }, (_, i) => `<i style="animation-delay:${(i % 9 * .1).toFixed(1)}s"></i>`).join("")}</div>
       <div style="padding:18px 24px 24px">
         ${semMic ? `<div class="aviso info" style="margin:0 0 14px">${ICO.info}<div><b>Este navegador não transcreve voz.</b> Abra o Quórum no Chrome (Android ou computador) ou no Safari (iPhone). Enquanto isso, dá para colar a transcrição ou subir um arquivo.</div></div>` : ""}
@@ -921,6 +933,7 @@ function pintarGravador() {
   const gr = gravando(), st = DIT.estado;
   rec.classList.toggle("on", gr); rec.disabled = !DIT.obj; rec.setAttribute("aria-label", gr ? "Parar" : "Gravar");
   $("#gravCartao").classList.toggle("gravando", st === "listening");
+  const z = $("#fZerar"); if (z) z.hidden = segundosGravados() < 1;
   const temTexto = FORM && FORM.transcricao;
   $("#recRot").textContent = DIT.obj === undefined ? "Ligando o microfone…" : DIT.obj === null ? "Este navegador não grava" : st === "starting" ? "Abrindo o microfone…" : st === "listening" ? "Gravando" : st === "finishing" ? "Terminando…" : temTexto ? "Continuar gravando" : "Gravar";
   $("#recAjuda").textContent = DIT.obj === null ? "Abra no Chrome ou no Safari. Ou cole a transcrição abaixo." : gr ? "Fale normalmente e deixe a tela ligada. Toque no quadrado para parar." : temTexto ? "Grava em seguida do texto que já existe." : "Toque no botão vermelho. Grava sem limite de tempo; precisa de internet.";
@@ -1512,6 +1525,7 @@ document.addEventListener("click", async (ev) => {
   else if (acao === "editarPessoa") dialogoPessoa(S.pessoas.find((p) => p.id === id));
   else if (acao === "gravarNaEmpresa") { if (!gravando()) { FORM = novoForm(); FORM.__veioDeNova = true; FORM.empresaId = id; DIT.acumulado = 0; } location.hash = "nova"; render(); }
   else if (acao === "backup") baixarBackup();
+  else if (acao === "zerarTempo") zerarTempo();
   else if (acao === "imprimirRel") imprimirRelatorio(id);
   else if (acao === "entrar") entrar();
   else if (acao === "esqueci") esqueci();
