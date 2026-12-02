@@ -322,6 +322,14 @@ dialog::backdrop{background:rgba(8,14,26,.35);-webkit-backdrop-filter:blur(6px);
 }
 @media(max-width:600px){.perfil{grid-template-columns:1fr;justify-items:center;text-align:center}.perfil-campos{width:100%;text-align:left}.cont-i{flex-direction:column;gap:4px}}
 
+/* a IA da Real Forte */
+.nav-ia{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1.5px #fff,0 3px 8px -3px rgba(15,35,66,.6)}
+.ia-cab{display:flex;align-items:center;gap:18px;justify-content:flex-start}
+.ia-foto{width:72px;height:72px;border-radius:22px;object-fit:cover;flex:none;box-shadow:0 14px 30px -14px rgba(15,35,66,.7),0 0 0 3px #fff}
+.ia-resp{display:flex;gap:12px;align-items:flex-start}.ia-resp img{width:34px;height:34px;border-radius:50%;flex:none;margin-top:2px;box-shadow:0 0 0 2px #fff}.ia-resp p{margin:0}
+@media(max-width:900px){.nav-ia{width:20px;height:20px}}
+@media(max-width:600px){.ia-foto{width:56px;height:56px;border-radius:18px}}
+
 /* entrar e ajustes */
 .entrar{max-width:460px;margin:min(8vh,60px) auto 0}
 .entrar h1{margin:18px 0 6px}
@@ -379,7 +387,7 @@ details summary{cursor:pointer}
     <a class="nav" href="#reunioes" data-nav="reunioes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M4 9h16M8 13h5M8 17h8"/></svg>Reuniões<span class="n" id="nReun"></span></a>
     <a class="nav" href="#nova" data-nav="nova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>Gravar</a>
     <a class="nav" href="#empresas" data-nav="empresas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21V7l6-3v17M10 21h10V10l-6-2"/><path d="M7 9v.01M7 13v.01M7 17v.01M14 13h2M14 17h2"/></svg>Empresas<span class="n" id="nEmp"></span></a>
-    <a class="nav" href="#perguntar" data-nav="perguntar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z"/><path d="M9.8 9.6a2.3 2.3 0 114 1.6c-.7.6-1.8 1-1.8 2.1M12 16.3v.01"/></svg>Perguntar</a>
+    <a class="nav" href="#perguntar" data-nav="perguntar"><img class="nav-ia" src="data:image/jpeg;base64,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" alt="">Perguntar</a>
     <a class="nav" href="#ajustes" data-nav="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Ajustes</a>
     <div class="sep"></div>
     <a class="perfil-chip" id="perfilChip" href="#perfil" hidden></a>
@@ -454,6 +462,7 @@ const ANALISTAS = [
     ico: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2.5c.6 4.3 2.2 6.5 6.8 7.3-4.6.8-6.2 3-6.8 7.3-.6-4.3-2.2-6.5-6.8-7.3 4.6-.8 6.2-3 6.8-7.3z"/></svg>' }
 ];
 const LOGO_RF = $(".marca-rf img").src;
+const IA_FOTO = $(".nav-ia").src;   // a IA da Real Forte (foto do assistente)
 const ESCOPOS = { setor: "Um setor", empresa: "Empresa toda", comite: "Comitê / várias áreas" };
 const CORES_MOMENTO = ["#0F2342", "#2F5EA8", "#7FA3E0", "#1C3A69", "#A9B9D3", "#3E6DB5", "#596B8A", "#C9D4E5"];
 
@@ -1596,6 +1605,9 @@ function memoriaDaEmpresa(r) {
    PAUTA DA PRÓXIMA REUNIÃO
    ===================================================================================== */
 const PAUTA_FAZENDO = {};
+// Pauta aberta ou fechada, por empresa (lembrada neste aparelho). Recém-preparada abre sozinha.
+const PAUTA_ABERTA = AJ.ler("pautaAberta", {});
+function abrirPauta(id, aberta) { PAUTA_ABERTA[id] = aberta; AJ.gravar("pautaAberta", PAUTA_ABERTA); render(); }
 async function prepararPauta(empresaId) {
   const e = empresa(empresaId); if (!e || PAUTA_FAZENDO[empresaId]) return;
   if (!ia) { toast("Falta a chave da IA. Cadastre em Ajustes."); return; }
@@ -1622,6 +1634,7 @@ LEVANTAMENTO (documentos): ${docs.slice(0, 4000) || "nenhum"}`;
       pauta: arr(v.pauta).filter((p) => p && p.tema).slice(0, 8).map((p) => ({ tema: String(p.tema), por_que: String(p.por_que || ""), minutos: Math.max(0, Math.round(+p.minutos || 0)) })),
       cobrar: arr(v.cobrar).filter((c) => c && c.o_que).slice(0, 10).map((c) => ({ o_que: String(c.o_que), quem: String(c.quem || ""), combinado_em: String(c.combinado_em || "") })),
       perguntas: arr(v.perguntas).map(String).slice(0, 6), pedir: arr(v.pedir_ao_cliente).map(String).slice(0, 5), cuidado: arr(v.cuidado).map(String).slice(0, 3) };
+    PAUTA_ABERTA[empresaId] = true; AJ.gravar("pautaAberta", PAUTA_ABERTA);
     await gravar("empresas", empresaId, Object.assign({}, empresa(empresaId) || e, { pauta }));
     toast("Pauta pronta.");
   } catch (x) { toast(msgErroIA(x)); }
@@ -1637,10 +1650,15 @@ function pautaTexto(e) {
 }
 function cartaoPauta(e) {
   const fazendo = PAUTA_FAZENDO[e.id], p = e.pauta;
-  const botoes = fazendo ? "" : `<button class="bt peq ${p ? "" : "acc"}" data-acao="prepararPauta" data-id="${esc(e.id)}">${ICO.ia}${p ? "Preparar de novo" : "Preparar pauta"}</button>`;
+  const botoes = fazendo ? "" : (p && PAUTA_ABERTA[e.id] ? `<button class="bt peq fant" data-acao="fecharPauta" data-id="${esc(e.id)}" title="Fechar a pauta">Fechar ▲</button>` : "") + `<button class="bt peq ${p ? "" : "acc"}" data-acao="prepararPauta" data-id="${esc(e.id)}">${ICO.ia}${p ? "Preparar de novo" : "Preparar pauta"}</button>`;
   let corpo;
   if (fazendo) corpo = `<p class="meta"><span class="spin" style="display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px"></span>Montando a pauta com as reuniões anteriores e os documentos…</p>`;
   else if (!p) corpo = `<p class="meta">A IA junta o que ficou combinado, as pendências, as perguntas em aberto e a leitura dos documentos, e monta a pauta.</p>`;
+  else if (!PAUTA_ABERTA[e.id]) {
+    const tot = p.pauta.reduce((s, x) => s + (x.minutos || 0), 0);
+    corpo = `<div class="pauta-fechada">${p.objetivo ? `<p><b>${esc(p.objetivo)}</b></p>` : ""}<p class="meta">${plural(p.pauta.length, "tema", "temas")}${tot ? " · " + tot + " min" : ""} · preparada em ${new Date(p.em).toLocaleDateString("pt-BR")}</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="bt peq prim" data-acao="abrirPauta" data-id="${esc(e.id)}">Ver pauta</button><button class="bt peq" data-acao="copiarPauta" data-id="${esc(e.id)}">${ICO.copiar}Copiar</button><button class="bt peq" data-acao="gravarComPauta" data-id="${esc(e.id)}">Gravar com esta pauta</button></p></div>`;
+  }
   else {
     const tot = p.pauta.reduce((s, x) => s + (x.minutos || 0), 0);
     corpo = `${p.objetivo ? `<p class="manchete" style="font-size:18px">${esc(p.objetivo)}</p>` : ""}
@@ -1651,9 +1669,9 @@ function cartaoPauta(e) {
         ${p.pedir.length ? `<div><p class="rot">Pedir ao cliente</p><ul class="doc-ul">${p.pedir.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
         ${p.cuidado.length ? `<div><p class="rot">Cuidado</p><ul class="doc-ul">${p.cuidado.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}</div>
       <p class="meta" style="margin-top:10px">Preparada em ${new Date(p.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}${p.por ? " por " + esc(p.por) : ""}.</p>
-      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="bt peq" data-acao="copiarPauta" data-id="${esc(e.id)}">${ICO.copiar}Copiar pauta</button><button class="bt peq prim" data-acao="gravarComPauta" data-id="${esc(e.id)}">Gravar com esta pauta</button></p>`;
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="bt peq" data-acao="copiarPauta" data-id="${esc(e.id)}">${ICO.copiar}Copiar pauta</button><button class="bt peq prim" data-acao="gravarComPauta" data-id="${esc(e.id)}">Gravar com esta pauta</button><button class="bt peq fant" data-acao="fecharPauta" data-id="${esc(e.id)}" style="margin-left:auto">Fechar pauta ▲</button></p>`;
   }
-  return `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Próxima reunião</h2><p>Pauta montada a partir do histórico desta empresa.</p></div>${botoes}</div>${corpo}</section>`;
+  return `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Próxima reunião</h2><p>Pauta montada a partir do histórico desta empresa.</p></div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${botoes}</span></div>${corpo}</section>`;
 }
 
 /* =====================================================================================
@@ -1662,14 +1680,14 @@ function cartaoPauta(e) {
 const PERG = { empresa: "", lista: [], fazendo: false, rascunho: "" };
 const SUGESTOES = ["O que ficou pendente e ainda não foi resolvido?", "Quais números de faturamento, custo ou estoque já foram citados?", "Quais riscos aparecem em mais de uma reunião?", "Quem é responsável pelo quê nas ações combinadas?"];
 function telaPerguntar() {
-  return `<header class="cab"><div><p class="olho">Quórum</p><h1>Perguntar</h1><p class="sub">Pergunte qualquer coisa sobre as reuniões e os documentos. A resposta vem com a fonte.</p></div></header>
+  return `<header class="cab ia-cab"><img class="ia-foto" src="${IA_FOTO}" alt="IA da Real Forte"><div><p class="olho">IA da Real Forte</p><h1>Perguntar</h1><p class="sub">Pergunte qualquer coisa sobre as reuniões e os documentos. A resposta vem com a fonte.</p></div></header>
   <section class="vidro cartao">
     <div class="campos" style="grid-template-columns:minmax(0,1fr)"><label class="campo">Sobre qual empresa?<select id="pergEmp"><option value="">Todas as empresas</option>${empresasOrd().map((e) => `<option value="${esc(e.id)}" ${PERG.empresa === e.id ? "selected" : ""}>${esc(e.nome)}</option>`).join("")}</select></label>
       <label class="campo">Sua pergunta<textarea id="pergTxt" rows="3" placeholder="Ex.: O que a empresa falou sobre frota desde outubro?">${esc(PERG.rascunho)}</textarea></label></div>
     <div class="sugs">${SUGESTOES.map((s) => `<button class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
     <p style="margin-top:12px"><button class="bt acc" data-acao="perguntar" ${PERG.fazendo ? "disabled" : ""}>${ICO.ia}${PERG.fazendo ? "Procurando…" : "Perguntar"}</button></p></section>
   ${PERG.lista.map((q) => `<section class="vidro cartao resp"><p class="olho">${esc(q.escopo)}</p><h2 style="margin-bottom:8px">${esc(q.pergunta)}</h2>
-    ${q.erro ? `<p class="meta">${esc(q.erro)}</p>` : `<p class="resumo">${esc(q.resposta)}</p>
+    ${q.erro ? `<p class="meta">${esc(q.erro)}</p>` : `<div class="ia-resp"><img src="${IA_FOTO}" alt=""><p class="resumo">${esc(q.resposta)}</p></div>
     ${q.fontes.length ? `<div class="fontes"><p class="rot">Fontes</p>${q.fontes.map((f) => f.tipo === "documento"
       ? `<a class="fonte" href="#e-${esc(f.empresaId)}">${ICO.doc}<span><b>${esc(f.titulo)}</b><small>${esc(f.data)}</small></span></a>`
       : `<div class="fonte"><a href="#r-${esc(f.id)}">${ICO.ia}<span><b>${esc(f.titulo)}</b><small>${esc(f.data)}</small></span></a>${f.trecho ? trechoBt(f.trecho, f.id) : ""}</div>`).join("")}</div>` : ""}`}
@@ -1874,6 +1892,8 @@ document.addEventListener("click", async (ev) => {
     try { await apagar("documentos", id); await db.doc("doctexto/" + id).delete(); } catch (_) {} toast("Documento excluído.");
   }
   else if (acao === "prepararPauta") prepararPauta(id);
+  else if (acao === "abrirPauta") abrirPauta(id, true);
+  else if (acao === "fecharPauta") abrirPauta(id, false);
   else if (acao === "copiarPauta") { const e = empresa(id); if (e) copiar(pautaTexto(e), "Pauta copiada."); }
   else if (acao === "gravarComPauta") { const e = empresa(id); if (!e) return; if (!gravando()) { FORM = novoForm(); FORM.__veioDeNova = true; FORM.empresaId = id; FORM.objetivo = pautaTexto(e).split("\n").slice(1).join("\n").trim().slice(0, 2000); DIT.acumulado = 0; } location.hash = "nova"; render(); }
   else if (acao === "perguntar") perguntar();
