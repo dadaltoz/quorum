@@ -166,6 +166,10 @@ textarea{resize:vertical;line-height:1.6}
 .ondas{display:flex;align-items:center;gap:3px;height:38px;margin:0 24px 4px}
 .ondas i{flex:1;border-radius:3px;background:var(--line);height:18%;transition:height .25s}
 .gravando .ondas i{background:linear-gradient(180deg,#FF6A61,#E0241A);animation:onda 1.1s ease-in-out infinite}
+.grav-modo{display:flex;justify-content:center;padding:16px 24px 0}
+.onl-area{margin:0 0 14px}.onl-passos{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;color:var(--ink)}.onl-passos li::marker{color:var(--mut);font-weight:600}
+.onl-pr{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}.onl-pr i{display:block;height:100%;background:linear-gradient(90deg,#2F5EA8,#0F2342);border-radius:8px;transition:width .4s}
+.seg button:disabled{opacity:.5}
 .parcial{color:var(--mut);font-style:italic;min-height:1.5em;margin:8px 2px 0}
 .aviso{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--warn-soft);font-size:13.5px;margin-top:12px}
 .aviso.info{background:light-dark(rgba(47,94,168,.10),rgba(91,141,239,.14))}
@@ -370,6 +374,66 @@ dialog::backdrop{background:rgba(8,14,26,.35);-webkit-backdrop-filter:blur(6px);
   .cal-nav h3{flex-basis:100%;margin:6px 0 0}
 }
 
+/* página da empresa em abas */
+.abas-emp{display:flex;gap:6px;overflow-x:auto;padding:4px;margin:0 0 16px;border-radius:14px;background:light-dark(rgba(15,35,66,.06),rgba(255,255,255,.06));scrollbar-width:none}
+.abas-emp::-webkit-scrollbar{display:none}
+.abas-emp a{flex:none;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
+.abas-emp a span{font-size:11.5px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:light-dark(rgba(15,35,66,.08),rgba(255,255,255,.1))}
+.abas-emp a.on{background:light-dark(#fff,rgba(255,255,255,.14));color:var(--ink);box-shadow:0 2px 10px -4px rgba(15,35,66,.35)}
+.quadros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.quadro{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;text-decoration:none;color:var(--ink);min-height:150px;transition:transform .15s}
+a.quadro:hover{transform:translateY(-2px)}
+.quadro.destaque{grid-column:1/-1;min-height:0}
+.quadro .rot{margin:0}
+.q-num{font:700 34px/1 var(--fd)}.q-tx{color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.q-tit{font-size:17px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.q-link{text-decoration:none}
+.q-rod{margin-top:auto;font-size:12.5px;color:var(--mut)}.q-alerta{color:#B42318;font-style:normal;font-weight:600}
+.q-acoes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.mov{display:grid}.mov-i{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.mov-i:first-child{border-top:0}
+.mov-d{flex:none;width:84px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}.mov-ic svg{width:16px;height:16px;color:var(--navy)}.mov-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.linhas{display:grid;gap:10px}
+.linha{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;text-decoration:none;color:var(--ink)}
+.linha-c{min-width:0;flex:1}.linha-c b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.linha-c small{display:block;color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag.alerta{background:#FCEAEA;color:#B42318}
+.spin.mini{display:inline-block;width:13px;height:13px;border-width:2px;vertical-align:-2px;margin-right:6px}
+.voltar{margin:0 0 10px}.voltar a{color:var(--acc);text-decoration:none;font-weight:600}
+@media(max-width:600px){.quadros{grid-template-columns:1fr 1fr}.quadros>.quadro:last-child{grid-column:1/-1;min-height:0}.quadro{min-height:120px;padding:14px}.mov-d{width:70px}}
+
+/* painel de reuniões */
+.filtros .vistas{margin-left:auto}
+.heroi{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:26px 28px;border-radius:26px;margin:4px 0 22px;color:#fff;
+  background:radial-gradient(120% 140% at 0% 0%,#3A6BC0 0%,#1B3A6B 45%,#0B1A33 100%);box-shadow:0 30px 60px -30px rgba(11,26,51,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+.heroi::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.heroi-olho{margin:0;font-size:13.5px;opacity:.8}.heroi h2{margin:4px 0 16px;font:700 26px/1.15 var(--fd);color:#fff}
+.heroi-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.heroi-kpis div{padding:12px 12px 10px;border-radius:16px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.heroi-kpis b{display:block;font:700 26px/1.05 var(--fd);font-variant-numeric:tabular-nums}.heroi-kpis span{display:block;font-size:12px;opacity:.78;margin-top:4px}
+.pend{margin:0 0 22px}.pend-l{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.pend-i{flex:none;width:280px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;text-decoration:none;color:var(--ink)}
+.pend-i i{width:6px;align-self:stretch;border-radius:6px;background:var(--emp)}.pend-i span{min-width:0;flex:1}.pend-i b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pend-i small{display:block;color:var(--mut);font-size:12px}.pend-i em{font-style:normal;font-weight:600;font-size:13px;color:var(--acc);white-space:nowrap}
+.rc-grupo{margin:0 0 24px}.rc-grupo h2{display:flex;align-items:center;gap:8px;font:700 18px/1.2 var(--fd);margin:0 0 12px}
+.rc-grupo h2 a{color:inherit;text-decoration:none}.rc-grupo h2 a:hover{text-decoration:underline}.rc-grupo h2 .rc-av{width:30px;height:30px;border-radius:10px;font-size:11.5px}
+.rc-grupo h2 .rc-n{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:light-dark(rgba(15,35,66,.08),rgba(255,255,255,.1));color:var(--mut)}
+.rc-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.rc{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px 16px 22px;border-radius:22px;text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.rc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--emp)}
+.rc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(15,35,66,.55)}
+.rc-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rc-emp{display:flex;align-items:center;gap:10px;min-width:0}.rc-emp b{display:block;font-size:13px}.rc-emp small{display:block;font-size:11.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-av{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;font-weight:700;font-size:12.5px;color:#fff;background:var(--emp);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.rc h3{margin:2px 0 0;font:700 17.5px/1.25 var(--fd)}
+.rc-data{font-size:12px;font-weight:600;color:var(--mut);text-transform:capitalize}
+.rc-man{margin:0;color:var(--mut);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+.rc-man:empty{display:none}
+.rc-pe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:6px}
+.rc-chip{font-size:12px;padding:4px 9px;border-radius:999px;background:light-dark(rgba(15,35,66,.06),rgba(255,255,255,.08));color:var(--ink);font-variant-numeric:tabular-nums}
+.rc-chip.alerta{background:#FCEAEA;color:#B42318;font-weight:600}
+.rc-quem{margin-left:auto}
+@media(max-width:900px){.heroi{grid-template-columns:1fr;padding:22px}.heroi-graf .barras{min-height:110px}}
+@media(max-width:600px){.heroi-kpis{grid-template-columns:1fr 1fr}.heroi h2{font-size:22px}.rc-grade{grid-template-columns:1fr}.filtros .vistas{margin-left:0}.pend-i{width:250px}}
+
 /* entrar e ajustes */
 .entrar{max-width:460px;margin:min(8vh,60px) auto 0}
 .entrar h1{margin:18px 0 6px}
@@ -507,8 +571,8 @@ const ESCOPOS = { setor: "Um setor", empresa: "Empresa toda", comite: "Comitê /
 const CORES_MOMENTO = ["#0F2342", "#2F5EA8", "#7FA3E0", "#1C3A69", "#A9B9D3", "#3E6DB5", "#596B8A", "#C9D4E5"];
 
 /* ---------- estado ---------- */
-const COLECOES = ["empresas", "setores", "pessoas", "reunioes", "documentos", "perfis"];
-const S = { empresas: [], setores: [], pessoas: [], reunioes: [], documentos: [], perfis: [], recebidos: new Set(), carregado: false, modo: "carregando", erro: "", usuario: "" };
+const COLECOES = ["empresas", "setores", "pessoas", "reunioes", "documentos", "perfis", "pautas"];
+const S = { empresas: [], setores: [], pessoas: [], reunioes: [], documentos: [], perfis: [], pautas: [], recebidos: new Set(), carregado: false, modo: "carregando", erro: "", usuario: "" };
 const LOCAL_TRANSC = {};            // transcrições enquanto o banco não abriu
 const TRANSC_CACHE = {};            // transcrições já lidas nesta sessão
 let db = null, ia = null, baixador = null, quem = null;
@@ -796,9 +860,11 @@ function iniciar() {
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => reg.update()).catch(() => {});
     // quando chega uma versão nova do app, recarrega uma vez (nunca no meio de uma gravação)
     let recarregou = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (jaTinha && !recarregou && !gravando()) { recarregou = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (jaTinha && !recarregou && !gravando() && !onlinePendente()) { recarregou = true; location.reload(); } });
   }
   baixador = baixadorLocal;
+  window.addEventListener("beforeunload", (ev) => { if (onlinePendente()) { ev.preventDefault(); ev.returnValue = ""; } });
+  window.__quorumTeste = () => ({ S, ONL, encerrarOnline });   // só para os testes automáticos olharem o estado
   quem = { id: async () => meuPerfil().nome || AJ.ler("nome", "") || S.usuario };
   DIT.obj = ditadoDoNavegador(); if (DIT.obj) ligarDitado(DIT.obj);
   montarIA();
@@ -816,6 +882,7 @@ function ligarColecoes() {
     S.recebidos.add(col); if (S.recebidos.size >= COLECOES.length) { S.carregado = true; clearTimeout(limite); }
     agendar();
   }, (e) => { S.erro = (e && (e.code || e.message)) || "erro"; S.carregado = true; agendar(); })));
+  if (S.modo === "nuvem") desligarOuvintes.push(db.doc("config/transcricao").onSnapshot((d) => { TRANSC_EQUIPE = d && d.exists ? (d.data() || {}) : {}; agendar(); }, () => {}));
   if (S.modo === "nuvem") desligarOuvintes.push(db.doc("config/ia").onSnapshot((d) => { CHAVE_EQUIPE = d && d.exists ? String((d.data() || {}).chave || "") : ""; montarIA(); agendar(); }, () => {}));
   render();
 }
@@ -852,8 +919,10 @@ function ligarDitado(d) {
   });
 }
 function segundosGravados() { return DIT.acumulado + (DIT.inicio ? (Date.now() - DIT.inicio) / 1000 : 0); }
-function tic() { const r = $("#fRelogio"); if (r) r.textContent = tempoTxt(segundosGravados()); const z = $("#fZerar"); if (z && z.hidden && segundosGravados() >= 1) z.hidden = false; const t = $("#ilhaTempo"); if (t) t.textContent = tempoTxt(segundosGravados()); }
-function gravando() { return DIT.estado !== "idle"; }
+function tic() { const r = $("#fRelogio"); if (r) r.textContent = tempoTxt(segundosGravados()); const z = $("#fZerar"); if (z && z.hidden && segundosGravados() >= 1 && !(FORM && FORM.modoGrav === "online" && onlinePossivel())) z.hidden = false; const t = $("#ilhaTempo"); if (t) t.textContent = tempoTxt(segundosGravados()); }
+function gravando() { return DIT.estado !== "idle" || gravandoOnline(); }
+// algo da gravação online ainda não virou texto (não pode recarregar a página)
+function onlinePendente() { return gravandoOnline() || ONL.estado === "gravado" || ONL.estado === "transcrevendo" || ONL.estado === "erro"; }
 // Volta o cronômetro para 00:00 (o texto fica). Gravando: conta de novo a partir de agora.
 function zerarTempo() {
   DIT.acumulado = 0; if (DIT.inicio) DIT.inicio = Date.now();
@@ -875,6 +944,426 @@ function autoSalvar(agora) {
   timerSalvar = setTimeout(() => salvarReuniao(false).catch(() => {}), agora ? 0 : 4000);
 }
 function contaTexto(t) { const n = palavras(t); return n ? plural(n, "palavra", "palavras") : "vazia"; }
+
+/* ---------- reunião online: grava o som da aba da reunião e o seu microfone ---------- */
+// Só no Chrome ou Edge de computador (Mac: a reunião precisa estar numa aba do Chrome; Windows: qualquer janela).
+// São dois áudios separados: o microfone é quem está gravando (Real Forte); o som da aba é o outro lado (cliente).
+// Ao encerrar, os dois áudios vão para o serviço de transcrição escolhido em Ajustes e voltam como conversa,
+// com cada fala marcada pelo lado e pela hora. Daí em diante é igual a uma reunião presencial: Salvar e analisar.
+const ONL = {
+  estado: "idle",          // idle | escolhendo | gravando | pausado | gravado | transcrevendo | pronto | erro
+  reuniaoId: "", tela: null, mic: null, ctx: null, nivel: { mic: null, aba: null }, onda: { mic: [], aba: [] },
+  gravadores: [], partes: [], acum: 0, desde: 0, pip: null, relogioPip: 0, relogioCasa: 0, progresso: "", pct: 0, erro: "",
+  quadros: [], ultimoQuadro: -10, capturando: false, camera: null
+};
+const PARTE_SEG = 15 * 60;   // técnico: o áudio é cortado em pedaços de até 15 min (o serviço aceita no máximo 25 MB por arquivo)
+const TRANSC_PADRAO = { servico: "", chave: "", modeloOpenAI: "gpt-transcribe", modeloLocal: "onnx-community/whisper-base", nomeMic: "Real Forte", nomeAba: "Cliente", identificar: "sim" };
+let TRANSC_EQUIPE = {};      // o que a equipe salvou na nuvem (config/transcricao)
+function cfgTranscricao() {
+  const local = AJ.ler("transcricao", {}), c = Object.assign({}, TRANSC_PADRAO, TRANSC_EQUIPE);
+  Object.keys(local).forEach((k) => { if (local[k]) c[k] = local[k]; });   // o que foi salvo neste aparelho vale por cima
+  return c;
+}
+function onlinePossivel() {
+  const ua = navigator.userAgent;
+  return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.MediaRecorder) && /Chrome\/|Edg\//.test(ua) && !/Android|iPhone|iPad|iPod|Firefox|OPR\//.test(ua);
+}
+function gravandoOnline() { return ONL.estado === "escolhendo" || ONL.estado === "gravando" || ONL.estado === "pausado"; }
+function tempoOnline() { return ONL.acum + (ONL.desde ? (Date.now() - ONL.desde) / 1000 : 0); }
+function pararTudoOnline() {
+  [ONL.tela, ONL.mic].forEach((s) => { if (s) s.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} }); });
+  ONL.tela = ONL.mic = null; ONL.camera = null; clearInterval(ONL.relogioCasa);
+  if (ONL.ctx) { try { ONL.ctx.close(); } catch (_) {} ONL.ctx = null; }
+}
+// nível de som de um áudio (0 a 1), para as ondinhas do quadradinho
+function medidor(ctx, stream) {
+  const an = ctx.createAnalyser(); an.fftSize = 512; ctx.createMediaStreamSource(stream).connect(an);
+  const buf = new Uint8Array(an.fftSize);
+  return () => { an.getByteTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) { const x = (buf[i] - 128) / 128; s += x * x; } return Math.min(1, Math.sqrt(s / buf.length) * 5); };
+}
+
+// 1) Começar: precisa sair direto do toque (o Chrome só abre a escolha da aba e o quadradinho assim).
+function iniciarOnline() {
+  if (!FORM || gravandoOnline() || gravando()) return;
+  if (ONL.partes.length && ONL.estado !== "pronto" && !confirm("Os áudios da gravação anterior ainda não viraram texto. Gravar de novo apaga esses áudios. Continuar?")) return;
+  ONL.erro = ""; ONL.partes = []; ONL.quadros = []; ONL.ultimoQuadro = -10; ONL.acum = 0; ONL.desde = 0; ONL.reuniaoId = FORM.id; ONL.estado = "escolhendo";
+  ONL.ctx = new AudioContext();
+  const pedidoTela = navigator.mediaDevices.getDisplayMedia({
+    video: { frameRate: 2 }, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, suppressLocalAudioPlayback: false },
+    preferCurrentTab: false, selfBrowserSurface: "exclude", systemAudio: "include", surfaceSwitching: "include"
+  });
+  abrirQuadradinho();   // abre já, na mesma hora do toque; enquanto isso ele diz "escolha a aba"
+  pintarOnline();
+  pedidoTela.then(async (tela) => {
+    if (!tela.getAudioTracks().length) {
+      tela.getTracks().forEach((t) => t.stop());
+      return falhaOnline("Faltou ligar “Compartilhar áudio da guia” na janela do Chrome. Toque em Gravar de novo, escolha a aba da reunião e ligue essa opção.");
+    }
+    let mic;
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (_) { tela.getTracks().forEach((t) => t.stop()); return falhaOnline("O microfone não foi liberado. Libere o microfone para este site (cadeado ao lado do endereço) e tente de novo."); }
+    ONL.tela = tela; ONL.mic = mic;
+    // se a pessoa parar pela barra "Parar compartilhamento" do Chrome, encerra do mesmo jeito
+    tela.getAudioTracks()[0].addEventListener("ended", () => { if (gravandoOnline()) encerrarOnline(); });
+    try { await ONL.ctx.resume(); } catch (_) {}
+    ONL.nivel.mic = medidor(ONL.ctx, mic); ONL.nivel.aba = medidor(ONL.ctx, new MediaStream(tela.getAudioTracks()));
+    ONL.onda = { mic: Array(9).fill(0), aba: Array(9).fill(0) };
+    novaParte();
+    ONL.estado = "gravando"; ONL.desde = Date.now();
+    // sem o quadradinho aberto, a própria aba cuida das ondas, dos pedaços e das fotos (mais devagar se estiver em segundo plano)
+    clearInterval(ONL.relogioCasa); ONL.relogioCasa = setInterval(() => { if (!ONL.pip) { atualizarOndas(); girarSePreciso(); capturarQuadro(); } }, 250);
+    DIT.inicio = Date.now(); clearInterval(DIT.relogio); DIT.relogio = setInterval(tic, 500);
+    if (FORM && !FORM.salvoEm) autoSalvar(true);
+    pintarOnline(); pintarIlha();
+  }).catch((x) => {
+    if (x && x.name === "NotAllowedError") { ONL.estado = "idle"; pararTudoOnline(); fecharQuadradinho(); pintarOnline(); pintarIlha(); return; }   // a pessoa cancelou
+    falhaOnline("Não deu para abrir o compartilhamento da aba" + (x && x.message ? " (" + x.message + ")" : "") + ".");
+  });
+}
+function falhaOnline(msg) { ONL.estado = "idle"; ONL.erro = msg; pararTudoOnline(); fecharQuadradinho(); pintarOnline(); pintarIlha(); toast(msg); }
+
+// Grava os dois áudios em pedaços. Cada pedaço é um arquivo completo, com a hora em que começou.
+function novaParte() {
+  const tipo = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported(t)) || "";
+  const parte = { inicio: tempoOnline(), mic: null, aba: null, tipo: tipo || "audio/webm" };
+  const prontos = [];
+  ONL.gravadores = [["mic", ONL.mic], ["aba", new MediaStream(ONL.tela.getAudioTracks())]].map(([lado, stream]) => {
+    const pedacos = [], r = new MediaRecorder(stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
+    r.ondataavailable = (e) => { if (e.data && e.data.size) pedacos.push(e.data); };
+    prontos.push(new Promise((ok) => { r.onstop = () => { parte[lado] = new Blob(pedacos, { type: parte.tipo }); ok(); }; }));
+    r.start(1000); return r;
+  });
+  parte.pronto = Promise.all(prontos);
+  ONL.partes.push(parte);
+}
+function girarSePreciso() {
+  const p = ONL.partes[ONL.partes.length - 1];
+  if (ONL.estado === "gravando" && p && tempoOnline() - p.inicio >= PARTE_SEG) { ONL.gravadores.forEach((r) => { try { r.stop(); } catch (_) {} }); novaParte(); }
+}
+function pausarOnline() {
+  if (ONL.estado === "gravando") {
+    ONL.gravadores.forEach((r) => { try { r.pause(); } catch (_) {} });
+    ONL.acum = tempoOnline(); ONL.desde = 0; DIT.acumulado = segundosGravados(); DIT.inicio = 0; clearInterval(DIT.relogio);
+    ONL.estado = "pausado";
+  } else if (ONL.estado === "pausado") {
+    ONL.gravadores.forEach((r) => { try { r.resume(); } catch (_) {} });
+    ONL.desde = Date.now(); DIT.inicio = Date.now(); clearInterval(DIT.relogio); DIT.relogio = setInterval(tic, 500);
+    ONL.estado = "gravando";
+  }
+  pintarOnline(); pintarIlha();
+}
+
+// 2) Encerrar: fecha os áudios e manda transcrever.
+async function encerrarOnline() {
+  if (ONL.estado === "escolhendo") return;
+  if (ONL.estado !== "gravando" && ONL.estado !== "pausado") return;
+  ONL.acum = tempoOnline(); ONL.desde = 0;
+  DIT.acumulado = segundosGravados(); DIT.inicio = 0; clearInterval(DIT.relogio);
+  ONL.estado = "gravado"; pintarOnline(); pintarIlha();
+  ONL.gravadores.forEach((r) => { try { if (r.state !== "inactive") r.stop(); } catch (_) {} });
+  await Promise.all(ONL.partes.map((p) => p.pronto));
+  pararTudoOnline();
+  if (FORM && FORM.id === ONL.reuniaoId) { FORM.duracaoSeg = Math.round(DIT.acumulado); autoSalvar(true); }
+  transcreverOnline();
+}
+
+// 3) Transcrever. O Quórum mesmo acha os trechos de fala de cada lado (pelo volume do som) e monta os turnos
+//    da conversa na ordem em que aconteceram. Cada turno vai sozinho para o serviço de transcrição; por isso não
+//    depende de o serviço devolver a hora de cada fala. Depois, se ligado, a IA olha o vídeo da reunião
+//    no momento de cada turno do outro lado e lê o nome de quem o app da reunião mostra falando.
+async function transcreverOnline() {
+  const cfg = cfgTranscricao();
+  if (!ONL.partes.length) return;
+  if (!cfg.servico) { ONL.estado = "gravado"; ONL.erro = "Falta escolher o serviço de transcrição em Ajustes › Reunião online. Os áudios estão guardados nesta aba: escolha e toque em Transcrever."; pintarOnline(); return; }
+  if (cfg.servico === "openai" && !cfg.chave) { ONL.estado = "gravado"; ONL.erro = "Falta a chave do serviço de transcrição em Ajustes › Reunião online. Os áudios estão guardados nesta aba."; pintarOnline(); return; }
+  ONL.estado = "transcrevendo"; ONL.erro = ""; ONL.pct = 0; ONL.progresso = "Separando as falas…"; pintarOnline(); pintarIlha();
+  try {
+    // a) turnos de fala de cada parte, com o áudio já cortado
+    const turnos = [];
+    for (const p of ONL.partes) {
+      const mic = p.mic && p.mic.size > 4000 ? await audio16k(p.mic) : null, aba = p.aba && p.aba.size > 4000 ? await audio16k(p.aba) : null;
+      const audios = { mic, aba };
+      montarTurnos(mic ? trechosDeFala(mic) : [], aba ? trechosDeFala(aba) : []).forEach((t) => {
+        const a = audios[t.lado], i0 = Math.max(0, Math.floor((t.ini - 0.25) * 16000)), i1 = Math.min(a.length, Math.ceil((t.fim + 0.25) * 16000));
+        turnos.push({ lado: t.lado, ini: p.inicio + t.ini, fim: p.inicio + t.fim, som: a.slice(i0, i1), texto: "" });
+      });
+    }
+    if (!turnos.length) throw new Error("Não achei fala nos áudios. Confira se a aba da reunião estava com som e se o microfone era o certo.");
+    // b) transcreve cada turno (até 4 ao mesmo tempo no serviço pago; um por vez neste computador)
+    let feitos = 0;
+    const umTurno = async (t) => {
+      t.texto = cfg.servico === "openai" ? await transcreverOpenAI(t.som, cfg) : await transcreverLocal(t.som, cfg, (msg) => { ONL.progresso = msg || ""; pintarOnline(); });
+      t.som = null; feitos++; ONL.pct = feitos / turnos.length * (cfg.identificar === "nao" ? 1 : 0.85);
+      ONL.progresso = `Trecho ${feitos} de ${turnos.length}`; pintarMini(true); const a = $("#onlArea"); if (a) a.innerHTML = htmlAreaOnline();
+    };
+    await emFila(turnos, cfg.servico === "openai" ? 4 : 1, umTurno);
+    const falas = turnos.map((t) => Object.assign(t, { texto: String(t.texto || "").trim() })).filter((t) => t.texto && !alucinacao(t.texto));
+    // c) quem está falando do outro lado, pelo vídeo da reunião
+    if (cfg.identificar !== "nao" && ia && ONL.quadros.length) { ONL.progresso = "Vendo quem estava falando…"; pintarOnline(); await identificarFalantes(falas); }
+    ONL.pct = 1;
+    const conversa = montarConversa(falas, cfg);
+    if (!conversa) throw new Error("Os áudios ficaram sem fala reconhecida. Confira se a aba da reunião estava com som e se o microfone era o certo.");
+    await juntarNaReuniao(ONL.reuniaoId, conversa);
+    ONL.estado = "pronto"; ONL.progresso = ""; pintarOnline(); pintarIlha();
+    toast("Transcrição pronta. Confira o texto e toque em Salvar e analisar.");
+    setTimeout(() => { if (ONL.estado === "pronto") fecharQuadradinho(); }, 8000);
+  } catch (x) {
+    ONL.estado = "erro"; ONL.erro = (x && x.message) || "A transcrição falhou."; pintarOnline(); pintarIlha();
+  }
+}
+async function emFila(itens, quantos, fazer) {
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(quantos, itens.length) }, async () => { while (i < itens.length) await fazer(itens[i++]); }));
+}
+// áudio em 16 mil amostras por segundo, um canal só (o formato que os modelos de transcrição usam)
+async function audio16k(blob) {
+  try {
+    const buf = await new OfflineAudioContext(1, 16000, 16000).decodeAudioData(await blob.arrayBuffer());
+    if (buf.numberOfChannels === 1) return buf.getChannelData(0);
+    const a = buf.getChannelData(0), b = buf.getChannelData(1), m = new Float32Array(a.length);
+    for (let i = 0; i < a.length; i++) m[i] = (a[i] + b[i]) / 2;
+    return m;
+  } catch (_) { return null; }
+}
+// Trechos com fala, pelo volume em janelas de 30 ms. O limite se ajusta ao ruído de fundo de cada áudio.
+function trechosDeFala(audio) {
+  const J = 480, n = Math.floor(audio.length / J), vol = new Float32Array(n);
+  for (let k = 0; k < n; k++) { let s = 0; for (let i = k * J; i < (k + 1) * J; i += 2) s += audio[i] * audio[i]; vol[k] = Math.sqrt(s / (J / 2)); }
+  const ord = Array.from(vol).sort((a, b) => a - b), piso = ord[Math.floor(n * 0.2)] || 0, lim = Math.max(0.006, piso * 3);
+  const reg = []; let ini = -1, fimK = -1;
+  for (let k = 0; k < n; k++) {
+    if (vol[k] > lim) { if (ini < 0) ini = k; fimK = k; }
+    else if (ini >= 0 && (k - fimK) * 0.03 > 0.7) { reg.push({ ini: ini * 0.03, fim: (fimK + 1) * 0.03 }); ini = -1; }
+  }
+  if (ini >= 0) reg.push({ ini: ini * 0.03, fim: (fimK + 1) * 0.03 });
+  return reg.filter((r) => r.fim - r.ini >= 0.4);
+}
+// Junta os trechos em turnos: o mesmo lado continua no mesmo turno até o outro lado falar, uma pausa longa ou 45 s.
+function montarTurnos(mic, aba) {
+  const todos = mic.map((r) => Object.assign({ lado: "mic" }, r)).concat(aba.map((r) => Object.assign({ lado: "aba" }, r))).sort((a, b) => a.ini - b.ini);
+  const turnos = [], ult = { mic: null, aba: null };
+  todos.forEach((r) => {
+    const u = ult[r.lado], o = ult[r.lado === "mic" ? "aba" : "mic"];
+    if (u && r.ini - u.fim < 2.5 && r.fim - u.ini <= 45 && !(o && o.ini > u.ini)) u.fim = r.fim;
+    else { const t = Object.assign({}, r); turnos.push(t); ult[r.lado] = t; }
+  });
+  return turnos;
+}
+// frases que os modelos de transcrição costumam inventar quando só há ruído
+function alucinacao(t) { return /amara\.org|legendas? (pela|por)|obrigad[oa] por assistir|inscreva-se|deixe seu like|^[\s.…,!?-]*$/i.test(t); }
+function wav16k(som) {
+  const b = new ArrayBuffer(44 + som.length * 2), v = new DataView(b), txt = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  txt(0, "RIFF"); v.setUint32(4, 36 + som.length * 2, true); txt(8, "WAVE"); txt(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); txt(36, "data"); v.setUint32(40, som.length * 2, true);
+  for (let i = 0; i < som.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, som[i])) * 0x7fff, true);
+  return new Blob([b], { type: "audio/wav" });
+}
+async function transcreverOpenAI(som, cfg) {
+  for (let tentativa = 0; ; tentativa++) {
+    const fd = new FormData();
+    fd.append("file", wav16k(som), "trecho.wav"); fd.append("model", cfg.modeloOpenAI || TRANSC_PADRAO.modeloOpenAI); fd.append("response_format", "json");
+    let r;
+    try { r = await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + cfg.chave }, body: fd }); }
+    catch (_) { if (tentativa < 2) { await esperar(4000); continue; } throw new Error("Sem internet para falar com o serviço de transcrição. Os áudios continuam guardados nesta aba: toque em Transcrever de novo."); }
+    if (r.ok) { const j = await r.json(); return j.text || ""; }
+    const j = await r.json().catch(() => ({})), m = String((j.error && j.error.message) || "");
+    if ((r.status === 429 && !/quota|billing|credit/i.test(m)) || r.status >= 500) { if (tentativa < 3) { await esperar([4000, 12000, 30000][tentativa]); continue; } }
+    throw new Error(r.status === 401 ? "A chave do serviço de transcrição não foi aceita. Confira em Ajustes › Reunião online."
+      : r.status === 429 ? (/quota|billing|credit/i.test(m) ? "Acabou o crédito do serviço de transcrição." : "O serviço de transcrição pediu para esperar. Tente de novo em alguns minutos.")
+      : r.status === 404 || /model/i.test(m) ? `O serviço não reconheceu o modelo “${cfg.modeloOpenAI}”. Confira em Ajustes › Reunião online.`
+      : `O serviço de transcrição respondeu com erro (${r.status}). ${m}`);
+  }
+}
+const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+// Transcrição neste computador: baixa o modelo uma vez (fica guardado no navegador) e roda aqui, sem custo.
+let TRANSCRITOR = null;
+async function transcreverLocal(som, cfg, aviso) {
+  if (!TRANSCRITOR || TRANSCRITOR.modelo !== cfg.modeloLocal) {
+    aviso("Preparando a transcrição neste computador…");
+    let T;
+    try { T = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js"); }
+    catch (_) { throw new Error("Não deu para baixar o transcritor (precisa de internet na primeira vez)."); }
+    const arquivos = {};
+    const progress_callback = (p) => {
+      if (p.status !== "progress" || !p.total) return;
+      arquivos[p.file] = [p.loaded, p.total];
+      const v = Object.values(arquivos), f = v.reduce((s, x) => s + x[0], 0) / v.reduce((s, x) => s + x[1], 0);
+      aviso("Baixando o modelo de transcrição (só na primeira vez) · " + Math.round(f * 100) + "%");
+    };
+    const gpu = navigator.gpu ? await navigator.gpu.requestAdapter().catch(() => null) : null;
+    let fn;
+    try { fn = await T.pipeline("automatic-speech-recognition", cfg.modeloLocal, gpu ? { device: "webgpu", dtype: { encoder_model: "fp32", decoder_model_merged: "q4" }, progress_callback } : { dtype: "q8", progress_callback }); }
+    catch (x) {
+      if (!gpu) throw new Error("O modelo de transcrição não carregou neste computador.");
+      fn = await T.pipeline("automatic-speech-recognition", cfg.modeloLocal, { dtype: "q8", progress_callback });
+    }
+    TRANSCRITOR = { modelo: cfg.modeloLocal, fn };
+    aviso(null);
+  }
+  const out = await TRANSCRITOR.fn(som, { language: "portuguese", task: "transcribe", chunk_length_s: 30, stride_length_s: 5 });
+  return (out && out.text) || "";
+}
+
+/* fotos da reunião: enquanto o outro lado fala, guarda uma foto da aba a cada 3 s (só na memória desta aba) */
+async function capturarQuadro() {
+  if (ONL.capturando || ONL.estado !== "gravando" || !ONL.tela || cfgTranscricao().identificar === "nao") return;
+  const nivel = ONL.onda.aba[ONL.onda.aba.length - 1] || 0, t = tempoOnline();
+  if (nivel < 0.05 || t - ONL.ultimoQuadro < 3 || ONL.quadros.length >= 1500) return;
+  const trilha = ONL.tela.getVideoTracks()[0]; if (!trilha || trilha.readyState !== "live" || !window.ImageCapture) return;
+  ONL.capturando = true; ONL.ultimoQuadro = t;
+  try {
+    ONL.camera = ONL.camera || new ImageCapture(trilha);
+    const bmp = await ONL.camera.grabFrame(), larg = Math.min(960, bmp.width), alt = Math.round(bmp.height * larg / bmp.width);
+    const tela = new OffscreenCanvas(larg, alt); tela.getContext("2d").drawImage(bmp, 0, 0, larg, alt); bmp.close();
+    ONL.quadros.push({ t, foto: await tela.convertToBlob({ type: "image/jpeg", quality: 0.6 }) });
+  } catch (_) {} finally { ONL.capturando = false; }
+}
+async function base64De(blob) { const b = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+// A IA olha a foto do meio de cada turno do outro lado e lê o nome que o app da reunião mostra em destaque.
+async function identificarFalantes(falas) {
+  const alvos = falas.filter((f) => f.lado === "aba").map((f) => {
+    const meio = (f.ini + f.fim) / 2; let q = null, d = 1e9;
+    ONL.quadros.forEach((x) => { const dd = Math.abs(x.t - meio); if (x.t >= f.ini - 1 && x.t <= f.fim + 1 && dd < d) { d = dd; q = x; } });
+    return q ? { f, q } : null;
+  }).filter(Boolean);
+  for (let k = 0; k < alvos.length; k += 8) {
+    const lote = alvos.slice(k, k + 8), conteudo = [];
+    for (let i = 0; i < lote.length; i++) conteudo.push({ type: "text", text: `Trecho ${i + 1}:` }, { type: "image", source: { type: "base64", media_type: "image/jpeg", data: await base64De(lote[i].q.foto) } });
+    conteudo.push({ type: "text", text: `Cada imagem é a tela de uma reunião online (Google Meet, Microsoft Teams ou Zoom) no momento em que alguém do outro lado estava falando.
+O aplicativo da reunião destaca quem está falando: borda colorida em volta do quadro da pessoa, ícone de som ou ondinhas ao lado do nome, ou o quadro da pessoa em tamanho grande.
+Para cada trecho, escreva o nome exibido da pessoa destacada como falando, do jeito que aparece na tela.
+Se não der para ver com segurança (ninguém destacado, só uma tela compartilhada, nome ilegível ou cortado), responda null. Não adivinhe.
+Responda só com: {"trechos":[{"n":1,"nome":"Nome Exibido"},{"n":2,"nome":null}]}` });
+    try {
+      const r = await ia.json(conteudo);
+      ((r && r.trechos) || []).forEach((x) => { const a = lote[(x.n | 0) - 1]; if (a && x.nome && typeof x.nome === "string") a.f.nome = x.nome.trim().slice(0, 60); });
+    } catch (_) {}   // se a IA falhar, fica o nome do lado ("Cliente")
+    ONL.pct = 0.85 + 0.15 * Math.min(1, (k + 8) / alvos.length); pintarMini(true);
+  }
+}
+// Junta tudo na ordem das falas. Tira o eco: fala do microfone que repete, na mesma hora, o que veio da aba.
+function montarConversa(falas, cfg) {
+  const palavrasDe = (t) => new Set(norm(t).split(/\s+/).filter((w) => w.length > 2));
+  const parecido = (a, b) => { const A = palavrasDe(a), B = palavrasDe(b); if (!A.size || !B.size) return false; let c = 0; A.forEach((w) => { if (B.has(w)) c++; }); return c / Math.min(A.size, B.size) >= 0.6; };
+  const perto = (a, b) => Math.min(a.fim, b.fim) - Math.max(a.ini, b.ini) > -1;   // eco chega quase junto
+  const daAba = falas.filter((f) => f.lado === "aba");
+  const limpas = falas.filter((f) => f.lado === "aba" || !daAba.some((a) => perto(a, f) && parecido(a.texto, f.texto))).sort((a, b) => a.ini - b.ini);
+  // nome de cada fala: do microfone é quem gravou; da aba é quem a IA viu falando (sócio da casa ou cliente)
+  const eu = (meuPerfil().nome || "").trim(), daCasa = (nome) => { const p = norm(nome).split(" ")[0]; return p && S.perfis.some((x) => norm(x.nome || "").split(" ")[0] === p); };
+  const rotulo = (f) => f.lado === "mic" ? cfg.nomeMic + (eu ? " · " + eu : "") : f.nome ? (daCasa(f.nome) ? cfg.nomeMic : cfg.nomeAba) + " · " + f.nome : cfg.nomeAba;
+  const linhas = [];
+  limpas.forEach((f) => { const r = rotulo(f), u = linhas[linhas.length - 1]; if (u && u.r === r && f.ini - u.fim < 15) { u.texto += " " + f.texto; u.fim = f.fim; } else linhas.push({ r, ini: f.ini, fim: f.fim, texto: f.texto }); });
+  return linhas.map((l) => `[${tempoTxt(l.ini)}] ${l.r}: ${l.texto}`).join("\n");
+}
+
+async function juntarNaReuniao(id, conversa) {
+  if (FORM && FORM.id === id) {
+    FORM.transcricao = FORM.transcricao ? FORM.transcricao.replace(/\s+$/, "") + "\n\n" + conversa : conversa;
+    const caixa = $("#fTransc"); if (caixa) { caixa.value = FORM.transcricao; caixa.scrollTop = caixa.scrollHeight; }
+    const c = $("#fConta"); if (c) c.textContent = contaTexto(FORM.transcricao);
+    await salvarReuniao(false);
+    return;
+  }
+  // a pessoa saiu da tela da reunião enquanto transcrevia: grava direto na reunião certa
+  const r = reuniao(id), antes = (await lerTranscricao(id)) || "", texto = antes ? antes.replace(/\s+$/, "") + "\n\n" + conversa : conversa;
+  await salvarTranscricao(id, texto);
+  if (r) { const d = Object.assign({}, r, { palavras: palavras(texto), atualizadoEm: new Date().toISOString() }); delete d.id; await gravar("reunioes", id, d); }
+}
+function baixarAudios() {
+  const nome = ((FORM && FORM.titulo) || "reuniao").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w-]+/g, "_").slice(0, 40);
+  ONL.partes.forEach((p, i) => ["mic", "aba"].forEach((lado) => {
+    if (p[lado]) baixador.save({ filename: `${nome}_${lado === "mic" ? "microfone" : "som-da-reuniao"}${ONL.partes.length > 1 ? "_parte" + (i + 1) : ""}.${p.tipo.includes("mp4") ? "m4a" : "webm"}`, data: p[lado] });
+  }));
+}
+
+/* o quadradinho: janela pequena que fica por cima de tudo (Picture-in-Picture de documento) */
+const CSS_MINI = `*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font:500 12px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(150deg,#2F5EA8,#0B1A33);overflow:hidden;user-select:none}
+.m{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:9px 10px}
+.l1{display:flex;align-items:center;gap:7px}.l1 img{height:15px;flex:none}
+.st{display:flex;align-items:center;gap:5px;font-weight:700;font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt{width:7px;height:7px;border-radius:50%;background:#ff5a52;flex:none;animation:p 1.4s infinite}.pausado .pt{animation:none;background:#FFC24B}.calmo .pt{animation:none;background:#9FB6DD}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(255,90,82,.7)}70%{box-shadow:0 0 0 6px rgba(255,90,82,0)}100%{box-shadow:0 0 0 0 rgba(255,90,82,0)}}
+.t{font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.nv{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px;align-items:center;font-size:10.5px;opacity:.85}
+.ond{display:flex;align-items:center;gap:2px;height:16px}.ond i{flex:1;max-width:4px;border-radius:2px;background:rgba(255,255,255,.8);height:12%;transition:height .12s}
+.bts{display:flex;gap:6px}.bts button{flex:1;border:0;border-radius:8px;padding:6px 0;font-size:12px;font-weight:600;font-family:inherit;color:#fff;background:rgba(255,255,255,.16);cursor:pointer}
+.bts button:hover{background:rgba(255,255,255,.26)}.bts .enc{background:#fff;color:#0F2342}.bts .enc:hover{background:#E8EEF8}
+.pr{height:5px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}.pr i{display:block;height:100%;background:#fff;border-radius:5px;transition:width .4s}
+.tx{font-size:10.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}`;
+async function abrirQuadradinho() {
+  if (!("documentPictureInPicture" in window)) return false;
+  if (ONL.pip && !ONL.pip.closed) return true;
+  try {
+    const w = await documentPictureInPicture.requestWindow({ width: 236, height: 112 });
+    ONL.pip = w; w.document.title = "Quórum · gravando";
+    const st = w.document.createElement("style"); st.textContent = CSS_MINI; w.document.head.appendChild(st);
+    w.document.body.innerHTML = '<div class="m" id="m"></div>';
+    w.document.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-mini]"); if (!b) return;
+      if (b.dataset.mini === "pausar") pausarOnline(); else if (b.dataset.mini === "encerrar") encerrarOnline(); else if (b.dataset.mini === "fechar") w.close();
+    });
+    w.addEventListener("pagehide", () => { clearInterval(ONL.relogioPip); if (ONL.pip === w) ONL.pip = null; pintarOnline(); });
+    // o relógio roda dentro do quadradinho: ele está à vista, então o navegador não o deixa lento
+    ONL.relogioPip = w.setInterval(() => { atualizarOndas(); girarSePreciso(); capturarQuadro(); pintarMini(true); }, 120);
+    pintarMini(); pintarOnline();
+    return true;
+  } catch (_) { pintarOnline(); return false; }
+}
+function fecharQuadradinho() { if (ONL.pip) { try { ONL.pip.close(); } catch (_) {} ONL.pip = null; } }
+function atualizarOndas() {
+  if (ONL.estado !== "gravando") return;
+  ["mic", "aba"].forEach((k) => { const f = ONL.nivel[k]; if (!f) return; ONL.onda[k].push(f()); ONL.onda[k].shift(); });
+}
+function pintarMini(soNumeros) {
+  const w = ONL.pip; if (!w || w.closed) return;
+  const d = w.document, m = d.getElementById("m"); if (!m) return;
+  const e = ONL.estado, logo = `<img src="${LOGO_RF}" alt="Real Forte">`;
+  const ondas = (k) => `<span class="ond" id="o_${k}">${ONL.onda[k].map((v) => `<i style="height:${Math.max(12, Math.round(v * 100))}%"></i>`).join("")}</span>`;
+  if (soNumeros && (e === "gravando" || e === "pausado")) {
+    const t = d.getElementById("mT"); if (t) t.textContent = tempoTxt(tempoOnline());
+    ["mic", "aba"].forEach((k) => { const o = d.getElementById("o_" + k); if (o) [...o.children].forEach((el, i) => { el.style.height = Math.max(12, Math.round(ONL.onda[k][i] * 100)) + "%"; }); });
+    return;
+  }
+  if (soNumeros && e === "transcrevendo") { const p = d.getElementById("mP"); if (p) p.style.width = Math.round(ONL.pct * 100) + "%"; const x = d.getElementById("mX"); if (x) x.textContent = ONL.progresso; return; }
+  if (soNumeros) return;
+  let html;
+  if (e === "escolhendo") html = `<div class="l1">${logo}<span class="st calmo"><i class="pt"></i>Quase lá</span></div><p class="tx" style="white-space:normal">Escolha a aba da reunião e ligue “Compartilhar áudio da guia”.</p><div class="bts"></div>`;
+  else if (e === "gravando" || e === "pausado") html = `<div class="l1 ${e}">${logo}<span class="st ${e}"><i class="pt"></i>${e === "pausado" ? "Pausado" : "Gravando"}</span><span class="t" id="mT">${tempoTxt(tempoOnline())}</span></div>
+    <div class="nv"><span>Você</span>${ondas("mic")}<span>Reunião</span>${ondas("aba")}</div>
+    <div class="bts"><button data-mini="pausar">${e === "pausado" ? "Continuar" : "Pausar"}</button><button class="enc" data-mini="encerrar">Encerrar</button></div>`;
+  else if (e === "gravado" || e === "transcrevendo") html = `<div class="l1">${logo}<span class="st calmo"><i class="pt"></i>${e === "gravado" && ONL.erro ? "Gravado" : "Transcrevendo…"}</span><span class="t">${tempoTxt(ONL.acum)}</span></div>
+    <div class="pr"><i id="mP" style="width:${Math.round(ONL.pct * 100)}%"></i></div><p class="tx" id="mX">${esc(ONL.erro ? "Falta escolher o serviço em Ajustes" : ONL.progresso || "Preparando os áudios…")}</p>`;
+  else if (e === "pronto") html = `<div class="l1">${logo}<span class="st calmo"><i class="pt" style="background:#4ADE80"></i>Transcrição pronta</span></div><p class="tx" style="white-space:normal">Volte à aba do Quórum para analisar.</p><div class="bts"><button data-mini="fechar">Fechar</button></div>`;
+  else if (e === "erro") html = `<div class="l1">${logo}<span class="st calmo"><i class="pt" style="background:#FFC24B"></i>Não transcreveu</span></div><p class="tx" style="white-space:normal">Os áudios estão guardados. Veja o aviso na aba do Quórum.</p><div class="bts"><button data-mini="fechar">Fechar</button></div>`;
+  else html = `<div class="l1">${logo}<span class="st calmo"><i class="pt"></i>Quórum</span></div><div class="bts"><button data-mini="fechar">Fechar</button></div>`;
+  m.innerHTML = html;
+}
+// Atualiza o cartão de gravação (na tela da reunião), o quadradinho e a ilha
+function pintarOnline() {
+  pintarMini(); pintarGravador();
+  const a = $("#onlArea"); if (!a) return;
+  a.innerHTML = htmlAreaOnline();
+}
+function htmlAreaOnline() {
+  const e = ONL.estado, cfg = cfgTranscricao(), outra = FORM && ONL.reuniaoId && FORM.id !== ONL.reuniaoId && e !== "idle";
+  if (outra) { const r = reuniao(ONL.reuniaoId); return `<div class="aviso info" style="margin:0">${ICO.info}<div>Há uma gravação online da reunião <b>${esc((r && r.titulo) || "anterior")}</b> em andamento. <a href="#editar-${esc(ONL.reuniaoId)}">Abrir</a></div></div>`; }
+  const servico = !cfg.servico ? `<b>Falta escolher o serviço de transcrição</b> em <a href="#ajustes">Ajustes › Reunião online</a> (decisão dos sócios). Dá para gravar antes e transcrever depois, sem fechar esta aba.`
+    : cfg.servico === "openai" ? (cfg.chave ? "Transcrição: serviço OpenAI (pago por minuto de áudio)." : `<b>Falta a chave do serviço de transcrição</b> em <a href="#ajustes">Ajustes › Reunião online</a>.`)
+    : "Transcrição: neste computador (sem custo, mais demorada; na primeira vez baixa o modelo).";
+  const passos = `<ol class="onl-passos"><li>Abra a reunião (Meet, Teams, Zoom) numa <b>aba do Chrome</b>. No Windows também pode ser o aplicativo, escolhendo “Tela inteira”.</li><li>Toque no botão vermelho, escolha a aba da reunião e ligue <b>“Compartilhar áudio da guia”</b>.</li><li>Use fone de ouvido: assim o seu microfone não grava a voz do cliente de novo.</li><li>Não feche esta aba do Quórum enquanto grava e transcreve.</li></ol>`;
+  const bt = (acao, rot, cls) => `<button type="button" class="bt peq ${cls || ""}" data-acao="${acao}">${rot}</button>`;
+  if (e === "idle") return `${ONL.erro ? `<div class="aviso" style="margin:0 0 10px">${ICO.alerta}<div>${esc(ONL.erro)}</div></div>` : ""}${passos}<p class="meta" style="margin-top:8px">${servico}</p>${ONL.partes.length ? `<p style="margin-top:10px">${bt("baixarAudios", ICO.baixar + "Baixar os áudios da última gravação")}</p>` : ""}`;
+  if (e === "escolhendo") return `<p class="meta">Escolha a aba da reunião na janela do Chrome e ligue “Compartilhar áudio da guia”.</p>`;
+  if (e === "gravando" || e === "pausado") return `<p class="meta">${e === "pausado" ? "Pausado." : "Gravando o seu microfone e o som da reunião, separados."} O texto aparece aqui quando você encerrar.</p>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${!ONL.pip && "documentPictureInPicture" in window ? bt("abrirQuadradinho", "Mostrar o quadradinho") : ""}${bt("pausarOnline", e === "pausado" ? "Continuar" : "Pausar")}${bt("encerrarOnline", "Encerrar", "prim")}</p>`;
+  if (e === "transcrevendo") return `<p class="meta"><span class="spin mini"></span> Transcrevendo · ${esc(ONL.progresso)}</p><div class="onl-pr"><i style="width:${Math.round(ONL.pct * 100)}%"></i></div>`;
+  if (e === "gravado" || e === "erro") return `<div class="aviso" style="margin:0 0 10px">${ICO.alerta}<div>${esc(ONL.erro || "Gravação encerrada, falta transcrever.")}</div></div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap">${bt("transcreverOnline", "Transcrever", "prim")}${bt("baixarAudios", ICO.baixar + "Baixar os áudios")}</p><p class="meta" style="margin-top:8px">Os áudios só existem nesta aba até ela ser fechada ou recarregada. Na dúvida, baixe.</p>`;
+  if (e === "pronto") return `<div class="aviso info" style="margin:0">${ICO.ia}<div><b>Transcrição pronta</b>, com cada fala marcada como ${esc(cfg.nomeMic)} ou ${esc(cfg.nomeAba)}${cfg.identificar !== "nao" ? " e, quando deu para ver na tela, o nome de quem falou" : ""}. Confira o texto abaixo e toque em <b>Salvar e analisar</b>.</div></div>
+    <p style="margin-top:10px">${bt("baixarAudios", ICO.baixar + "Baixar os áudios")}</p>`;
+  return "";
+}
 
 /* ---------- Dynamic Island ---------- */
 function pintarIlha() {
@@ -914,8 +1403,8 @@ $("#ilha").addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-ilha]"), el = $("#ilha");
   if (!b) { if (gravando()) { el.classList.toggle("aberta"); pintarIlha(); } return; }
   const a = b.dataset.ilha;
-  if (a === "parar") { if (DIT.obj) DIT.obj.stop().catch(() => {}); }
-  else if (a === "continuar") alternarGravacao();
+  if (a === "parar") { if (gravandoOnline()) encerrarOnline(); else if (DIT.obj) DIT.obj.stop().catch(() => {}); }
+  else if (a === "continuar") { if (ONL.estado === "pausado") pausarOnline(); else alternarGravacao(); }
   else if (a === "voltar") location.hash = FORM && FORM.id ? "editar-" + FORM.id : "nova";
   else if (a === "ver") { pronto = null; location.hash = "r-" + b.dataset.id; }
 });
@@ -928,7 +1417,7 @@ function rota() {
   if ((m = h.match(/^editar-(.+)$/))) return { v: "editar", id: m[1] };
   if ((m = h.match(/^r-([^/]+)(?:\/(\w+))?$/))) return { v: "reuniao", id: m[1], aba: m[2] || "inteligencia" };
   if (h === "empresas") return { v: "empresas" };
-  if ((m = h.match(/^e-(.+)$/))) return { v: "empresa", id: m[1] };
+  if ((m = h.match(/^e-([^/]+)(?:\/(.+))?$/))) return { v: "empresa", id: m[1], sub: m[2] || "" };
   if (h === "ajustes") return { v: "ajustes" };
   if (h === "perguntar") return { v: "perguntar" };
   if (h === "perfil") return { v: "perfil" };
@@ -950,7 +1439,7 @@ function render() {
   else if (R.v === "nova" || R.v === "editar") html = telaForm(R);
   else if (R.v === "reuniao") html = telaReuniao(R);
   else if (R.v === "empresas") html = telaEmpresas();
-  else if (R.v === "empresa") html = telaEmpresa(R.id);
+  else if (R.v === "empresa") html = telaEmpresa(R.id, R.sub);
   else if (R.v === "perguntar") html = telaPerguntar();
   else if (R.v === "perfil") html = telaPerfil();
   else html = telaReunioes();
@@ -1017,6 +1506,56 @@ function navegarCal(chave, passo) {
   render();
 }
 
+/* =====================================================================================
+   PAINEL DE REUNIÕES — a tela de Reuniões com vida: resumo do mês, o que precisa de
+   atenção e as reuniões em cartões ricos (manchete da análise, números, empresa).
+   O calendário continua no botão "Calendário".
+   ===================================================================================== */
+const CORES_EMP = ["#1E3A6E", "#2F5EA8", "#0E7490", "#4338CA", "#6D28D9", "#0F766E", "#334155", "#1D4ED8"];
+function corEmpresa(id) { let h = 0; for (const c of String(id || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES_EMP[h % CORES_EMP.length]; }
+function numerosDe(r) {
+  const R = (r.analise || {}).resultados || {}, L = (o, k) => (((o || {})[k]) || []);
+  return { decisoes: L(R.decisoes, "decisoes").length, acoes: L(R.passos, "acoes").length, riscosAltos: L(R.riscos, "riscos").filter((x) => x.gravidade === "alta").length,
+    manchete: ((r.analise || {}).sintese || {}).manchete || "" };
+}
+const DIA_SEM_LONGO = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+function cartaoReuniao(r) {
+  // cartão enxuto: data pequena, título e uma frase em cinza (a manchete da análise)
+  const n = numerosDe(r), d = r.data || hojeISO(), sit = situacao(r), analisando = AN[r.id] && AN[r.id].ativo;
+  const frase = n.manchete || (analisando ? "Analisando a conversa…" : sit === "trans" ? "Transcrita. Toque para analisar." : sit === "ok" ? "" : "Rascunho: falta gravar ou colar a conversa.");
+  return `<a class="rc vidro" href="${esc(linkReuniao(r))}" style="--emp:${corEmpresa(r.empresaId)}">
+    <span class="rc-data">${DIA_SEM_LONGO[dataDe(d).getDay()]}, ${+d.slice(8, 10)} ${MESES[+d.slice(5, 7) - 1]}${d > hojeISO() ? " · agendada" : ""}</span>
+    <h3>${esc(r.titulo || "Reunião sem título")}</h3>
+    <p class="rc-man">${esc(frase)}</p></a>`;
+}
+// grade de cartões de uma lista de reuniões (usada no painel e dentro de cada empresa)
+function gradeReunioes(rs) { return `<div class="rc-grade">${rs.map(cartaoReuniao).join("")}</div>`; }
+function painelReunioes(lista) {
+  const hoje = hojeISO(), mesAtual = hoje.slice(0, 7), doMes = lista.filter((r) => String(r.data || "").slice(0, 7) === mesAtual);
+  const horas = doMes.reduce((s, r) => s + (r.duracaoSeg || 0), 0) / 3600;
+  const acoes = doMes.reduce((s, r) => s + numerosDe(r).acoes, 0);
+  const empresasAtivas = new Set(doMes.map((r) => r.empresaId).filter(Boolean)).size;
+  const h = new Date().getHours(), saud = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite", nome = (meuPerfil().nome || "").split(" ")[0];
+  const pend = lista.filter((r) => !r.analise && !(AN[r.id] && AN[r.id].ativo)).slice(0, 6);
+  // um bloco por empresa; a empresa com reunião mais recente vem primeiro (a lista já chega ordenada por data)
+  const ordem = [], porEmp = {};
+  lista.forEach((r) => { const k = r.empresaId || ""; if (!porEmp[k]) { porEmp[k] = []; ordem.push(k); } porEmp[k].push(r); });
+  const blocos = ordem.map((k) => { const e = empresa(k), rs = porEmp[k];
+    return `<section class="rc-grupo" style="--emp:${corEmpresa(k)}"><h2><span class="rc-av">${esc(iniciais(e ? e.nome : "?"))}</span>${e ? `<a href="#e-${esc(k)}/reunioes">${esc(e.nome)}</a>` : "Sem empresa"}<span class="rc-n">${rs.length}</span></h2>${gradeReunioes(rs)}</section>`; }).join("");
+  return `<section class="heroi">
+      <div class="heroi-txt"><p class="heroi-olho">${saud}${nome ? ", " + esc(nome) : ""}</p>
+        <h2>${MESES_LONGOS[+mesAtual.slice(5, 7) - 1].replace(/^./, (c) => c.toUpperCase())} em números</h2>
+        <div class="heroi-kpis">
+          <div><b>${doMes.length}</b><span>${doMes.length === 1 ? "reunião" : "reuniões"}</span></div>
+          <div><b>${horas >= 1 ? horas.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "h" : Math.round(horas * 60) + " min"}</b><span>gravados</span></div>
+          <div><b>${acoes}</b><span>${acoes === 1 ? "ação combinada" : "ações combinadas"}</span></div>
+          <div><b>${empresasAtivas}</b><span>${empresasAtivas === 1 ? "empresa atendida" : "empresas atendidas"}</span></div>
+        </div></div>
+    </section>
+    ${pend.length ? `<section class="pend"><p class="rot">Precisa de você</p><div class="pend-l">${pend.map((r) => `<a class="pend-i vidro" href="${esc(linkReuniao(r))}" style="--emp:${corEmpresa(r.empresaId)}"><i></i><span><b>${esc(r.titulo || "Reunião sem título")}</b><small>${r.palavras ? "Transcrita, falta analisar" : "Rascunho, falta a conversa"} · ${dataBR(r.data || hoje)}</small></span><em>${r.palavras ? "Analisar ›" : "Continuar ›"}</em></a>`).join("")}</div></section>` : ""}
+    ${blocos || '<p class="meta">Nada encontrado com esse filtro.</p>'}`;
+}
+
 /* ---------- tela: lista de reuniões ---------- */
 const FILTRO = { busca: "", empresa: "" };
 function telaReunioes() {
@@ -1026,9 +1565,11 @@ function telaReunioes() {
     <p style="margin-top:16px"><a class="bt prim" href="${S.empresas.length ? "#nova" : "#empresas"}">${S.empresas.length ? "Gravar a primeira" : "Cadastrar empresa"}</a></p></section>`;
   const q = norm(FILTRO.busca);
   const lista = reunioesOrd().filter((r) => (!FILTRO.empresa || r.empresaId === FILTRO.empresa) && (!q || norm([r.titulo, (empresa(r.empresaId) || {}).nome, (r.participantes || []).map((p) => p.nome).join(" ")].join(" ")).includes(q)));
+  const vista = AJ.ler("vistaReunioes", "painel");
   return cab + `<div class="filtros"><input type="search" id="busca" placeholder="Buscar por título, empresa ou pessoa" value="${esc(FILTRO.busca)}" aria-label="Buscar">
-      <select id="filtroEmp" aria-label="Empresa"><option value="">Todas as empresas</option>${empresasOrd().map((e) => `<option value="${esc(e.id)}" ${FILTRO.empresa === e.id ? "selected" : ""}>${esc(e.nome)}</option>`).join("")}</select></div>
-    ${calendario(lista, "geral")}`;
+      <select id="filtroEmp" aria-label="Empresa"><option value="">Todas as empresas</option>${empresasOrd().map((e) => `<option value="${esc(e.id)}" ${FILTRO.empresa === e.id ? "selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
+      <div class="cal-modos vistas" role="group" aria-label="Ver como">${[["painel", "Painel"], ["calendario", "Calendário"]].map(([k, v]) => `<button class="${vista === k ? "on" : ""}" data-vistar="${k}">${v}</button>`).join("")}</div></div>
+    ${vista === "calendario" ? calendario(lista, "geral") : painelReunioes(lista)}`;
 }
 function itemReuniao(r) {
   const e = empresa(r.empresaId), d = r.data || hojeISO();
@@ -1046,7 +1587,7 @@ function novoForm(id) {
     id: r ? r.id : uid("r"), titulo: r ? r.titulo || "" : "", data: r ? r.data || hojeISO() : hojeISO(), empresaId: r ? r.empresaId || "" : (FILTRO.empresa || ""),
     escopo: r ? r.escopo || "setor" : "setor", setorIds: r ? (r.setorIds || []).slice() : [], objetivo: r ? r.objetivo || "" : "",
     participantes: r ? JSON.parse(JSON.stringify(r.participantes || [])) : [], transcricao: r ? null : "", duracaoSeg: r ? r.duracaoSeg || 0 : 0,
-    salvoEm: r ? r.atualizadoEm || r.criadoEm : "", criadoEm: r ? r.criadoEm : "", criadoPor: r ? r.criadoPor || "" : "", analise: r ? r.analise || null : null
+    modoGrav: AJ.ler("modoGrav", "presencial"), salvoEm: r ? r.atualizadoEm || r.criadoEm : "", criadoEm: r ? r.criadoEm : "", criadoPor: r ? r.criadoPor || "" : "", analise: r ? r.analise || null : null
   };
 }
 function telaForm(R) {
@@ -1071,12 +1612,15 @@ function telaForm(R) {
       </div></section>`;
   const t = F.transcricao == null ? "" : F.transcricao;
   const semMic = DIT.obj === null;
-  const grav = `<section class="vidro cartao" style="padding:0;overflow:hidden" id="gravCartao">
-      <div class="grav"><button class="rec" id="rec" ${DIT.obj ? "" : "disabled"} aria-label="Gravar"><span></span></button>
+  const podeOnline = onlinePossivel(), online = podeOnline && F.modoGrav === "online";
+  const modos = podeOnline ? `<div class="grav-modo"><div class="seg" role="group" aria-label="Tipo de reunião">${[["presencial", "Presencial"], ["online", "Reunião online"]].map(([k, v]) => `<button type="button" data-modograv="${k}" aria-pressed="${(F.modoGrav || "presencial") === k}" ${gravando() ? "disabled" : ""}>${v}</button>`).join("")}</div></div>` : "";
+  const grav = `<section class="vidro cartao${online ? " online" : ""}" style="padding:0;overflow:hidden" id="gravCartao">${modos}
+      <div class="grav"><button class="rec" id="rec" ${DIT.obj || online ? "" : "disabled"} aria-label="Gravar"><span></span></button>
         <div class="grav-info"><b id="recRot">Gravar</b><small id="recAjuda"></small></div><div class="relogio-box"><div class="relogio" id="fRelogio">${tempoTxt(segundosGravados())}</div><button type="button" class="bt peq fant zerar" id="fZerar" data-acao="zerarTempo" title="Volta o cronômetro para 00:00. O texto não é apagado.">↺ Zerar tempo</button></div></div>
       <div class="ondas" aria-hidden="true">${Array.from({ length: 64 }, (_, i) => `<i style="animation-delay:${(i % 9 * .1).toFixed(1)}s"></i>`).join("")}</div>
       <div style="padding:18px 24px 24px">
-        ${semMic ? `<div class="aviso info" style="margin:0 0 14px">${ICO.info}<div><b>Este navegador não transcreve voz.</b> Abra o Quórum no Chrome (Android ou computador) ou no Safari (iPhone). Enquanto isso, dá para colar a transcrição ou subir um arquivo.</div></div>` : ""}
+        ${online ? `<div id="onlArea" class="onl-area">${htmlAreaOnline()}</div>` : ""}
+        ${semMic && !online ? `<div class="aviso info" style="margin:0 0 14px">${ICO.info}<div><b>Este navegador não transcreve voz.</b> Abra o Quórum no Chrome (Android ou computador) ou no Safari (iPhone). Enquanto isso, dá para colar a transcrição ou subir um arquivo.</div></div>` : ""}
         <div class="cartao-cab" style="margin-bottom:8px"><div><h2>Transcrição</h2><p><span id="fConta">${contaTexto(t)}</span> · dá para corrigir à mão, colar ou subir um arquivo</p></div>
           <label class="bt peq">${ICO.subir}Subir arquivo<input type="file" id="fArquivo" accept=".txt,.vtt,.srt,.md,text/plain,text/vtt" hidden></label></div>
         <textarea id="fTransc" rows="12" placeholder="Aperte o botão vermelho e fale. Ou cole aqui o texto da reunião.">${esc(t)}</textarea>
@@ -1092,6 +1636,7 @@ function telaForm(R) {
 }
 function pintarGravador() {
   const rec = $("#rec"); if (!rec) return;
+  if (FORM && FORM.modoGrav === "online" && onlinePossivel()) return pintarGravadorOnline(rec);
   const gr = gravando(), st = DIT.estado;
   rec.classList.toggle("on", gr); rec.disabled = !DIT.obj; rec.setAttribute("aria-label", gr ? "Parar" : "Gravar");
   $("#gravCartao").classList.toggle("gravando", st === "listening");
@@ -1099,6 +1644,16 @@ function pintarGravador() {
   const temTexto = FORM && FORM.transcricao;
   $("#recRot").textContent = DIT.obj === undefined ? "Ligando o microfone…" : DIT.obj === null ? "Este navegador não grava" : st === "starting" ? "Abrindo o microfone…" : st === "listening" ? "Gravando" : st === "finishing" ? "Terminando…" : temTexto ? "Continuar gravando" : "Gravar";
   $("#recAjuda").textContent = DIT.obj === null ? "Abra no Chrome ou no Safari. Ou cole a transcrição abaixo." : gr ? "Fale normalmente e deixe a tela ligada. Toque no quadrado para parar." : temTexto ? "Grava em seguida do texto que já existe." : "Toque no botão vermelho. Grava sem limite de tempo; precisa de internet.";
+}
+
+function pintarGravadorOnline(rec) {
+  const e = ONL.estado, gr = e === "gravando" || e === "pausado", outra = ONL.reuniaoId && FORM && FORM.id !== ONL.reuniaoId && e !== "idle";
+  rec.classList.toggle("on", gr); rec.setAttribute("aria-label", gr ? "Encerrar" : "Gravar reunião online");
+  rec.disabled = !!outra || e === "escolhendo" || e === "transcrevendo" || DIT.estado !== "idle";
+  $("#gravCartao").classList.toggle("gravando", e === "gravando");
+  const z = $("#fZerar"); if (z) z.hidden = true;
+  $("#recRot").textContent = e === "escolhendo" ? "Escolha a aba da reunião…" : e === "gravando" ? "Gravando a reunião online" : e === "pausado" ? "Pausado" : e === "transcrevendo" ? "Transcrevendo…" : FORM && FORM.transcricao ? "Continuar gravando online" : "Gravar reunião online";
+  $("#recAjuda").textContent = gr ? "O quadradinho fica por cima da reunião. Toque no quadrado vermelho para encerrar." : e === "transcrevendo" ? "Pode continuar usando o computador. Não feche esta aba." : "Grava o som da reunião e o seu microfone, separados.";
 }
 
 /* ---------- salvar a reunião ---------- */
@@ -1492,19 +2047,100 @@ function telaEmpresas() {
     return `<a class="emp vidro" href="#e-${esc(e.id)}"><span class="emp-ini">${esc(iniciais(e.nome))}</span><h3>${esc(e.nome)}</h3><p>${esc([e.segmento, e.cidade].filter(Boolean).join(" · ") || "—")}</p>
       <div class="num-linha"><span><b>${setoresDa(e.id).length}</b> setores</span><span><b>${nr}</b> reuniões</span></div></a>`; }).join("")}</div>`;
 }
-function telaEmpresa(id) {
+/* =====================================================================================
+   PÁGINA DA EMPRESA EM ABAS — a tela principal mostra só um resumo; cada coisa fica
+   guardada na sua aba, com data, e abre quando a pessoa toca.
+   Rotas: #e-<id> (resumo) · #e-<id>/reunioes · /documentos · /documentos/<docId> · /pautas · /pautas/<pautaId> · /setores
+   ===================================================================================== */
+// Pautas: coleção "pautas" (uma por preparo, com data). A pauta antiga, guardada dentro da empresa, entra na lista também.
+function pautasDa(empresaId) {
+  const e = empresa(empresaId) || {}, lista = S.pautas.filter((p) => p.empresaId === empresaId);
+  if (e.pauta && !lista.some((p) => p.em === e.pauta.em)) lista.push(Object.assign({ id: "antiga-" + empresaId, empresaId, antiga: true }, e.pauta));
+  return lista.sort((a, b) => String(b.em || "").localeCompare(String(a.em || "")));
+}
+function pautaPorId(id) { if (String(id).startsWith("antiga-")) return pautasDa(id.slice(7)).find((p) => p.id === id); return S.pautas.find((p) => p.id === id); }
+function pautaTextoDe(p) {
+  const e = empresa(p.empresaId) || {};
+  return [`Pauta — ${e.nome || ""} (${new Date(p.em).toLocaleDateString("pt-BR")})`, p.objetivo ? "Objetivo: " + p.objetivo : "", "",
+    ...(p.pauta || []).map((x, i) => `${i + 1}. ${x.tema}${x.minutos ? " (" + x.minutos + " min)" : ""} — ${x.por_que}`),
+    (p.cobrar || []).length ? "\nCobrar:\n" + p.cobrar.map((c) => "- " + c.o_que + (c.quem ? " (" + c.quem + ")" : "") + (c.combinado_em ? " — combinado em " + c.combinado_em : "")).join("\n") : "",
+    (p.perguntas || []).length ? "\nPerguntas:\n" + p.perguntas.map((q) => "- " + q).join("\n") : "",
+    (p.pedir || []).length ? "\nPedir ao cliente:\n" + p.pedir.map((q) => "- " + q).join("\n") : ""].filter((x) => x !== "").join("\n");
+}
+const minutosDe = (p) => (p.pauta || []).reduce((s, x) => s + (x.minutos || 0), 0);
+const quandoTxt = (iso) => iso ? new Date(iso).toLocaleDateString("pt-BR") : "";
+function abasEmpresa(id, atual) {
+  const abas = [["", "Resumo"], ["reunioes", "Reuniões", reunioesOrd().filter((r) => r.empresaId === id).length], ["documentos", "Documentos", documentosDa(id).length], ["pautas", "Pautas", pautasDa(id).length], ["setores", "Setores", setoresDa(id).length]];
+  return `<nav class="abas-emp" aria-label="Seções da empresa">${abas.map(([k, v, n]) => `<a href="#e-${esc(id)}${k ? "/" + k : ""}" class="${atual === k ? "on" : ""}">${v}${n ? `<span>${n}</span>` : ""}</a>`).join("")}</nav>`;
+}
+function botaoEnviarArquivo(id, rotulo) { return `<label class="bt peq">${ICO.subir}${rotulo || "Enviar arquivo"}<input type="file" id="docArq" data-id="${esc(id)}" accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.md,.json" hidden></label>`; }
+
+// Resumo: quatro quadros curtos + o que aconteceu por último
+function resumoEmpresa(id) {
+  const rs = reunioesOrd().filter((r) => r.empresaId === id), ds = documentosDa(id), ps = pautasDa(id), ss = setoresDa(id), p = ps[0];
+  const altos = ds.reduce((n, d) => n + ((d.leitura && d.leitura.alertas) || []).filter((a) => a.gravidade === "alta").length, 0);
+  const fazendo = PAUTA_FAZENDO[id];
+  const q = (aba, titulo, corpo, rodape) => `<a class="quadro vidro" href="#e-${esc(id)}/${aba}"><p class="rot">${titulo}</p>${corpo}${rodape ? `<span class="q-rod">${rodape}</span>` : ""}</a>`;
+  const quadros = [
+    `<div class="quadro vidro destaque"><p class="rot">Próxima reunião</p>${fazendo ? `<p class="meta"><span class="spin mini"></span>Montando a pauta…</p>`
+      : p ? `<a class="q-link" href="#e-${esc(id)}/pautas/${esc(p.id)}"><b class="q-tit">${esc(p.objetivo || "Pauta preparada")}</b></a><span class="q-rod">${plural((p.pauta || []).length, "tema", "temas")}${minutosDe(p) ? " · " + minutosDe(p) + " min" : ""} · ${quandoTxt(p.em)}</span>`
+      : `<p class="meta">A IA monta a pauta com o que ficou combinado, as pendências e os documentos.</p>`}
+      <p class="q-acoes">${p && !fazendo ? `<a class="bt peq" href="#e-${esc(id)}/pautas/${esc(p.id)}">Abrir</a>` : ""}${fazendo ? "" : `<button class="bt peq ${p ? "fant" : "acc"}" data-acao="prepararPauta" data-id="${esc(id)}">${ICO.ia}${p ? "Nova pauta" : "Preparar pauta"}</button>`}</p></div>`,
+    q("documentos", "Documentos", ds.length ? `<b class="q-num">${ds.length}</b><span class="q-tx">último: ${esc(ds[0].nome)}</span>` : `<span class="q-tx">Nenhum ainda</span>`, ds.length ? quandoTxt(ds[0].enviadoEm) + (altos ? ` · <em class="q-alerta">${plural(altos, "alerta alto", "alertas altos")}</em>` : "") : "Toque para enviar"),
+    q("reunioes", "Reuniões", rs.length ? `<b class="q-num">${rs.length}</b><span class="q-tx">última: ${esc(rs[0].titulo || "Reunião")}</span>` : `<span class="q-tx">Nenhuma ainda</span>`, rs.length ? dataBR(rs[0].data) : "Toque para ver o calendário"),
+    q("setores", "Setores", ss.length ? `<b class="q-num">${ss.length}</b><span class="q-tx">${esc(ss.slice(0, 3).map((s) => s.nome).join(", "))}${ss.length > 3 ? "…" : ""}</span>` : `<span class="q-tx">Nenhum ainda</span>`, "")
+  ];
+  // linha do tempo: as últimas coisas que aconteceram com a empresa
+  const ev = [].concat(
+    rs.map((r) => ({ em: r.data || "", ic: ICO.ia, tx: (r.analise ? "Reunião analisada: " : "Reunião registrada: ") + (r.titulo || "sem título"), href: linkReuniao(r) })),
+    ds.map((d) => ({ em: String(d.enviadoEm || "").slice(0, 10), ic: ICO.doc, tx: "Documento enviado: " + d.nome, href: `#e-${id}/documentos/${d.id}` })),
+    ps.map((x) => ({ em: String(x.em || "").slice(0, 10), ic: ICO.ia, tx: "Pauta preparada: " + (x.objetivo || ""), href: `#e-${id}/pautas/${x.id}` }))
+  ).filter((x) => x.em).sort((a, b) => b.em.localeCompare(a.em)).slice(0, 6);
+  return `<div class="quadros">${quadros.join("")}</div>
+    ${ev.length ? `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Últimos movimentos</h2></div></div><div class="mov">${ev.map((x) => `<a class="mov-i" href="${esc(x.href)}"><span class="mov-d">${dataBR(x.em)}</span><span class="mov-ic">${x.ic}</span><span class="mov-t">${esc(x.tx)}</span></a>`).join("")}</div></section>` : ""}`;
+}
+function linhaDocumento(id, d) {
+  const L = d.leitura, lendo = DOC_LENDO[d.id], altos = L ? L.alertas.filter((a) => a.gravidade === "alta").length : 0;
+  return `<a class="linha vidro" href="#e-${esc(id)}/documentos/${esc(d.id)}"><span class="doc-ico">${ICO.doc}</span><span class="linha-c"><b>${esc(L && L.titulo ? L.titulo : d.nome)}</b><small>${esc(d.nome)} · ${quandoTxt(d.enviadoEm)}${d.enviadoPor ? " · " + esc(d.enviadoPor) : ""}</small></span>
+    ${lendo ? `<span class="tag trans"><span class="spin mini"></span>Lendo</span>` : !L ? `<span class="tag rasc"><i></i>Não lido</span>` : altos ? `<span class="tag alerta"><i></i>${plural(altos, "alerta", "alertas")}</span>` : `<span class="tag ok"><i></i>Lido</span>`}</a>`;
+}
+function linhaPauta(id, p) {
+  return `<a class="linha vidro" href="#e-${esc(id)}/pautas/${esc(p.id)}"><span class="data-box"><b>${new Date(p.em).getDate()}</b><small>${MESES[new Date(p.em).getMonth()]}</small></span><span class="linha-c"><b>${esc(p.objetivo || "Pauta")}</b><small>${plural((p.pauta || []).length, "tema", "temas")}${minutosDe(p) ? " · " + minutosDe(p) + " min" : ""}${p.por ? " · " + esc(p.por) : ""}</small></span></a>`;
+}
+function detalhePauta(id, p) {
+  const tot = minutosDe(p), lista = (rot, xs) => xs && xs.length ? `<div><p class="rot">${rot}</p><ul class="doc-ul">${xs.join("")}</ul></div>` : "";
+  return `<section class="vidro cartao"><p class="meta" style="margin:0 0 6px">Preparada em ${new Date(p.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}${p.por ? " por " + esc(p.por) : ""}</p>
+    ${p.objetivo ? `<p class="manchete" style="font-size:19px">${esc(p.objetivo)}</p>` : ""}
+    <ol class="pauta">${(p.pauta || []).map((x) => `<li><b>${esc(x.tema)}</b>${x.minutos ? `<span class="min">${x.minutos} min</span>` : ""}<p>${esc(x.por_que)}</p></li>`).join("")}</ol>${tot ? `<p class="meta">Total: ${tot} min</p>` : ""}
+    <div class="grade2" style="margin-top:12px">
+      ${lista("Cobrar", (p.cobrar || []).map((c) => `<li>${esc(c.o_que)}${c.quem ? ` <span class="meta">· ${esc(c.quem)}</span>` : ""}${c.combinado_em ? ` <span class="meta">· ${esc(c.combinado_em)}</span>` : ""}</li>`))}
+      ${lista("Perguntar", (p.perguntas || []).map((q) => `<li>${esc(q)}</li>`))}
+      ${lista("Pedir ao cliente", (p.pedir || []).map((q) => `<li>${esc(q)}</li>`))}
+      ${lista("Cuidado", (p.cuidado || []).map((q) => `<li>${esc(q)}</li>`))}</div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="bt peq" data-acao="copiarPauta" data-id="${esc(p.id)}">${ICO.copiar}Copiar pauta</button><button class="bt peq prim" data-acao="gravarComPauta" data-id="${esc(p.id)}">Gravar com esta pauta</button>
+      ${p.antiga ? "" : `<button class="bt peq fant perigo" data-acao="apagarPauta" data-id="${esc(p.id)}" style="margin-left:auto">${ICO.lixo}Excluir</button>`}</p></section>`;
+}
+function telaEmpresa(id, sub) {
   const e = empresa(id);
   if (!e) return `<section class="vidro cartao vazio"><h2>Empresa não encontrada</h2><p><a class="bt" href="#empresas">Voltar</a></p></section>`;
-  const rs = reunioesOrd().filter((r) => r.empresaId === id);
+  const [aba, item] = String(sub || "").split("/");
+  const voltar = (ab, rot) => `<p class="voltar"><a href="#e-${esc(id)}/${ab}">‹ ${rot}</a></p>`;
+  let corpo;
+  if (aba === "reunioes") { const rs = reunioesOrd().filter((r) => r.empresaId === id), vista = AJ.ler("vistaReunioes", "painel");
+    corpo = `<div class="filtros" style="justify-content:flex-end"><div class="cal-modos vistas" role="group" aria-label="Ver como">${[["painel", "Cartões"], ["calendario", "Calendário"]].map(([k, v]) => `<button class="${vista === k ? "on" : ""}" data-vistar="${k}">${v}</button>`).join("")}</div></div>
+      ${vista === "calendario" ? `<section class="vidro cartao">${calendario(rs, "e-" + id, id)}</section>` : rs.length ? `<section class="rc-grupo" style="--emp:${corEmpresa(id)}">${gradeReunioes(rs)}</section>` : `<section class="vidro cartao vazio"><h2>Nenhuma reunião ainda</h2><p>Toque em Nova reunião, lá em cima.</p></section>`}`; }
+  else if (aba === "documentos" && item) { const d = S.documentos.find((x) => x.id === item); corpo = voltar("documentos", "Documentos") + (d ? `<section class="vidro cartao">${cartaoDocumento(d)}</section>` : `<section class="vidro cartao vazio"><p>Documento não encontrado (pode ter sido excluído).</p></section>`); }
+  else if (aba === "documentos") corpo = `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Documentos e planilhas</h2><p>Cada arquivo fica guardado aqui com a data. Toque para ver o que a IA leu.</p></div>${botaoEnviarArquivo(id)}</div>
+      <div class="linhas">${documentosDa(id).map((d) => linhaDocumento(id, d)).join("") || '<p class="meta">Nenhum documento ainda. Planilhas (.xlsx, .xls, .csv) e textos (.txt) funcionam.</p>'}</div></section>`;
+  else if (aba === "pautas" && item) { const p = pautaPorId(item); corpo = voltar("pautas", "Pautas") + (p ? detalhePauta(id, p) : `<section class="vidro cartao vazio"><p>Pauta não encontrada (pode ter sido excluída).</p></section>`); }
+  else if (aba === "pautas") corpo = `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Pautas</h2><p>Cada pauta preparada fica guardada com a data.</p></div>${PAUTA_FAZENDO[id] ? `<span class="meta"><span class="spin mini"></span>Montando…</span>` : `<button class="bt peq acc" data-acao="prepararPauta" data-id="${esc(id)}">${ICO.ia}Nova pauta</button>`}</div>
+      <div class="linhas">${pautasDa(id).map((p) => linhaPauta(id, p)).join("") || '<p class="meta">Nenhuma pauta ainda.</p>'}</div></section>`;
+  else if (aba === "setores") corpo = `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Setores</h2><p>Áreas da empresa que participam das conversas.</p></div><button class="bt peq" data-acao="novoSetorEmp" data-id="${esc(id)}">${ICO.mais}Setor</button></div>
+      ${setoresDa(id).map((s) => `<div class="setor-l"><span><b>${esc(s.nome)}</b>${s.responsavel ? `<div class="meta">Responsável: ${esc(s.responsavel)}</div>` : ""}</span><span><button class="bt peq fant" data-acao="editarSetor" data-id="${esc(s.id)}" aria-label="Editar ${esc(s.nome)}">${ICO.editar}</button></span></div>`).join("") || '<p class="meta">Nenhum setor ainda.</p>'}</section>`;
+  else corpo = resumoEmpresa(id);
   return `<header class="cab"><div><p class="olho"><a href="#empresas" style="color:inherit;text-decoration:none">Empresas</a></p><h1>${esc(e.nome)}</h1><p class="sub">${esc([e.segmento, e.cidade].filter(Boolean).join(" · "))}</p></div>
     <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt" data-acao="editarEmpresa" data-id="${esc(id)}">${ICO.editar}Editar</button><a class="bt acc" href="#nova" data-acao="gravarNaEmpresa" data-id="${esc(id)}"><span class="btn-nova ponto" style="all:unset;width:9px;height:9px;border-radius:50%;background:#fff"></span>Nova reunião</a></span></header>
-    ${cartaoPauta(e)}
-    <section class="vidro cartao"><div class="cartao-cab"><div><h2>Documentos e planilhas</h2><p>Mande uma planilha ou texto da empresa (vendas, estoque, DRE, folha…). A IA lê, explica o que está acontecendo e usa isso nas próximas análises.</p></div>
-      <label class="bt peq">${ICO.subir}Enviar arquivo<input type="file" id="docArq" data-id="${esc(id)}" accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.md,.json" hidden></label></div>
-      ${documentosDa(id).map(cartaoDocumento).join("") || '<p class="meta">Nenhum documento ainda. Planilhas (.xlsx, .xls, .csv) e textos (.txt) funcionam.</p>'}</section>
-    <section class="vidro cartao"><div class="cartao-cab"><div><h2>Setores</h2><p>Áreas da empresa que participam das conversas.</p></div><button class="bt peq" data-acao="novoSetorEmp" data-id="${esc(id)}">${ICO.mais}Setor</button></div>
-      ${setoresDa(id).map((s) => `<div class="setor-l"><span><b>${esc(s.nome)}</b>${s.responsavel ? `<div class="meta">Responsável: ${esc(s.responsavel)}</div>` : ""}</span><span><button class="bt peq fant" data-acao="editarSetor" data-id="${esc(s.id)}" aria-label="Editar ${esc(s.nome)}">${ICO.editar}</button></span></div>`).join("") || '<p class="meta">Nenhum setor ainda.</p>'}</section>
-    <section class="vidro cartao"><div class="cartao-cab"><div><h2>Reuniões</h2><p>Toque num dia para ver ou marcar uma reunião.</p></div></div>${calendario(rs, "e-" + id, id)}</section>`;
+    ${abasEmpresa(id, aba || "")}${corpo}`;
 }
 const dlg = $("#dlg");
 function abrirDialogo(titulo, sub, campos, aoSalvar, extra) {
@@ -1708,9 +2344,6 @@ function memoriaDaEmpresa(r) {
    PAUTA DA PRÓXIMA REUNIÃO
    ===================================================================================== */
 const PAUTA_FAZENDO = {};
-// Pauta aberta ou fechada, por empresa (lembrada neste aparelho). Recém-preparada abre sozinha.
-const PAUTA_ABERTA = AJ.ler("pautaAberta", {});
-function abrirPauta(id, aberta) { PAUTA_ABERTA[id] = aberta; AJ.gravar("pautaAberta", PAUTA_ABERTA); render(); }
 async function prepararPauta(empresaId) {
   const e = empresa(empresaId); if (!e || PAUTA_FAZENDO[empresaId]) return;
   if (!ia) { toast("Falta a chave da IA. Cadastre em Ajustes."); return; }
@@ -1737,46 +2370,13 @@ LEVANTAMENTO (documentos): ${docs.slice(0, 4000) || "nenhum"}`;
       pauta: arr(v.pauta).filter((p) => p && p.tema).slice(0, 8).map((p) => ({ tema: String(p.tema), por_que: String(p.por_que || ""), minutos: Math.max(0, Math.round(+p.minutos || 0)) })),
       cobrar: arr(v.cobrar).filter((c) => c && c.o_que).slice(0, 10).map((c) => ({ o_que: String(c.o_que), quem: String(c.quem || ""), combinado_em: String(c.combinado_em || "") })),
       perguntas: arr(v.perguntas).map(String).slice(0, 6), pedir: arr(v.pedir_ao_cliente).map(String).slice(0, 5), cuidado: arr(v.cuidado).map(String).slice(0, 3) };
-    PAUTA_ABERTA[empresaId] = true; AJ.gravar("pautaAberta", PAUTA_ABERTA);
-    await gravar("empresas", empresaId, Object.assign({}, empresa(empresaId) || e, { pauta }));
-    toast("Pauta pronta.");
+    const pid = uid("p");
+    await gravar("pautas", pid, Object.assign({ empresaId }, pauta));
+    toast("Pauta pronta e guardada em Pautas.");
+    if (rota().v === "empresa" && rota().id === empresaId) location.hash = "e-" + empresaId + "/pautas/" + pid;
   } catch (x) { toast(msgErroIA(x)); }
   finally { delete PAUTA_FAZENDO[empresaId]; agendar(); }
 }
-function pautaTexto(e) {
-  const p = e.pauta; if (!p) return "";
-  return [`Pauta — ${e.nome}`, p.objetivo ? "Objetivo: " + p.objetivo : "", "",
-    ...p.pauta.map((x, i) => `${i + 1}. ${x.tema}${x.minutos ? " (" + x.minutos + " min)" : ""} — ${x.por_que}`),
-    p.cobrar.length ? "\nCobrar:\n" + p.cobrar.map((c) => "- " + c.o_que + (c.quem ? " (" + c.quem + ")" : "") + (c.combinado_em ? " — combinado em " + c.combinado_em : "")).join("\n") : "",
-    p.perguntas.length ? "\nPerguntas:\n" + p.perguntas.map((q) => "- " + q).join("\n") : "",
-    p.pedir.length ? "\nPedir ao cliente:\n" + p.pedir.map((q) => "- " + q).join("\n") : ""].filter((x) => x !== "").join("\n");
-}
-function cartaoPauta(e) {
-  const fazendo = PAUTA_FAZENDO[e.id], p = e.pauta;
-  const botoes = fazendo ? "" : (p && PAUTA_ABERTA[e.id] ? `<button class="bt peq fant" data-acao="fecharPauta" data-id="${esc(e.id)}" title="Fechar a pauta">Fechar ▲</button>` : "") + `<button class="bt peq ${p ? "" : "acc"}" data-acao="prepararPauta" data-id="${esc(e.id)}">${ICO.ia}${p ? "Preparar de novo" : "Preparar pauta"}</button>`;
-  let corpo;
-  if (fazendo) corpo = `<p class="meta"><span class="spin" style="display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px"></span>Montando a pauta com as reuniões anteriores e os documentos…</p>`;
-  else if (!p) corpo = `<p class="meta">A IA junta o que ficou combinado, as pendências, as perguntas em aberto e a leitura dos documentos, e monta a pauta.</p>`;
-  else if (!PAUTA_ABERTA[e.id]) {
-    const tot = p.pauta.reduce((s, x) => s + (x.minutos || 0), 0);
-    corpo = `<div class="pauta-fechada">${p.objetivo ? `<p><b>${esc(p.objetivo)}</b></p>` : ""}<p class="meta">${plural(p.pauta.length, "tema", "temas")}${tot ? " · " + tot + " min" : ""} · preparada em ${new Date(p.em).toLocaleDateString("pt-BR")}</p>
-      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="bt peq prim" data-acao="abrirPauta" data-id="${esc(e.id)}">Ver pauta</button><button class="bt peq" data-acao="copiarPauta" data-id="${esc(e.id)}">${ICO.copiar}Copiar</button><button class="bt peq" data-acao="gravarComPauta" data-id="${esc(e.id)}">Gravar com esta pauta</button></p></div>`;
-  }
-  else {
-    const tot = p.pauta.reduce((s, x) => s + (x.minutos || 0), 0);
-    corpo = `${p.objetivo ? `<p class="manchete" style="font-size:18px">${esc(p.objetivo)}</p>` : ""}
-      <ol class="pauta">${p.pauta.map((x) => `<li><b>${esc(x.tema)}</b>${x.minutos ? `<span class="min">${x.minutos} min</span>` : ""}<p>${esc(x.por_que)}</p></li>`).join("")}</ol>${tot ? `<p class="meta">Total: ${tot} min</p>` : ""}
-      <div class="grade2" style="margin-top:12px">
-        ${p.cobrar.length ? `<div><p class="rot">Cobrar</p><ul class="doc-ul">${p.cobrar.map((c) => `<li>${esc(c.o_que)}${c.quem ? ` <span class="meta">· ${esc(c.quem)}</span>` : ""}${c.combinado_em ? ` <span class="meta">· ${esc(c.combinado_em)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
-        ${p.perguntas.length ? `<div><p class="rot">Perguntar</p><ul class="doc-ul">${p.perguntas.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
-        ${p.pedir.length ? `<div><p class="rot">Pedir ao cliente</p><ul class="doc-ul">${p.pedir.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
-        ${p.cuidado.length ? `<div><p class="rot">Cuidado</p><ul class="doc-ul">${p.cuidado.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}</div>
-      <p class="meta" style="margin-top:10px">Preparada em ${new Date(p.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}${p.por ? " por " + esc(p.por) : ""}.</p>
-      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="bt peq" data-acao="copiarPauta" data-id="${esc(e.id)}">${ICO.copiar}Copiar pauta</button><button class="bt peq prim" data-acao="gravarComPauta" data-id="${esc(e.id)}">Gravar com esta pauta</button><button class="bt peq fant" data-acao="fecharPauta" data-id="${esc(e.id)}" style="margin-left:auto">Fechar pauta ▲</button></p>`;
-  }
-  return `<section class="vidro cartao"><div class="cartao-cab"><div><h2>Próxima reunião</h2><p>Pauta montada a partir do histórico desta empresa.</p></div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${botoes}</span></div>${corpo}</section>`;
-}
-
 /* =====================================================================================
    PERGUNTE AO QUÓRUM — pergunta livre sobre as reuniões e documentos
    ===================================================================================== */
@@ -1868,6 +2468,7 @@ function telaAjustes() {
       <details style="margin-top:12px"><summary class="meta">Modelos usados</summary><div class="campos" style="margin-top:10px">
         <label class="campo">Analistas<input type="text" id="ajModA" value="${esc(M.analistas)}"></label><label class="campo">Síntese<input type="text" id="ajModS" value="${esc(M.sintese)}"></label></div>
         <p style="margin-top:10px"><button class="bt peq" data-acao="salvarModelos">Salvar modelos</button></p></details></section>
+    ${telaAjustesOnline(naNuvem, mascara)}
   </div><div>
     <section class="vidro cartao"><div class="cartao-cab"><div><h2>Onde os dados ficam</h2><p>${ondeDados}</p></div></div>
       <p style="display:flex;gap:8px;flex-wrap:wrap">${naNuvem ? `<button class="bt" data-acao="sair">Sair da conta</button>` : ""}
@@ -1885,10 +2486,34 @@ function telaAjustes() {
   </div></div>
   <section class="vidro cartao sobre"><h2>Sobre o Quórum</h2>
     <p><b>O que faz:</b> grava a reunião, transcreve na hora e entrega a conversa a seis analistas e a uma Síntese, que montam a inteligência e o relatório da Real Forte.</p>
-    <p><b>Do que precisa:</b> Chrome (Android ou computador) ou Safari (iPhone), microfone liberado e internet para transcrever e analisar.</p>
+    <p><b>Do que precisa:</b> Chrome (Android ou computador) ou Safari (iPhone), microfone liberado e internet para transcrever e analisar. Reunião online: Chrome ou Edge do computador e o serviço escolhido em Ajustes › Reunião online.</p>
     <p><b>O que devolve:</b> resumo executivo, linha do tempo, diagnóstico, decisões, plano de ação, riscos, números citados e o relatório em arquivo ou PDF.</p>
     <p><b>Regra dos analistas:</b> todo achado traz o trecho da conversa que o prova. Sem trecho na conversa, o item sai.</p>
     <p><b>Se der erro:</b> a transcrição fica salva; grave de novo, cole o texto ou toque em Analisar de novo.</p></section>`;
+}
+
+// Reunião online: qual serviço transcreve os áudios e como cada lado aparece na conversa
+function telaAjustesOnline(naNuvem, mascara) {
+  const c = cfgTranscricao(), local = AJ.ler("transcricao", {});
+  return `<section class="vidro cartao" id="ajOnline"><div class="cartao-cab"><div><h2>Reunião online</h2><p>Gravar Meet, Teams ou Zoom pelo Chrome ou Edge do computador. Os dois áudios (o seu e o da reunião) precisam de um serviço para virar texto.</p></div></div>
+    <div class="campos">
+      <label class="campo largo">Serviço de transcrição <small>(decisão dos sócios)</small><select id="ajTServ">
+        <option value="" ${!c.servico ? "selected" : ""}>Ainda não escolhido</option>
+        <option value="openai" ${c.servico === "openai" ? "selected" : ""}>OpenAI: rápido, pago por minuto de áudio</option>
+        <option value="local" ${c.servico === "local" ? "selected" : ""}>Neste computador: sem custo, mais demorado</option></select></label>
+      <label class="campo largo">Chave do OpenAI <small>(só para o serviço OpenAI${c.chave ? " · salva: " + esc(mascara(c.chave)) : ""})</small><input type="password" id="ajTChave" autocomplete="off" placeholder="${c.chave ? "deixe em branco para manter a chave salva" : "sk-…"}"></label>
+      <label class="campo largo">Modelo neste computador <small>(só para “Neste computador”)</small><select id="ajTMod">
+        <option value="onnx-community/whisper-base" ${c.modeloLocal === "onnx-community/whisper-base" ? "selected" : ""}>Mais rápido (baixa o modelo uma vez)</option>
+        <option value="onnx-community/whisper-small" ${c.modeloLocal === "onnx-community/whisper-small" ? "selected" : ""}>Mais preciso (modelo maior, baixa uma vez)</option></select></label>
+      <label class="campo largo">Saber quem falou do outro lado <small>(usa a IA dos analistas)</small><select id="ajTId">
+        <option value="sim" ${c.identificar !== "nao" ? "selected" : ""}>Sim: a IA lê na tela quem estava falando</option>
+        <option value="nao" ${c.identificar === "nao" ? "selected" : ""}>Não: o outro lado fica só como “${esc(c.nomeAba)}”</option></select></label>
+      <label class="campo">Nome do seu lado <small>(seu microfone)</small><input type="text" id="ajTMic" value="${esc(c.nomeMic)}"></label>
+      <label class="campo">Nome do outro lado <small>(som da reunião)</small><input type="text" id="ajTAba" value="${esc(c.nomeAba)}"></label></div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${naNuvem ? `<button class="bt prim" data-acao="transcEquipe">Salvar para a equipe</button>` : ""}<button class="bt ${naNuvem ? "" : "prim"}" data-acao="transcAparelho">Salvar neste aparelho</button>${Object.keys(local).length ? `<button class="bt fant" data-acao="tirarTransc">Tirar deste aparelho</button>` : ""}</p>
+    <details style="margin-top:12px"><summary class="meta">Modelo do OpenAI</summary><div class="campos" style="margin-top:10px"><label class="campo">Modelo<input type="text" id="ajTModO" value="${esc(c.modeloOpenAI)}"></label></div>
+      <p class="meta" style="margin-top:6px">Troque aqui se o OpenAI aposentar este modelo. Depois toque em Salvar.</p></details>
+    <p class="meta" style="margin-top:8px">Custo do OpenAI: por minuto de fala (em dez/2026, US$ 0,0045 por minuto no gpt-transcribe). Só os trechos com fala são enviados. Para saber quem falou, a IA recebe algumas fotos da tela da reunião (a cada 3 s de fala do outro lado). As fotos não ficam guardadas.</p></section>`;
 }
 
 /* ---------- trazer uma cópia de segurança ---------- */
@@ -1905,7 +2530,7 @@ async function importarCopia(arquivo) {
 }
 
 async function baixarBackup() {
-  const dados = { geradoEm: new Date().toISOString(), empresas: S.empresas, setores: S.setores, pessoas: S.pessoas, reunioes: S.reunioes, documentos: S.documentos, perfis: S.perfis, transcricoes: {} };
+  const dados = { geradoEm: new Date().toISOString(), empresas: S.empresas, setores: S.setores, pessoas: S.pessoas, reunioes: S.reunioes, documentos: S.documentos, perfis: S.perfis, pautas: S.pautas, transcricoes: {} };
   for (const r of S.reunioes) { try { dados.transcricoes[r.id] = await lerTranscricao(r.id); } catch (_) {} }
   try { await baixador.save({ filename: "Quorum - copia " + hojeISO() + ".json", data: new Blob([JSON.stringify(dados, null, 1)], { type: "application/json" }) }); toast("Cópia baixada. Guarde num lugar seguro."); }
   catch (_) { toast("Não deu para baixar agora."); }
@@ -1944,12 +2569,14 @@ function acharNoTexto(t, trecho) {
 /* ---------- cliques e digitação ---------- */
 document.addEventListener("click", async (ev) => {
   const t = ev.target;
-  if (t.closest("#rec")) { alternarGravacao(); return; }
+  if (t.closest("#rec")) { if (FORM && FORM.modoGrav === "online" && onlinePossivel()) { if (ONL.estado === "gravando" || ONL.estado === "pausado") encerrarOnline(); else iniciarOnline(); } else alternarGravacao(); return; }
+  const mg = t.closest("[data-modograv]"); if (mg && FORM && !gravando()) { FORM.modoGrav = mg.dataset.modograv; AJ.gravar("modoGrav", FORM.modoGrav); render(); return; }
   const esco = t.closest("[data-escopo]"); if (esco && FORM) { FORM.escopo = esco.dataset.escopo; if (FORM.escopo === "setor" && FORM.setorIds.length > 1) FORM.setorIds = FORM.setorIds.slice(0, 1); render(); return; }
   const st = t.closest("[data-setor]"); if (st && FORM) { const id = st.dataset.setor; if (FORM.escopo === "setor") FORM.setorIds = FORM.setorIds.includes(id) ? [] : [id]; else FORM.setorIds = FORM.setorIds.includes(id) ? FORM.setorIds.filter((x) => x !== id) : FORM.setorIds.concat(id); render(); return; }
   const ps = t.closest("[data-pessoa]"); if (ps && FORM) { const p = S.pessoas.find((x) => x.id === ps.dataset.pessoa); if (!p) return; const i = FORM.participantes.findIndex((x) => x.pessoaId === p.id); if (i >= 0) FORM.participantes.splice(i, 1); else FORM.participantes.push({ pessoaId: p.id, nome: p.nome, cargo: p.cargo || "", lado: "cliente" }); render(); return; }
   const tir = t.closest("[data-tirar]"); if (tir && FORM) { FORM.participantes.splice(+tir.dataset.tirar, 1); render(); return; }
-  if (t.closest("a.cal-r")) return;   // reunião no calendário: o próprio link abre
+  if (t.closest("a.cal-r")) return;
+  const vr = t.closest("[data-vistar]"); if (vr) { AJ.gravar("vistaReunioes", vr.dataset.vistar); render(); return; }   // reunião no calendário: o próprio link abre
   const cm = t.closest("[data-calmodo]"); if (cm) { cal(cm.dataset.cal).modo = cm.dataset.calmodo; AJ.gravar("calModo", cm.dataset.calmodo); render(); return; }
   const ci = t.closest("[data-calir]"); if (ci) { navegarCal(ci.dataset.cal, +ci.dataset.calir); return; }
   const cd = t.closest("[data-caldia]"); if (cd) { const C = cal(cd.dataset.cal); C.sel = C.sel === cd.dataset.caldia && innerWidth > 700 ? "" : cd.dataset.caldia; render(); return; }
@@ -1991,19 +2618,36 @@ document.addEventListener("click", async (ev) => {
   else if (acao === "gravarNaEmpresa") { if (!gravando()) { FORM = novoForm(); FORM.__veioDeNova = true; FORM.empresaId = id; DIT.acumulado = 0; } location.hash = "nova"; render(); }
   else if (acao === "backup") baixarBackup();
   else if (acao === "zerarTempo") zerarTempo();
+  else if (acao === "abrirQuadradinho") abrirQuadradinho();
+  else if (acao === "pausarOnline") pausarOnline();
+  else if (acao === "encerrarOnline") encerrarOnline();
+  else if (acao === "transcreverOnline") transcreverOnline();
+  else if (acao === "baixarAudios") baixarAudios();
+  else if (acao === "transcEquipe" || acao === "transcAparelho") {
+    const v = { servico: $("#ajTServ").value, chave: $("#ajTChave").value.trim(), modeloOpenAI: $("#ajTModO").value.trim() || TRANSC_PADRAO.modeloOpenAI, identificar: $("#ajTId").value, modeloLocal: $("#ajTMod").value, nomeMic: $("#ajTMic").value.trim() || TRANSC_PADRAO.nomeMic, nomeAba: $("#ajTAba").value.trim() || TRANSC_PADRAO.nomeAba };
+    if (!v.chave) delete v.chave;   // campo em branco: mantém a chave que já estava salva
+    if (acao === "transcAparelho") AJ.gravar("transcricao", Object.assign({}, AJ.ler("transcricao", {}), v));
+    else { try { await db.doc("config/transcricao").set(Object.assign({}, TRANSC_EQUIPE, v, { por: S.usuario, em: new Date().toISOString() })); TRANSC_EQUIPE = Object.assign({}, TRANSC_EQUIPE, v); } catch (_) { toast("Não deu para salvar na nuvem."); return; } }
+    render(); toast("Reunião online: ajustes salvos.");
+  }
+  else if (acao === "tirarTransc") { AJ.gravar("transcricao", {}); render(); toast("Ajustes da reunião online tirados deste aparelho."); }
   else if (acao === "salvarPerfil") salvarPerfil();
   else if (acao === "tirarFoto") { FOTO_NOVA = ""; render(); }
   else if (acao === "lerDoc") analisarDocumento(id);
   else if (acao === "apagarDoc") {
     if (a.dataset.ok !== "1") { a.dataset.ok = "1"; a.innerHTML = ICO.lixo + " Toque de novo"; return; }
+    const doc = S.documentos.find((x) => x.id === id);
     try { await apagar("documentos", id); await db.doc("doctexto/" + id).delete(); } catch (_) {} toast("Documento excluído.");
+    if (doc && rota().sub) location.hash = "e-" + doc.empresaId + "/documentos";
   }
   else if (acao === "prepararPauta") prepararPauta(id);
   else if (acao === "gravarNoDia") { if (gravando()) { location.hash = "nova"; return; } FORM = novoForm(); FORM.__veioDeNova = true; FORM.data = a.dataset.dia; if (id) FORM.empresaId = id; DIT.acumulado = 0; location.hash = "nova"; render(); }
-  else if (acao === "abrirPauta") abrirPauta(id, true);
-  else if (acao === "fecharPauta") abrirPauta(id, false);
-  else if (acao === "copiarPauta") { const e = empresa(id); if (e) copiar(pautaTexto(e), "Pauta copiada."); }
-  else if (acao === "gravarComPauta") { const e = empresa(id); if (!e) return; if (!gravando()) { FORM = novoForm(); FORM.__veioDeNova = true; FORM.empresaId = id; FORM.objetivo = pautaTexto(e).split("\n").slice(1).join("\n").trim().slice(0, 2000); DIT.acumulado = 0; } location.hash = "nova"; render(); }
+  else if (acao === "copiarPauta") { const p = pautaPorId(id); if (p) copiar(pautaTextoDe(p), "Pauta copiada."); }
+  else if (acao === "apagarPauta") {
+    if (a.dataset.ok !== "1") { a.dataset.ok = "1"; a.innerHTML = ICO.lixo + " Toque de novo"; return; }
+    const p = pautaPorId(id); try { await apagar("pautas", id); } catch (_) {} toast("Pauta excluída."); if (p) location.hash = "e-" + p.empresaId + "/pautas";
+  }
+  else if (acao === "gravarComPauta") { const p = pautaPorId(id); if (!p) return; if (!gravando()) { FORM = novoForm(); FORM.__veioDeNova = true; FORM.empresaId = p.empresaId; FORM.objetivo = pautaTextoDe(p).split("\n").slice(1).join("\n").trim().slice(0, 2000); DIT.acumulado = 0; } location.hash = "nova"; render(); }
   else if (acao === "perguntar") perguntar();
   else if (acao === "imprimirRel") imprimirRelatorio(id);
   else if (acao === "entrar") entrar();
