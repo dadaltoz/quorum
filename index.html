@@ -407,6 +407,75 @@ dialog::backdrop{background:rgba(8,14,26,.35);-webkit-backdrop-filter:blur(6px);
   .px-nav{top:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.px-nav .chip{flex:none}
 }
 @media (prefers-reduced-motion:reduce){.px *{animation:none!important}}
+/* ---------- copiloto: o que fazer, e se…, pergunte à IA ---------- */
+.cop{position:relative;overflow:hidden;border-radius:26px;padding:20px 20px 18px;margin:16px 0;color:#EEF3FB;scroll-margin-top:70px;
+  background:radial-gradient(90% 120% at 0% 0%,rgba(91,140,230,.35),transparent 55%),radial-gradient(70% 90% at 100% 100%,rgba(217,104,26,.18),transparent 60%),linear-gradient(160deg,#0F2342,#152E57 60%,#0F2342);
+  box-shadow:0 30px 70px -30px rgba(10,22,45,.75),inset 0 1px 0 rgba(255,255,255,.08)}
+.cop::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(143,176,230,.16) 80%,transparent 90%);animation:copGira 9s linear infinite;pointer-events:none}
+@keyframes copGira{to{transform:rotate(360deg)}}
+.cop>*{position:relative}
+.cop-cab{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.cop-logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#5B8CE6,#24467E);box-shadow:0 0 0 4px rgba(91,140,230,.18),0 8px 24px -6px rgba(91,140,230,.7)}
+.cop-logo svg{width:20px;height:20px;color:#fff;animation:copBrilha 2.6s ease-in-out infinite}@keyframes copBrilha{50%{transform:scale(1.15) rotate(12deg)}}
+.cop-olho{margin:0;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9FB8E3}
+.cop h3{margin:2px 0 0;font:700 17px/1.3 var(--fd);color:#fff}
+.cop-refaz{margin-left:auto;background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:transparent!important}
+.cop-vazio{margin:0 0 14px;color:#C9D6EC}
+.cop-bt{background:#fff!important;color:#0F2342!important}
+.cop-pensa{display:flex;align-items:center;gap:6px;padding:14px 4px;color:#C9D6EC;font-size:14px}
+.cop-pensa i{width:8px;height:8px;border-radius:50%;background:#8FB0E6;animation:copPonto 1.2s infinite}.cop-pensa i:nth-child(2){animation-delay:.15s}.cop-pensa i:nth-child(3){animation-delay:.3s}.cop-pensa span{margin-left:6px}
+@keyframes copPonto{40%{transform:translateY(-6px);opacity:.5}}
+.cop-abas{display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.08);margin-bottom:14px}
+.cop-abas button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:#C9D6EC;padding:9px 8px;border-radius:12px;font-weight:700;font-size:13.5px;transition:.25s}
+.cop-abas button svg{width:16px;height:16px}.cop-abas em{font-style:normal;font-size:11px;background:rgba(255,255,255,.14);padding:1px 7px;border-radius:999px}
+.cop-abas button.on{background:#fff;color:#0F2342;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}.cop-abas button.on em{background:#E5ECF8}
+.cop-corpo{animation:copEntra .35s ease both}@keyframes copEntra{from{opacity:0;transform:translateY(6px)}}
+/* fazer agora */
+.cop-fazer{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:start}
+.cop-mapa{position:relative;aspect-ratio:1;border-radius:18px;background:linear-gradient(135deg,rgba(52,199,89,.22) 0 50%,transparent 50%),rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.cop-mapa::before,.cop-mapa::after{content:"";position:absolute;background:rgba(255,255,255,.12)}.cop-mapa::before{left:50%;top:8%;bottom:8%;width:1px}.cop-mapa::after{top:50%;left:8%;right:8%;height:1px}
+.cop-mapa span{position:absolute;font-size:10px;font-weight:700;color:#9FB8E3;text-transform:uppercase;letter-spacing:.05em}
+.cop-mapa .q1{left:8px;top:8px;color:#8EE6A8}.cop-mapa .q2{right:8px;top:8px}.cop-mapa .ex{right:8px;bottom:6px;text-transform:none}.cop-mapa .ey{left:6px;bottom:22px;writing-mode:vertical-rl;transform:rotate(180deg);text-transform:none}
+.cop-mapa b{position:absolute;width:26px;height:26px;margin:0 0 -13px -13px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#fff;color:#0F2342;box-shadow:0 0 0 4px rgba(255,255,255,.15);animation:copPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*80ms)}
+.cop-mapa b.feito{background:#34C759;color:#fff}@keyframes copPop{from{transform:scale(0)}}
+.cop-lista{display:grid;gap:8px}
+.cop-sug{border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);animation:copEntra .4s both;animation-delay:calc(var(--i)*60ms);transition:background .2s}
+.cop-sug:hover{background:rgba(255,255,255,.11)}.cop-sug.aberta{background:rgba(255,255,255,.13)}
+.cop-sug-cab{width:100%;display:flex;gap:11px;align-items:center;padding:11px 13px;border:0;background:transparent;color:inherit;text-align:left}
+.cop-sug .n{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:12.5px;background:#fff;color:#0F2342}
+.cop-sug.feito .n{background:#34C759;color:#fff}.cop-sug.feito b{text-decoration:line-through;opacity:.7}
+.cop-sug .t{flex:1}.cop-sug .t b{display:block;font-size:14.5px;line-height:1.3}
+.cop-sug .t small{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.cop-sug em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:#C9D6EC}
+.cop-sug em.area{background:rgba(91,140,230,.3);color:#DCE7FA}.cop-sug em.rap{background:rgba(52,199,89,.25);color:#B8F3C9;font-weight:700}
+.medidores{display:flex;gap:4px;flex:none}.medidores i,.cop-leg i{display:inline-block;width:6px;height:22px;border-radius:4px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.medidores i::after{content:"";position:absolute;left:0;right:0;bottom:0;border-radius:4px}
+.imp::after{background:#5EE38A}.esf::after{background:#FFB45A}
+.imp.alto::after,.esf.alto::after{height:100%}.imp.medio::after,.esf.medio::after{height:62%}.imp.baixo::after,.esf.baixo::after{height:30%}
+.cop-leg{margin:10px 0 0;font-size:12px;color:#9FB8E3;display:flex;align-items:center;gap:5px}.cop-leg i{height:12px;width:5px}.cop-leg i.imp{background:#5EE38A}.cop-leg i.esf{background:#FFB45A}
+.cop-sug-c{padding:0 14px 13px 50px;animation:copEntra .3s both}
+.cop-sug-c .pq{margin:0 0 8px;font-size:13px;color:#DCE7FA}.cop-sug-c .pq span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9FB8E3}
+.cop-sug-c ol{margin:0 0 10px;padding-left:18px;font-size:13.5px}.cop-sug-c li{margin:3px 0}
+/* e se… */
+.cop-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.cop-chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#EEF3FB;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;transition:.2s;text-align:left}
+.cop-chip:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}.cop-chip.on{background:#fff;color:#0F2342;border-color:#fff}
+.cop-chip.perg{font-weight:500}.cop-chip.perg::before{content:"✦ ";color:#8FB0E6}
+.cop-cen{border-radius:18px;padding:16px;background:rgba(255,255,255,.08);animation:copEntra .35s both}
+.cop-cen .se{margin:0 0 4px;font:700 18px var(--fd);color:#fff}.cop-cen .imp-cli{margin:0 0 10px;color:#FFD3A8;font-size:13.5px}
+.cop-cen-g{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.cop-cen-g>div{border-radius:14px;padding:12px 13px;background:rgba(0,0,0,.18)}.cop-cen-g .faz{grid-row:span 2}
+.cop-cen-g span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.cop-cen-g .sinal span{color:#FFB45A}.cop-cen-g .faz span{color:#5EE38A}.cop-cen-g .evita span{color:#FF8A80}
+.cop-cen-g p{margin:0;font-size:13.5px}.cop .cop-sug-c .bt{background:rgba(255,255,255,.16);color:#fff;border-color:transparent}.cop .cop-sug-c .bt.acc{background:#fff;color:#0F2342}.cop-cen-g ol{margin:0;padding-left:20px;font-size:14px}.cop-cen-g li{margin:5px 0}
+.cop-input{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 6px 6px 14px;border-radius:16px;background:rgba(255,255,255,.95)}
+.cop-input span{font-weight:800;color:#24467E;font-size:13.5px;flex:none}
+.cop-input input{flex:1;border:0;background:transparent;color:#0E1726;padding:8px 2px;outline:0;min-width:0}
+/* perguntas */
+.cop-conversa{display:grid;gap:8px;margin-bottom:12px}
+.cop-qa{border-radius:14px;padding:11px 13px;background:rgba(255,255,255,.08);animation:copEntra .35s both}
+.cop-qa .q{margin:0;font-weight:700;color:#fff}.cop-qa .r{margin:5px 0;color:#DCE7FA;font-size:14px}.cop-qa small{font-size:11.5px;color:#9FB8E3}
+@media (max-width:760px){.cop{padding:16px 14px;border-radius:22px}.cop-fazer{grid-template-columns:1fr}.cop-mapa{max-width:220px;justify-self:center;width:100%}.cop-cen-g{grid-template-columns:1fr}.cop-abas button span{font-size:12.5px}.cop-sug-c{padding-left:14px}}
+@media (prefers-reduced-motion:reduce){.cop *,.cop::before{animation:none!important}}
 .pauta{margin:8px 0 6px;padding-left:22px}.pauta li{margin:8px 0}.pauta p{margin:2px 0 0;color:var(--mut);font-size:14px}
 .pauta .min{margin-left:8px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .cont{display:grid;gap:10px}.cont-i{display:flex;gap:12px;align-items:flex-start}.cont-i p{margin:0}
@@ -1833,6 +1902,7 @@ function telaInteligencia(r) {
   html.push(`<section class="vidro cartao"><p class="olho">Resumo executivo</p><p class="manchete">${esc(Si.manchete || Pa.tema_central || "")}</p><p class="resumo">${esc(Si.resumo_executivo || "")}</p>
     ${(Si.mensagens_chave || []).length ? `<div class="chaves">${Si.mensagens_chave.slice(0, 3).map((m, i) => `<div class="chave"><b>MENSAGEM ${i + 1}</b>${esc(m)}</div>`).join("")}</div>` : ""}
     ${Si.recomendacao ? `<div class="aviso info" style="margin-top:16px">${ICO.ia}<div><b>Leitura para a Real Forte:</b> ${esc(Si.recomendacao)}</div></div>` : ""}</section>`);
+  html.push(quadroCopiloto("r", r.id));
   if ((Si.continuidade || []).length) html.push(sec("Desde as reuniões anteriores", "Comparação com o que foi combinado e dito antes com esta empresa.", `<div class="cont">${Si.continuidade.map((c) => `<div class="cont-i"><span class="cont-t ${esc(norm(c.situacao).replace(/ /g, "-"))}">${esc(c.situacao || "—")}</span><p>${esc(c.texto)}</p></div>`).join("")}</div>`));
   html.push(`<div class="kpis">${kpis.map(([a, b, c]) => `<div class="kpi vidro"><span>${a}</span><b>${b}</b>${c ? `<small>${esc(c)}</small>` : ""}</div>`).join("")}</div>`);
   html.push(sec("Linha do tempo da conversa", "Da abertura ao encerramento, no tamanho que cada parte ocupou na conversa.", momentos.length ? `<div class="tempo-linha">${momentos.map((m, i) => `<i title="${esc(m.titulo)}" style="width:${(m.peso * 100).toFixed(1)}%;background:${CORES_MOMENTO[i % CORES_MOMENTO.length]}"></i>`).join("")}</div>
@@ -1995,6 +2065,7 @@ async function analisar(id) {
     await gravar("reunioes", id, Object.assign({}, atual, { analise: A, atualizadoEm: new Date().toISOString() }));
     pronto = { id, ate: Date.now() + 8000 }; setTimeout(pintarIlha, 8100);
     toast("Análise pronta.");
+    gerarCopiloto("r", id, true);   // o copiloto pensa no que fazer logo depois da análise
   } catch (x) {
     if (!(x && x.code === "cancelled") && !ctrl.signal.aborted) toast(estado.erro || "A análise não terminou. Tente de novo em instantes.");
   } finally { estado.ativo = false; delete AN[id]; agendar(); }
@@ -2408,6 +2479,7 @@ ${texto.slice(0, DOC_IA_MAX)}
     await gravar("documentos", id, Object.assign({}, atual, { leitura }));
     delete DOC_VISTO[id];   // o painel novo entra animado
     toast("Leitura do arquivo pronta.");
+    setTimeout(() => gerarCopiloto("d", id, true), 50);
   } catch (x) { toast(msgErroIA(x)); }
   finally { delete DOC_LENDO[id]; agendar(); }
 }
@@ -2547,7 +2619,7 @@ function cartaoDocumento(d) {
   const conferiveis = L.indicadores.flatMap((n) => [n.previsto, n.realizado]).filter((v) => v != null);
   const conferidos = pronto ? conferiveis.filter((v) => noArquivo(d.id, v)).length : 0;
   const estadoTxt = { critico: "Crítico", atencao: "Atenção", saudavel: "Saudável" }[L.veredito.estado];
-  const secoes = [["pxNum", "Indicadores", L.indicadores.length], ["pxPonte", "Ponte do resultado", L.ponte], ["pxMes", "Mês a mês", L.series.length], ["pxPq", "Por quê", L.causas.length], ["pxEstranho", "Estranho na planilha", L.anomalias.length], ["pxPerg", "Perguntar", 1]].filter((s) => s[2]);
+  const secoes = [["pxCop", "Copiloto", 1], ["pxNum", "Indicadores", L.indicadores.length], ["pxPonte", "Ponte do resultado", L.ponte], ["pxMes", "Mês a mês", L.series.length], ["pxPq", "Por quê", L.causas.length], ["pxEstranho", "Estranho na planilha", L.anomalias.length]].filter((s) => s[2]);
   const conversa = Array.isArray(d.conversa) ? d.conversa : [];
   return `<div class="doc px ${anima ? "anima" : ""}">${cab}
   <section class="px-hero est-${L.veredito.estado}">
@@ -2558,6 +2630,7 @@ function cartaoDocumento(d) {
   </section>
   <nav class="px-nav">${secoes.map(([alvo, rot]) => `<button type="button" class="chip" data-acao="irDoc" data-alvo="${alvo}">${rot}</button>`).join("")}</nav>
   <div class="px-leitura"><p>${esc(L.leitura)}</p>${L.proximo_passo ? `<div class="px-passo">${ICO.ia}<div><span>Olhe primeiro</span><b>${esc(L.proximo_passo)}</b></div></div>` : ""}</div>
+  ${quadroCopiloto("d", d.id)}
   ${L.indicadores.length ? `<h4 class="px-h" id="pxNum">Indicadores <small>✓ = número achado no arquivo · ≈ = calculado pela IA</small></h4><div class="px-tiles">${L.indicadores.map((n) => tileIndicador(d.id, n)).join("")}</div>` : ""}
   ${L.ponte ? `<h4 class="px-h" id="pxPonte">Ponte do resultado <small>do previsto ao realizado, do que mais pesou para o que menos pesou</small></h4><div class="px-caixa">${ponteSVG(L.ponte)}</div>` : ""}
   ${L.series.length ? `<h4 class="px-h" id="pxMes">Mês a mês <small><i class="lg bom"></i>dentro do previsto <i class="lg ruim"></i>fora <i class="lg prev"></i>previsto</small></h4><div class="px-series">${L.series.map((s) => `<div class="px-caixa"><p class="px-rot">${esc(s.rotulo)}</p>${serieSVG(s, L.periodos)}</div>`).join("")}</div>` : ""}
@@ -2568,13 +2641,7 @@ function cartaoDocumento(d) {
     ${L.perguntas.length ? `<div class="px-caixa"><p class="px-rot">Perguntar ao cliente</p><ol class="px-ol">${L.perguntas.map((q) => `<li>${esc(q)}</li>`).join("")}</ol></div>` : ""}
     ${L.tendencias.length || L.limites ? `<div class="px-caixa">${L.tendencias.length ? `<p class="px-rot">Tendências</p><ul class="px-ol">${L.tendencias.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${L.limites ? `<p class="px-rot" style="margin-top:10px">O arquivo não permite concluir</p><p class="meta" style="margin:0">${esc(L.limites)}</p>` : ""}</div>` : ""}
   </div>
-  <h4 class="px-h" id="pxPerg">Pergunte a esta planilha <small>a resposta diz onde está no arquivo e fica guardada para os sócios</small></h4>
-  <div class="px-caixa px-perg">
-    ${conversa.map((c) => `<div class="px-qa"><p class="q">${esc(c.p)}</p><p class="r">${esc(c.r)}</p>${c.onde ? `<small>Onde: ${esc(c.onde)}</small>` : ""}<small>${esc(c.por || "")} · ${quandoTxt(c.em)}</small></div>`).join("")}
-    <div class="px-perg-l"><input id="docPergTxt" data-id="${esc(d.id)}" placeholder="Ex.: qual mês teve a pior margem? O que puxou a despesa financeira?" value="${esc(DOC_RASC[d.id] || "")}" ${DOC_PERG[d.id] ? "disabled" : ""}>
-      <button class="bt acc" data-acao="perguntarDoc" data-id="${esc(d.id)}" ${DOC_PERG[d.id] ? "disabled" : ""}>${DOC_PERG[d.id] ? '<span class="spin mini"></span>Lendo' : ICO.ia + "Perguntar"}</button></div>
-    ${!conversa.length ? `<div class="px-sug">${["Qual mês foi o pior e por quê?", "O que mais tirou do resultado?", "Algum total da planilha não bate?"].map((s) => `<button type="button" class="chip" data-acao="sugDoc" data-id="${esc(d.id)}" data-txt="${esc(s)}">${esc(s)}</button>`).join("")}</div>` : ""}
-  </div></div>`;
+</div>`;
 }
 /* leitura feita antes deste painel: mostra como era e convida a ler de novo */
 function cartaoDocumentoAntigo(d, cab) {
@@ -2605,6 +2672,166 @@ ${texto.slice(0, DOC_IA_MAX)}
     DOC_RASC[id] = "";
   } catch (x) { toast(msgErroIA(x)); }
   finally { delete DOC_PERG[id]; agendar(); }
+}
+
+/* =====================================================================================
+   COPILOTO — depois de cada análise (reunião ou planilha), a IA sugere o que fazer:
+   "Fazer agora" (ações com impacto e esforço), "E se…" (cenários: se o caixa apertar, o que fazer)
+   e "Pergunte à IA" (perguntas prontas que respondem na hora). Guardado no próprio registro:
+   reunião → reunioes/{id}.copiloto e .conversa · documento → documentos/{id}.copiloto e .conversa
+   ===================================================================================== */
+const COP = { aba: {}, cen: {}, aberto: {}, fazendo: {}, simulando: {}, perguntando: {}, rasc: {} };
+const COP_AREAS = { caixa: "Caixa", vendas: "Vendas", custos: "Custos", pessoas: "Pessoas", processo: "Processo", estoque: "Estoque", gestao: "Gestão" };
+const copReg = (tipo, id) => (tipo === "r" ? reuniao(id) : S.documentos.find((x) => x.id === id));
+const copCol = (tipo) => (tipo === "r" ? "reunioes" : "documentos");
+
+/* o material que a IA lê para sugerir: na reunião, a análise + a transcrição; no documento, a leitura + o arquivo */
+async function copMaterial(tipo, id) {
+  const x = copReg(tipo, id); if (!x) return null;
+  if (tipo === "r") {
+    const A = x.analise || {}, R = A.resultados || {}, Si = A.sintese || {};
+    const lista = (t, l, k) => (l || []).length ? `${t}:\n${l.map((i) => "- " + i[k] + (i.impacto ? " (" + i.impacto + ")" : "") + (i.valor ? ": " + i.valor : "")).join("\n")}\n` : "";
+    const texto = await lerTranscricao(id);
+    return { nome: `a reunião "${x.titulo || "sem título"}" de ${dataBR(x.data)}`, empresaId: x.empresaId,
+      corpo: `RESUMO DA ANÁLISE:\n${Si.manchete || ""}\n${Si.resumo_executivo || ""}\n${Si.recomendacao ? "Leitura: " + Si.recomendacao + "\n" : ""}
+${lista("SITUAÇÕES", (R.situacao || {}).situacoes, "descricao")}${lista("NÚMEROS CITADOS", (R.numeros || {}).numeros, "o_que_e")}${lista("RISCOS", (R.riscos || {}).riscos, "risco")}${lista("DECISÕES", (R.decisoes || {}).decisoes, "decisao")}${lista("PENDENTES", (R.decisoes || {}).pendentes, "o_que_falta")}${lista("AÇÕES COMBINADAS", (R.passos || {}).acoes, "acao")}
+${levantamentoDaEmpresa(x.empresaId, 3) ? "LEVANTAMENTO DOS DOCUMENTOS DA EMPRESA:\n" + levantamentoDaEmpresa(x.empresaId, 3).slice(0, 4000) + "\n" : ""}
+TRANSCRIÇÃO (para conferir):\n"""\n${texto.slice(0, 60000)}\n"""` };
+  }
+  const L = x.leitura || {}, texto = await textoDoDocumento(id);
+  return { nome: `o arquivo "${x.nome}"`, empresaId: x.empresaId,
+    corpo: `LEITURA DO ARQUIVO:\n${(L.veredito && L.veredito.manchete) || L.titulo || ""}\n${L.leitura || ""}\nAlertas: ${(L.alertas || []).map((a) => a.titulo).join("; ")}\n\nARQUIVO:\n"""\n${texto.slice(0, 90000)}\n"""` };
+}
+const COP_REGRAS = `Você é sócio sênior da Real Forte Consultoria e ajuda os consultores a decidir o que fazer com o cliente.
+REGRAS: cada sugestão nasce do material (cite em "por_que" o número ou fato que mostra a necessidade); pode usar boas práticas de gestão para o "como", mas nunca invente número do cliente; frases curtas, verbo no começo, português do Brasil, sem jargão.`;
+
+async function gerarCopiloto(tipo, id, silencioso) {
+  const k = tipo + id; if (COP.fazendo[k]) return;
+  if (!ia) { if (!silencioso) toast("Falta a chave da IA. Cadastre em Ajustes."); return; }
+  COP.fazendo[k] = true; agendar();
+  try {
+    const M = await copMaterial(tipo, id); if (!M) return;
+    const e = empresa(M.empresaId) || {};
+    const v = await ia.json(`${COP_REGRAS}
+Empresa: ${e.nome || ""}${e.segmento ? " (" + e.segmento + ")" : ""}. Material: ${M.nome}.
+Monte o COPILOTO. Responda só com JSON válido:
+{"foco":"1 frase: o ponto que mais pede ação agora",
+"sugestoes":[{"titulo":"verbo + o quê, até 9 palavras","como":["passo prático curto","passo","passo"],"por_que":"o fato ou número do material que pede isso","impacto":"alto|medio|baixo","esforco":"baixo|medio|alto","quando":"esta semana|este mês|em 90 dias","area":"caixa|vendas|custos|pessoas|processo|estoque|gestao"}],
+"cenarios":[{"se":"Se … (começa com Se, até 8 palavras)","sinal":"como perceber cedo que está acontecendo","fazer":["ação 1","ação 2","ação 3","ação 4"],"evitar":"o erro comum nessa hora"}],
+"perguntas_ia":["perguntas que o consultor pode fazer à IA sobre este material para aprofundar"]}
+Quantidades: sugestoes 4 a 6 (ordene do maior impacto para o menor); cenarios 3 ou 4, os mais prováveis para ESTE cliente (inclua um de caixa apertado se o material tocar em dinheiro, prazo, dívida ou resultado negativo); perguntas_ia 5.
+
+${M.corpo}`, { modelTier: "complex" }) || {};
+    const arr = (x) => (Array.isArray(x) ? x : []);
+    const nivel = (x, ok, pad) => (ok.includes(x) ? x : pad);
+    const cop = { em: new Date().toISOString(), foco: String(v.foco || ""),
+      sugestoes: arr(v.sugestoes).filter((s) => s && s.titulo).slice(0, 6).map((s) => ({ titulo: String(s.titulo), como: arr(s.como).map(String).slice(0, 5), por_que: String(s.por_que || ""), impacto: nivel(s.impacto, ["alto", "medio", "baixo"], "medio"), esforco: nivel(s.esforco, ["baixo", "medio", "alto"], "medio"), quando: String(s.quando || ""), area: COP_AREAS[s.area] ? s.area : "gestao" })),
+      cenarios: arr(v.cenarios).filter((c) => c && c.se).slice(0, 5).map((c) => ({ se: String(c.se), sinal: String(c.sinal || ""), fazer: arr(c.fazer).map(String).slice(0, 6), evitar: String(c.evitar || "") })),
+      perguntas: arr(v.perguntas_ia).map(String).slice(0, 6), feitos: {} };
+    const atual = copReg(tipo, id); if (!atual) return;
+    await gravar(copCol(tipo), id, Object.assign({}, atual, { copiloto: cop }));
+  } catch (x) { if (!silencioso) toast(msgErroIA(x)); }
+  finally { delete COP.fazendo[k]; agendar(); }
+}
+
+/* "E se…" livre: a pessoa escreve o cenário e a IA monta o plano para ESTE cliente */
+async function simularCenario(tipo, id) {
+  const k = tipo + id, se = String(COP.rasc["se" + k] || "").trim(); if (!se) { toast("Escreva o cenário. Ex.: e se o banco cortar o limite?"); return; }
+  if (!ia) { toast("Falta a chave da IA. Cadastre em Ajustes."); return; }
+  COP.simulando[k] = true; agendar();
+  try {
+    const M = await copMaterial(tipo, id);
+    const v = await ia.json(`${COP_REGRAS}
+Material: ${M.nome}. O consultor quer simular este cenário: "${se}".
+Responda só com JSON válido: {"se":"o cenário reescrito, começando com Se, até 8 palavras","sinal":"como perceber cedo","fazer":["até 5 ações em ordem"],"evitar":"o erro comum","impacto_no_cliente":"1 frase: o que esse cenário faria com este cliente, usando os números do material"}
+
+${M.corpo}`, { modelTier: "complex" }) || {};
+    const atual = copReg(tipo, id), cop = Object.assign({ sugestoes: [], cenarios: [], perguntas: [], feitos: {} }, atual.copiloto || {});
+    const novo = { se: String(v.se || se), sinal: String(v.sinal || ""), fazer: (Array.isArray(v.fazer) ? v.fazer : []).map(String).slice(0, 6), evitar: String(v.evitar || ""), impacto: String(v.impacto_no_cliente || ""), simulado: true, por: meuPerfil().nome || S.usuario || "" };
+    cop.cenarios = cop.cenarios.concat([novo]).slice(-8);
+    await gravar(copCol(tipo), id, Object.assign({}, atual, { copiloto: cop }));
+    COP.cen[k] = cop.cenarios.length - 1; COP.rasc["se" + k] = "";
+  } catch (x) { toast(msgErroIA(x)); }
+  finally { delete COP.simulando[k]; agendar(); }
+}
+
+/* pergunta à IA (chip pronto ou texto livre): no documento usa a pergunta da planilha; na reunião lê a conversa */
+async function perguntarCopiloto(tipo, id, pergunta) {
+  if (tipo === "d") { DOC_RASC[id] = pergunta; return perguntarDocumento(id); }
+  const k = tipo + id, p = String(pergunta || "").trim(); if (!p) { toast("Escreva a pergunta."); return; }
+  if (!ia) { toast("Falta a chave da IA. Cadastre em Ajustes."); return; }
+  COP.perguntando[k] = true; agendar();
+  try {
+    const M = await copMaterial(tipo, id);
+    const v = await ia.json(`Você é analista da Real Forte Consultoria. Responda à pergunta usando o material abaixo (análise e transcrição da reunião). Diga de onde tirou; se a conversa não responde, diga isso e sugira o que perguntar ao cliente.
+Responda só com JSON válido: {"resposta":"2 a 5 frases","onde":"em que parte da conversa ou da análise isso aparece, curto"}
+PERGUNTA: ${p}
+
+${M.corpo}`, { modelTier: "complex" }) || {};
+    const atual = copReg(tipo, id);
+    const conversa = (Array.isArray(atual.conversa) ? atual.conversa : []).concat([{ p, r: String(v.resposta || "A reunião não responde a isso."), onde: String(v.onde || ""), em: new Date().toISOString(), por: meuPerfil().nome || S.usuario || "" }]).slice(-12);
+    await gravar("reunioes", id, Object.assign({}, atual, { conversa }));
+    COP.rasc["p" + k] = "";
+  } catch (x) { toast(msgErroIA(x)); }
+  finally { delete COP.perguntando[k]; agendar(); }
+}
+async function marcarFeito(tipo, id, i) {
+  const atual = copReg(tipo, id); if (!atual || !atual.copiloto) return;
+  const cop = Object.assign({}, atual.copiloto), feitos = Object.assign({}, cop.feitos || {});
+  if (feitos[i]) delete feitos[i]; else feitos[i] = { por: meuPerfil().nome || S.usuario || "", em: new Date().toISOString() };
+  cop.feitos = feitos; await gravar(copCol(tipo), id, Object.assign({}, atual, { copiloto: cop }));
+}
+
+/* ---------- o quadro ---------- */
+const COP_ICO = {
+  fazer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  cen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>',
+  perg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.3c0 1.7-2.1 2-2.1 3.2M12 17h.01"/></svg>'
+};
+function quadroCopiloto(tipo, id) {
+  const x = copReg(tipo, id); if (!x) return "";
+  const k = tipo + id, C = x.copiloto, fazendo = COP.fazendo[k];
+  const cab = `<div class="cop-cab"><span class="cop-logo">${ICO.ia}</span><div><p class="cop-olho">Copiloto da Real Forte</p><h3>${C && C.foco ? esc(C.foco) : "O que fazer com isso"}</h3></div>
+    ${C && !fazendo ? `<button class="bt peq cop-refaz" data-acao="copGerar" data-tipo="${tipo}" data-id="${esc(id)}" title="Gerar sugestões de novo">↻</button>` : ""}</div>`;
+  if (fazendo) return `<section class="cop" id="pxCop">${cab}<div class="cop-pensa"><i></i><i></i><i></i><span>Pensando no que fazer: ações, cenários e perguntas…</span></div></section>`;
+  if (!C) return `<section class="cop" id="pxCop">${cab}<p class="cop-vazio">Sugestões do que fazer, cenários do tipo "e se o caixa apertar?" e perguntas prontas para a IA.</p>
+    <button class="bt cop-bt" data-acao="copGerar" data-tipo="${tipo}" data-id="${esc(id)}">${ICO.ia}Gerar sugestões</button></section>`;
+  const aba = COP.aba[k] || "fazer", conversa = Array.isArray(x.conversa) ? x.conversa : [];
+  const abas = [["fazer", "Fazer agora", C.sugestoes.length, COP_ICO.fazer], ["cen", "E se…", C.cenarios.length, COP_ICO.cen], ["perg", "Pergunte à IA", conversa.length || C.perguntas.length, COP_ICO.perg]];
+  let corpo = "";
+  if (aba === "fazer") {
+    const pos = { baixo: 20, medio: 46, alto: 70 };
+    // matriz impacto × esforço: em cima à esquerda ficam os ganhos rápidos
+    const mapa = `<div class="cop-mapa" aria-hidden="true"><span class="q1">Ganho rápido</span><span class="q2">Projeto</span><span class="ex">esforço →</span><span class="ey">impacto →</span>
+      ${C.sugestoes.map((s, i) => `<b class="${C.feitos && C.feitos[i] ? "feito" : ""}" style="left:${pos[s.esforco] + (i % 3 - 1) * 5}%;bottom:${pos[s.impacto] + (i % 2) * 6 - 3}%;--i:${i}">${i + 1}</b>`).join("")}</div>`;
+    corpo = `<div class="cop-fazer">${mapa}<div class="cop-lista">${C.sugestoes.map((s, i) => { const ab = COP.aberto[k + i], feito = C.feitos && C.feitos[i], rapido = s.impacto === "alto" && s.esforco === "baixo";
+      return `<div class="cop-sug ${feito ? "feito" : ""} ${ab ? "aberta" : ""}" style="--i:${i}">
+        <button class="cop-sug-cab" data-acao="copAbrir" data-k="${esc(k + i)}"><span class="n">${i + 1}</span><span class="t"><b>${esc(s.titulo)}</b><small><em class="area">${COP_AREAS[s.area]}</em>${s.quando ? `<em>${esc(s.quando)}</em>` : ""}${rapido ? '<em class="rap">ganho rápido</em>' : ""}</small></span>
+          <span class="medidores"><i title="Impacto ${s.impacto}" class="imp ${s.impacto}"></i><i title="Esforço ${s.esforco}" class="esf ${s.esforco}"></i></span></button>
+        ${ab ? `<div class="cop-sug-c">${s.por_que ? `<p class="pq"><span>Por quê</span>${esc(s.por_que)}</p>` : ""}${s.como.length ? `<ol>${s.como.map((c) => `<li>${esc(c)}</li>`).join("")}</ol>` : ""}
+          <button class="bt peq ${feito ? "" : "acc"}" data-acao="copFeito" data-tipo="${tipo}" data-id="${esc(id)}" data-i="${i}">${feito ? `✓ Feito · ${esc(feito.por || "")}` : "Marcar como feito"}</button></div>` : ""}</div>`; }).join("")}</div></div>
+      <p class="cop-leg"><i class="imp alto"></i>impacto <i class="esf alto"></i>esforço · toque numa sugestão para ver como fazer</p>`;
+  } else if (aba === "cen") {
+    const sel = Math.min(COP.cen[k] || 0, Math.max(C.cenarios.length - 1, 0)), c = C.cenarios[sel];
+    corpo = `<div class="cop-chips">${C.cenarios.map((c, i) => `<button class="cop-chip ${i === sel ? "on" : ""}" data-acao="copCen" data-k="${esc(k)}" data-i="${i}">${c.simulado ? "✦ " : ""}${esc(c.se)}</button>`).join("")}</div>
+      ${c ? `<div class="cop-cen" style="--k:${sel}"><p class="se">${esc(c.se)}</p>${c.impacto ? `<p class="imp-cli">${esc(c.impacto)}</p>` : ""}
+        <div class="cop-cen-g"><div class="sinal"><span>Sinal de alerta</span><p>${esc(c.sinal)}</p></div>
+        <div class="faz"><span>O que fazer, nesta ordem</span><ol>${c.fazer.map((f) => `<li>${esc(f)}</li>`).join("")}</ol></div>
+        ${c.evitar ? `<div class="evita"><span>Evite</span><p>${esc(c.evitar)}</p></div>` : ""}</div>${c.simulado && c.por ? `<small class="meta">Simulado por ${esc(c.por)}</small>` : ""}</div>` : ""}
+      <div class="cop-input"><span>E se…</span><input id="copSe_${esc(k)}" data-k="${esc(k)}" data-tipo="${tipo}" data-id="${esc(id)}" placeholder="o maior cliente atrasar o pagamento?" value="${esc(COP.rasc["se" + k] || "")}" ${COP.simulando[k] ? "disabled" : ""}>
+        <button class="bt peq acc" data-acao="copSimular" data-tipo="${tipo}" data-id="${esc(id)}" ${COP.simulando[k] ? "disabled" : ""}>${COP.simulando[k] ? '<span class="spin mini"></span>Simulando' : "Simular"}</button></div>`;
+  } else {
+    const ocupado = tipo === "d" ? DOC_PERG[id] : COP.perguntando[k];
+    const feitas = new Set(conversa.map((c) => c.p));
+    corpo = `${conversa.length ? `<div class="cop-conversa">${conversa.map((c) => `<div class="cop-qa"><p class="q">${esc(c.p)}</p><p class="r">${esc(c.r)}</p><small>${c.onde ? "Onde: " + esc(c.onde) + " · " : ""}${esc(c.por || "")} · ${quandoTxt(c.em)}</small></div>`).join("")}</div>` : ""}
+      ${ocupado ? `<div class="cop-pensa"><i></i><i></i><i></i><span>A IA está lendo para responder…</span></div>` : ""}
+      <div class="cop-chips">${C.perguntas.filter((p) => !feitas.has(p)).map((p) => `<button class="cop-chip perg" data-acao="copPerg" data-tipo="${tipo}" data-id="${esc(id)}" data-txt="${esc(p)}" ${ocupado ? "disabled" : ""}>${esc(p)}</button>`).join("")}</div>
+      <div class="cop-input"><span>Pergunte</span><input id="copP_${esc(k)}" data-k="${esc(k)}" data-tipo="${tipo}" data-id="${esc(id)}" placeholder="${tipo === "d" ? "Qual mês teve a pior margem?" : "O que o cliente disse sobre o caixa?"}" value="${esc((tipo === "d" ? DOC_RASC[id] : COP.rasc["p" + k]) || "")}" ${ocupado ? "disabled" : ""}>
+        <button class="bt peq acc" data-acao="copPergLivre" data-tipo="${tipo}" data-id="${esc(id)}" ${ocupado ? "disabled" : ""}>Perguntar</button></div>`;
+  }
+  return `<section class="cop" id="pxCop">${cab}
+    <div class="cop-abas" role="tablist">${abas.map(([a, rot, n, ic]) => `<button role="tab" aria-selected="${a === aba}" class="${a === aba ? "on" : ""}" data-acao="copAba" data-k="${esc(k)}" data-aba="${a}">${ic}<span>${rot}</span>${n ? `<em>${n}</em>` : ""}</button>`).join("")}</div>
+    <div class="cop-corpo">${corpo}</div></section>`;
 }
 
 /* =====================================================================================
@@ -2928,6 +3155,14 @@ document.addEventListener("click", async (ev) => {
   else if (acao === "tirarFoto") { FOTO_NOVA = ""; render(); }
   else if (acao === "lerDoc") analisarDocumento(id);
   else if (acao === "perguntarDoc") perguntarDocumento(id);
+  else if (acao === "copGerar") gerarCopiloto(a.dataset.tipo, id);
+  else if (acao === "copAba") { COP.aba[a.dataset.k] = a.dataset.aba; render(); }
+  else if (acao === "copAbrir") { COP.aberto[a.dataset.k] = !COP.aberto[a.dataset.k]; render(); }
+  else if (acao === "copFeito") marcarFeito(a.dataset.tipo, id, a.dataset.i);
+  else if (acao === "copCen") { COP.cen[a.dataset.k] = +a.dataset.i; render(); }
+  else if (acao === "copSimular") simularCenario(a.dataset.tipo, id);
+  else if (acao === "copPerg") perguntarCopiloto(a.dataset.tipo, id, a.dataset.txt);
+  else if (acao === "copPergLivre") perguntarCopiloto(a.dataset.tipo, id, a.dataset.tipo === "d" ? DOC_RASC[id] : COP.rasc["p" + a.dataset.tipo + id]);
   else if (acao === "sugDoc") { DOC_RASC[id] = a.dataset.txt; const el = $("#docPergTxt"); if (el) { el.value = a.dataset.txt; el.focus(); } }
   else if (acao === "irDoc") { const el = document.getElementById(a.dataset.alvo); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
   else if (acao === "apagarDoc") {
@@ -2977,6 +3212,8 @@ document.addEventListener("input", (ev) => {
   if (el.id === "busca") { FILTRO.busca = el.value; render(); return; }
   if (el.id === "pergTxt") { PERG.rascunho = el.value; return; }
   if (el.id === "docPergTxt") { DOC_RASC[el.dataset.id] = el.value; return; }
+  if (el.id.startsWith("copSe_")) { COP.rasc["se" + el.dataset.k] = el.value; return; }
+  if (el.id.startsWith("copP_")) { if (el.dataset.tipo === "d") DOC_RASC[el.dataset.id] = el.value; else COP.rasc["p" + el.dataset.k] = el.value; return; }
   if (el.id === "perNome") { PERF_RASC.nome = el.value; return; }
   if (el.id === "perCargo") { PERF_RASC.cargo = el.value; return; }
   if (!FORM) return;
@@ -3006,6 +3243,9 @@ document.addEventListener("change", async (ev) => {
 });
 document.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target && (ev.target.id === "lSenha" || ev.target.id === "lEmail")) { ev.preventDefault(); entrar(); } });
 document.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target && ev.target.id === "docPergTxt") { ev.preventDefault(); perguntarDocumento(ev.target.dataset.id); } });
+document.addEventListener("keydown", (ev) => { const el = ev.target; if (ev.key !== "Enter" || !el || !el.id) return;
+  if (el.id.startsWith("copSe_")) { ev.preventDefault(); simularCenario(el.dataset.tipo, el.dataset.id); }
+  else if (el.id.startsWith("copP_")) { ev.preventDefault(); perguntarCopiloto(el.dataset.tipo, el.dataset.id, el.value); } });
 window.addEventListener("beforeunload", (ev) => { if (gravando() || (FORM && FORM.transcricao && !FORM.salvoEm)) { ev.preventDefault(); ev.returnValue = ""; } });
 
 iniciar();
