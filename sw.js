@@ -3,7 +3,7 @@
    - Bibliotecas da nuvem (Firebase, em gstatic.com): usa a cópia guardada e atualiza por trás.
    - Todo o resto (IA, banco da nuvem) passa direto, sem cópia.
    Ao publicar uma versão nova do app, não precisa mexer aqui: a rede sempre vem primeiro. */
-const CACHE = "quorum-v6";   // troque o número quando quiser forçar todos a baixarem de novo
+const CACHE = "quorum-v7";   // troque o número quando quiser forçar todos a baixarem de novo
 const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icone-180.png", "./icone-192.png", "./icone-512.png"];
 
 self.addEventListener("install", (ev) => {

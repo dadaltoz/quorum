@@ -172,6 +172,8 @@ textarea{resize:vertical;line-height:1.6}
 .onl-pr{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}.onl-pr i{display:block;height:100%;background:linear-gradient(90deg,#2F5EA8,#0F2342);border-radius:8px;transition:width .4s}
 .seg button:disabled{opacity:.5}
 .parcial{color:var(--mut);font-style:italic;min-height:1.5em;margin:8px 2px 0}
+.gar-area{margin-top:6px}.gar-area:empty{display:none}
+.gar-mic{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}.gar-mic select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--linha,#ddd);background:#fff;max-width:100%}
 .aviso{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--warn-soft);font-size:13.5px;margin-top:12px}
 .aviso.info{background:light-dark(rgba(47,94,168,.10),rgba(91,141,239,.14))}
 .aviso svg{width:18px;height:18px;flex:none;margin-top:1px}
@@ -1030,12 +1032,12 @@ function iniciar() {
     // trava de segurança: recarrega no máximo 1 vez a cada 5 minutos (evita a tela ficar recarregando sozinha em loop)
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       let ultima = 0; try { ultima = +sessionStorage.getItem("quorum.recarregouEm") || 0; } catch (_) {}
-      if (jaTinha && !recarregou && !gravando() && !onlinePendente() && Date.now() - ultima > 300000) { recarregou = true; try { sessionStorage.setItem("quorum.recarregouEm", Date.now()); } catch (_) {} location.reload(); }
+      if (jaTinha && !recarregou && !gravando() && !onlinePendente() && !garPendente() && Date.now() - ultima > 300000) { recarregou = true; try { sessionStorage.setItem("quorum.recarregouEm", Date.now()); } catch (_) {} location.reload(); }
     });
   }
   baixador = baixadorLocal;
-  window.addEventListener("beforeunload", (ev) => { if (onlinePendente()) { ev.preventDefault(); ev.returnValue = ""; } });
-  window.__quorumTeste = () => ({ S, ONL, encerrarOnline });   // só para os testes automáticos olharem o estado
+  window.addEventListener("beforeunload", (ev) => { if (onlinePendente() || garPendente()) { ev.preventDefault(); ev.returnValue = ""; } });
+  window.__quorumTeste = () => ({ S, ONL, GAR, FORM, encerrarOnline, garTalvezCortar });   // só para os testes automáticos olharem o estado
   quem = { id: async () => meuPerfil().nome || AJ.ler("nome", "") || S.usuario };
   DIT.obj = ditadoDoNavegador(); if (DIT.obj) ligarDitado(DIT.obj);
   montarIA();
@@ -1062,9 +1064,12 @@ function agendar() { if (agendado) return; agendado = requestAnimationFrame(() =
 
 /* ---------- gravação: liga o microfone à tela ---------- */
 function ligarDitado(d) {
-  d.onPartial(({ text }) => { DIT.parcial = text; const p = $("#parcial"); if (p) p.textContent = text; pintarIlha(); });
+  // com a gravação garantida ligada, o ditado só mostra a prévia ao vivo: o texto de verdade sai do áudio
+  const previa = (parcial) => { const t = (GAR.previa + " " + (parcial || "")).trim(); return t ? "Prévia ao vivo: " + (t.length > 180 ? "…" + t.slice(-180) : t) : ""; };
+  d.onPartial(({ text }) => { DIT.parcial = garTranscreve() ? previa(text) : text; const p = $("#parcial"); if (p) p.textContent = DIT.parcial; pintarIlha(); });
   d.onFinal(({ text }) => {
     if (!FORM) return;
+    if (garTranscreve() && FORM.id === GAR.reuniaoId) { GAR.previa = (GAR.previa + text).slice(-400); DIT.parcial = previa(""); const p = $("#parcial"); if (p) p.textContent = DIT.parcial; return; }
     FORM.transcricao = FORM.transcricao ? FORM.transcricao + text : String(text).replace(/^\s+/, "");
     DIT.parcial = ""; const p = $("#parcial"); if (p) p.textContent = "";
     const caixa = $("#fTransc"); if (caixa) { caixa.value = FORM.transcricao; caixa.scrollTop = caixa.scrollHeight; }
@@ -1084,14 +1089,17 @@ function ligarDitado(d) {
         interrompido: "A gravação parou. O que já foi escrito ficou salvo. Toque em Continuar.",
         upstream_error: "O reconhecimento de voz falhou (internet?). O que já foi escrito ficou salvo. Grave de novo." };
       DIT.motivo = M[reason] ? reason : "";
-      if (M[reason]) toast(M[reason]);
+      if (GAR.ativo && reason !== "stopped") {
+        DIT.motivo = ""; toast("A prévia ao vivo parou, mas o áudio continua sendo gravado. Nada se perde.");
+        setTimeout(() => { if (GAR.ativo && DIT.estado === "idle" && !document.hidden) DIT.obj.start().catch(() => {}); }, 1500);
+      } else if (M[reason]) toast(M[reason]);
     }
     pintarGravador(); pintarIlha();
   });
 }
 function segundosGravados() { return DIT.acumulado + (DIT.inicio ? (Date.now() - DIT.inicio) / 1000 : 0); }
 function tic() { const r = $("#fRelogio"); if (r) r.textContent = tempoTxt(segundosGravados()); const z = $("#fZerar"); if (z && z.hidden && segundosGravados() >= 1 && !(FORM && FORM.modoGrav === "online" && onlinePossivel())) z.hidden = false; const t = $("#ilhaTempo"); if (t) t.textContent = tempoTxt(segundosGravados()); }
-function gravando() { return DIT.estado !== "idle" || gravandoOnline(); }
+function gravando() { return DIT.estado !== "idle" || gravandoOnline() || GAR.ativo; }
 // algo da gravação online ainda não virou texto (não pode recarregar a página)
 function onlinePendente() { return gravandoOnline() || ONL.estado === "gravado" || ONL.estado === "transcrevendo" || ONL.estado === "erro"; }
 // Volta o cronômetro para 00:00 (o texto fica). Gravando: conta de novo a partir de agora.
@@ -1103,9 +1111,10 @@ function zerarTempo() {
 // Gravar/parar: o start precisa sair direto do clique (nada de esperar antes)
 function alternarGravacao() {
   const d = DIT.obj; if (!d) return;
-  if (gravando()) { d.stop().catch(() => {}); return; }
+  if (gravando()) { pararGarantida(); d.stop().catch(() => {}); return; }
   DIT.motivo = "";
   d.start({ language: "pt-BR" }).catch(() => toast("Não deu para abrir o microfone agora. Tente de novo."));
+  iniciarGarantida();   // grava o áudio inteiro junto (sai do mesmo toque)
   if (FORM && !FORM.salvoEm) autoSalvar(true);
 }
 let timerSalvar = 0;
@@ -1115,6 +1124,233 @@ function autoSalvar(agora) {
   timerSalvar = setTimeout(() => salvarReuniao(false).catch(() => {}), agora ? 0 : 4000);
 }
 function contaTexto(t) { const n = palavras(t); return n ? plural(n, "palavra", "palavras") : "vazia"; }
+
+/* ---------- gravação garantida (presencial): o áudio inteiro é gravado e vira texto durante a reunião ---------- */
+// O ditado do navegador perde fala: ele encerra a escuta sozinho a cada pausa e, no Safari, troca uma frase ainda
+// não confirmada pela próxima. Por isso, junto com o ditado, o Quórum grava o microfone do começo ao fim, sem buraco.
+// A cada ~30 s (sempre numa pausa da fala) o trecho vai para o serviço escolhido em Ajustes › Transcrição pelo áudio
+// e o texto entra na transcrição, na ordem. O ditado vira só a prévia ao vivo na tela.
+// Sem serviço escolhido: o ditado escreve como antes e o áudio fica guardado nesta aba para baixar.
+const GAR = {
+  ativo: false, stream: null, ctx: null, no: null, sr: 48000,
+  pedacos: [], amostras: 0, gravadoSeg: 0,       // áudio do trecho em andamento (na taxa do microfone)
+  trechos: [],                                    // { n, ini, fim, som, texto, estado: fila|indo|pronto|erro, marca }
+  proximo: 0, rodando: 0, reuniaoId: "", sessaoNova: true, previa: "", comAudio: false,
+  copia: null, copiaPedacos: [], copiaTipo: "", erro: ""
+};
+const TRECHO_MIN = 20, TRECHO_MAX = 40;   // técnico: tamanho de cada trecho, em segundos (corta na pausa mais funda entre 20 e 40 s)
+function garServico() { const c = cfgTranscricao(); return c.servico === "openai" ? (c.chave ? "openai" : "") : c.servico === "local" ? "local" : ""; }
+function garTranscreve() { return GAR.comAudio && !!garServico(); }   // esta gravação tem o áudio: o ditado é só prévia
+function garPendente() { return GAR.ativo || GAR.trechos.some((t) => t.estado === "fila" || t.estado === "indo" || t.estado === "erro"); }
+
+// Liga junto com o ditado. Precisa sair do mesmo toque no botão (o pedido do microfone já parte daqui).
+function iniciarGarantida() {
+  if (GAR.ativo || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !FORM) return;
+  GAR.ativo = true; GAR.comAudio = false; GAR.erro = ""; GAR.sessaoNova = true; GAR.previa = "";
+  if (GAR.reuniaoId !== FORM.id) { GAR.trechos = []; GAR.proximo = 0; GAR.gravadoSeg = 0; GAR.copiaPedacos = []; }
+  GAR.reuniaoId = FORM.id;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  try { GAR.ctx = new Ctx(); } catch (_) { GAR.ativo = false; return; }
+  // Sala com várias pessoas: o filtro de ruído e o cancelamento de eco do navegador cortam a voz de quem está longe
+  // da mesa. Por isso ficam desligados; o ganho automático fica ligado. O serviço de transcrição lida bem com ruído.
+  const mic = AJ.ler("garMic", ""), pedido = { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 };
+  if (mic) pedido.deviceId = { ideal: mic };
+  navigator.mediaDevices.getUserMedia({ audio: pedido }).then(async (stream) => {
+    if (!GAR.ativo) { stream.getTracks().forEach((t) => t.stop()); return; }
+    garListarMics();
+    GAR.stream = stream; GAR.comAudio = true;
+    try { await GAR.ctx.resume(); } catch (_) {}
+    GAR.sr = GAR.ctx.sampleRate; GAR.pedacos = []; GAR.amostras = 0;
+    const fonte = GAR.ctx.createMediaStreamSource(stream), no = GAR.ctx.createScriptProcessor(4096, 1, 1);
+    no.onaudioprocess = (e) => { if (!GAR.ativo) return; GAR.pedacos.push(new Float32Array(e.inputBuffer.getChannelData(0))); GAR.amostras += e.inputBuffer.length; garTalvezCortar(false); };
+    const mudo = GAR.ctx.createGain(); mudo.gain.value = 0;   // o processador só roda ligado a uma saída; o ganho zero evita eco
+    fonte.connect(no); no.connect(mudo); mudo.connect(GAR.ctx.destination); GAR.no = no;
+    // cópia de segurança do áudio inteiro, comprimida, para baixar se alguma coisa der errado
+    if (window.MediaRecorder) {
+      const tipo = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported(t)) || "";
+      try {
+        const r = new MediaRecorder(stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
+        GAR.copiaTipo = r.mimeType || tipo || "audio/webm";
+        r.ondataavailable = (e) => { if (e.data && e.data.size) GAR.copiaPedacos.push(e.data); };
+        r.start(5000); GAR.copia = r;
+      } catch (_) {}
+    }
+    pintarGar();
+  }).catch(() => {
+    GAR.ativo = false; GAR.erro = "O microfone não liberou a gravação do áudio. O ditado continua, mas pode perder fala.";
+    try { GAR.ctx.close(); } catch (_) {} GAR.ctx = null; pintarGar();
+  });
+  pintarGar();
+}
+// Para: fecha o último trecho, desliga o microfone e termina de transcrever o que estiver na fila.
+function pararGarantida() {
+  if (!GAR.ativo) return;
+  garTalvezCortar(true);
+  GAR.ativo = false;
+  try { if (GAR.copia && GAR.copia.state !== "inactive") GAR.copia.stop(); } catch (_) {}
+  GAR.copia = null;
+  if (GAR.no) { try { GAR.no.disconnect(); } catch (_) {} GAR.no.onaudioprocess = null; GAR.no = null; }
+  if (GAR.stream) GAR.stream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
+  GAR.stream = null; if (GAR.ctx) { try { GAR.ctx.close(); } catch (_) {} GAR.ctx = null; }
+  garRodarFila(); pintarGar();
+}
+// Corta o trecho na pausa mais funda entre TRECHO_MIN e TRECHO_MAX segundos (no fim da gravação, corta tudo).
+function garTalvezCortar(fim) {
+  const sr = GAR.sr, seg = GAR.amostras / sr;
+  if (!GAR.amostras || (!fim && seg < TRECHO_MIN + 5)) return;
+  const tudo = new Float32Array(GAR.amostras); let o = 0; GAR.pedacos.forEach((p) => { tudo.set(p, o); o += p.length; });
+  let corte = tudo.length;
+  if (!fim) {
+    const J = Math.round(sr * 0.03), k0 = Math.floor(TRECHO_MIN * sr / J), k1 = Math.floor(tudo.length / J) - 1;
+    let melhor = -1, menor = Infinity;
+    for (let k = k0; k <= k1; k++) {
+      // volume médio de uma janela de 0,3 s em volta: pausa de verdade, não só um instante baixo entre sílabas
+      let s = 0; const a = Math.max(0, (k - 5) * J), b = Math.min(tudo.length, (k + 5) * J);
+      for (let i = a; i < b; i += 4) s += tudo[i] * tudo[i];
+      if (s < menor) { menor = s; melhor = k; }
+    }
+    if (seg < TRECHO_MAX && melhor > k1 - 10) return;   // a pausa mais funda ainda é agora: espera mais um pouco
+    corte = melhor * J;
+  }
+  const som = tudo.subarray(0, corte), resto = tudo.slice(corte);
+  GAR.pedacos = resto.length ? [resto] : []; GAR.amostras = resto.length;
+  const ini = GAR.gravadoSeg, dur = som.length / sr; GAR.gravadoSeg += dur;
+  if (dur < 0.5) return;
+  const t = { n: GAR.trechos.length, ini, fim: ini + dur, som: null, bruto: new Float32Array(som), sr, texto: "", estado: "fila", sessaoNova: GAR.sessaoNova, marca: "" };
+  GAR.sessaoNova = false;
+  GAR.trechos.push(t); garRodarFila(); pintarGar();
+}
+// Fila: um por vez neste computador; até 2 ao mesmo tempo no OpenAI. O texto entra sempre na ordem.
+async function garRodarFila() {
+  const servico = garServico(); if (!servico) return;
+  const cfg = cfgTranscricao(), max = servico === "openai" ? 2 : 1;
+  while (GAR.rodando < max) {
+    const t = GAR.trechos.find((x) => x.estado === "fila"); if (!t) break;
+    t.estado = "indo"; GAR.rodando++;
+    (async () => {
+      try {
+        if (!t.som) { t.som = nivelar(await para16k(t.bruto, t.sr)); t.bruto = null; }
+        const tx = falaComSom(t.som) ? (servico === "openai" ? await transcreverOpenAI(t.som, cfg, garContexto(t)) : await transcreverLocal(t.som, cfg, (m) => { GAR.erro = m || ""; pintarGar(); })) : "";
+        t.texto = String(tx || "").trim(); if (alucinacao(t.texto)) t.texto = ""; t.estado = "pronto"; t.som = null; GAR.erro = "";
+      } catch (x) { t.estado = "erro"; GAR.erro = (x && x.message) || "O trecho não virou texto."; }
+      GAR.rodando--; garEscrever(); pintarGar(); garRodarFila();
+    })();
+  }
+}
+// Escreve na transcrição, na ordem, tudo o que já ficou pronto. Trecho com erro vira uma marca no texto,
+// que é trocada pelo texto quando a pessoa toca em “Tentar de novo”.
+function garEscrever() {
+  const novos = [];
+  while (GAR.proximo < GAR.trechos.length) {
+    const t = GAR.trechos[GAR.proximo];
+    if (t.estado === "pronto") { if (t.texto) novos.push([t, t.texto]); GAR.proximo++; }
+    else if (t.estado === "erro") { t.marca = `[trecho de ${tempoTxt(t.ini)} a ${tempoTxt(t.fim)} ainda sem texto]`; novos.push([t, t.marca]); GAR.proximo++; }
+    else break;
+  }
+  if (!novos.length) return;
+  let add = "";
+  novos.forEach(([t, s]) => { add += (t.sessaoNova ? "\n\n" : " ") + s; });
+  garJuntar(GAR.reuniaoId, add);
+}
+function garJuntar(id, add, troca) {
+  const aplicar = (txt) => troca ? txt.replace(troca[0], troca[1]) : (txt ? txt.replace(/\s+$/, "") + add : add.replace(/^\s+/, ""));
+  if (FORM && FORM.id === id) {
+    FORM.transcricao = aplicar(FORM.transcricao || "");
+    const caixa = $("#fTransc"); if (caixa) { const fim = caixa.scrollTop + caixa.clientHeight >= caixa.scrollHeight - 40; caixa.value = FORM.transcricao; if (fim) caixa.scrollTop = caixa.scrollHeight; }
+    const c = $("#fConta"); if (c) c.textContent = contaTexto(FORM.transcricao);
+    autoSalvar(); pintarIlha(); return;
+  }
+  // a pessoa saiu da tela da reunião: grava direto na reunião certa
+  (async () => {
+    const r = reuniao(id), texto = aplicar((await lerTranscricao(id)) || "");
+    await salvarTranscricao(id, texto);
+    if (r) { const d = Object.assign({}, r, { palavras: palavras(texto), atualizadoEm: new Date().toISOString() }); delete d.id; await gravar("reunioes", id, d); }
+  })().catch(() => {});
+}
+// “Tentar de novo”: manda de novo os trechos que falharam e troca a marca pelo texto.
+async function garTentarDeNovo() {
+  const servico = garServico(), cfg = cfgTranscricao();
+  if (!servico) { toast("Falta escolher o serviço em Ajustes › Transcrição pelo áudio."); return; }
+  const falhos = GAR.trechos.filter((t) => t.estado === "erro");
+  for (const t of falhos) {
+    t.estado = "indo"; pintarGar();
+    try {
+      if (!t.som) { t.som = nivelar(await para16k(t.bruto, t.sr)); t.bruto = null; }
+      t.texto = String((servico === "openai" ? await transcreverOpenAI(t.som, cfg, garContexto(t)) : await transcreverLocal(t.som, cfg, () => {})) || "").trim();
+      if (alucinacao(t.texto)) t.texto = "";
+      t.estado = "pronto"; t.som = null; GAR.erro = "";
+      garJuntar(GAR.reuniaoId, "", [t.marca, t.texto]);
+    } catch (x) { t.estado = "erro"; GAR.erro = (x && x.message) || "O trecho não virou texto."; }
+  }
+  pintarGar();
+}
+// 16 mil amostras por segundo, um canal: o formato que os modelos de transcrição usam
+async function para16k(bruto, sr) {
+  if (sr === 16000) return bruto;
+  const n = Math.ceil(bruto.length * 16000 / sr), off = new OfflineAudioContext(1, n, 16000);
+  const b = off.createBuffer(1, bruto.length, sr); b.copyToChannel ? b.copyToChannel(bruto, 0) : b.getChannelData(0).set(bruto);
+  const s = off.createBufferSource(); s.buffer = b; s.connect(off.destination); s.start();
+  return (await off.startRendering()).getChannelData(0);
+}
+// Nivela o volume do trecho: quem fala baixo ou longe do microfone chega mais alto ao serviço.
+// Mede o volume só das partes com fala, leva a um nível de conversa e nunca passa do máximo (sem estourar).
+function nivelar(som) {
+  const J = 480, vols = [];
+  for (let k = 0; k + J <= som.length; k += J) { let s = 0; for (let i = k; i < k + J; i += 2) s += som[i] * som[i]; vols.push(Math.sqrt(s / (J / 2))); }
+  if (!vols.length) return som;
+  const ord = vols.slice().sort((a, b) => a - b), fala = ord.slice(Math.floor(ord.length * 0.5)), medio = fala.reduce((a, b) => a + b, 0) / fala.length;
+  let pico = 0; for (let i = 0; i < som.length; i++) { const a = Math.abs(som[i]); if (a > pico) pico = a; }
+  if (!medio || !pico) return som;
+  const ganho = Math.min(8, 0.08 / medio, 0.95 / pico);
+  if (ganho <= 1.05) return som;
+  const out = new Float32Array(som.length); for (let i = 0; i < som.length; i++) out[i] = som[i] * ganho;
+  return out;
+}
+// Contexto para o serviço: nomes dos participantes e o final do trecho anterior (ajuda com nomes e emendas)
+function garContexto(t) {
+  const ant = GAR.trechos.slice(0, t.n).reverse().find((x) => x.texto), F = FORM && FORM.id === GAR.reuniaoId ? FORM : reuniao(GAR.reuniaoId);
+  const nomes = ((F && F.participantes) || []).map((p) => String(p.nome || "").trim()).filter(Boolean).join(", ");
+  const e = F && F.empresaId ? (empresa(F.empresaId) || {}).nome : "";
+  const cab = [e ? "Reunião com " + e + "." : "", nomes ? "Participantes: " + nomes + "." : ""].filter(Boolean).join(" ");
+  return { prompt: (cab + " " + (ant ? ant.texto.slice(-300) : "")).trim().slice(-600) };
+}
+// Lista os microfones do aparelho (os nomes só aparecem depois que o microfone foi liberado uma vez)
+let GAR_MICS = [];
+async function garListarMics() {
+  try { GAR_MICS = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput" && d.deviceId && d.deviceId !== "default" && d.deviceId !== "communications"); } catch (_) { GAR_MICS = []; }
+  pintarGar();
+}
+// trecho só de silêncio não vai para o serviço (o modelo inventa frase quando só há ruído)
+function falaComSom(som) { return trechosDeFala(som).length > 0; }
+function baixarAudioPresencial() {
+  if (!GAR.copiaPedacos.length) { toast("Ainda não há áudio guardado nesta aba."); return; }
+  const nome = ((FORM && FORM.titulo) || "reuniao").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w-]+/g, "_").slice(0, 40);
+  baixador.save({ filename: `${nome}_audio.${GAR.copiaTipo.includes("mp4") ? "m4a" : "webm"}`, data: new Blob(GAR.copiaPedacos, { type: GAR.copiaTipo }) });
+}
+// Linha de situação embaixo da transcrição
+function htmlGar() {
+  if (!FORM || (FORM.modoGrav === "online" && onlinePossivel())) return "";
+  const meu = GAR.reuniaoId === FORM.id, serv = garServico();
+  const fila = meu ? GAR.trechos.filter((t) => t.estado === "fila" || t.estado === "indo").length : 0, erros = meu ? GAR.trechos.filter((t) => t.estado === "erro").length : 0;
+  const prontos = meu ? GAR.trechos.filter((t) => t.estado === "pronto").length : 0, temAudio = meu && GAR.copiaPedacos.length;
+  const bt = (acao, rot, cls) => `<button type="button" class="bt peq ${cls || ""}" data-acao="${acao}">${rot}</button>`;
+  let txt;
+  if (!serv) txt = `${GAR.ativo && meu ? "<b>Áudio sendo guardado nesta aba</b> como cópia de segurança. " : ""}O texto vem do ditado do navegador, que pode perder fala. Para o texto sair do áudio inteiro, sem perder nada, os sócios escolhem o serviço em <a href="#ajustes">Ajustes › Transcrição pelo áudio</a>.`;
+  else if (GAR.ativo && meu) txt = `<b>Gravando o áudio inteiro.</b> A cada 30 segundos, mais ou menos, o trecho vira texto e entra na transcrição. ${prontos ? plural(prontos, "trecho pronto", "trechos prontos") : "O primeiro trecho sai em cerca de 30 segundos"}${fila ? " · " + plural(fila, "na fila", "na fila") : ""}.`;
+  else if (fila) txt = `<span class="spin mini"></span> Terminando de passar o áudio para texto · ${plural(fila, "trecho", "trechos")} na fila. Não feche esta aba.`;
+  else if (prontos || erros) txt = `Transcrição feita a partir do áudio${serv === "openai" ? " (OpenAI)" : " (neste computador)"}: ${plural(prontos, "trecho", "trechos")}.`;
+  else txt = `Ao gravar, o Quórum grava o áudio inteiro e o texto sai dele${serv === "openai" ? " (OpenAI)" : " (neste computador)"}, sem perder fala. O que aparece em cinza embaixo é só a prévia ao vivo. Para pegar a voz de todos: deixe o aparelho no meio da mesa, aberto e sem nada na frente do microfone.`;
+  const err = (erros || GAR.erro) && meu ? `<div class="aviso" style="margin:8px 0 0">${ICO.alerta}<div>${erros ? `<b>${plural(erros, "trecho ficou", "trechos ficaram")} sem texto</b> (está marcado no texto). ` : ""}${esc(GAR.erro)}</div></div>` : "";
+  const bts = (erros && meu ? bt("garTentar", "Tentar de novo", "prim") : "") + (temAudio && !GAR.ativo ? bt("baixarAudioPresencial", ICO.baixar + "Baixar o áudio") : "");
+  const escolhido = AJ.ler("garMic", ""), micSel = GAR_MICS.length > 1 && !GAR.ativo ? `<label class="meta gar-mic">Microfone da gravação: <select id="garMic">${[["", "o padrão do aparelho"]].concat(GAR_MICS.map((d, i) => [d.deviceId, d.label || "Microfone " + (i + 1)])).map(([v, r]) => `<option value="${esc(v)}" ${v === escolhido ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></label>` : "";
+  return `<p class="meta">${txt}</p>${err}${bts ? `<p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${bts}</p>` : ""}${micSel}`;
+}
+function pintarGar() { const a = $("#garArea"); if (a) a.innerHTML = htmlGar(); }
+document.addEventListener("change", (ev) => { if (ev.target && ev.target.id === "garMic") { AJ.gravar("garMic", ev.target.value); toast("Microfone escolhido. Vale para as próximas gravações neste aparelho."); } });
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener("devicechange", () => garListarMics());
+setTimeout(() => { if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) garListarMics(); }, 1500);
+// a tela voltou e o áudio ainda grava: religa a prévia ao vivo (se o navegador deixar sem toque)
+document.addEventListener("visibilitychange", () => { if (!document.hidden && GAR.ativo) setTimeout(() => { if (GAR.ativo && DIT.obj && DIT.estado === "idle") DIT.obj.start().catch(() => {}); }, 800); });
 
 /* ---------- reunião online: grava o som da aba da reunião e o seu microfone ---------- */
 // Só no Chrome ou Edge de computador (Mac: a reunião precisa estar numa aba do Chrome; Windows: qualquer janela).
@@ -1245,8 +1481,8 @@ async function encerrarOnline() {
 async function transcreverOnline() {
   const cfg = cfgTranscricao();
   if (!ONL.partes.length) return;
-  if (!cfg.servico) { ONL.estado = "gravado"; ONL.erro = "Falta escolher o serviço de transcrição em Ajustes › Reunião online. Os áudios estão guardados nesta aba: escolha e toque em Transcrever."; pintarOnline(); return; }
-  if (cfg.servico === "openai" && !cfg.chave) { ONL.estado = "gravado"; ONL.erro = "Falta a chave do serviço de transcrição em Ajustes › Reunião online. Os áudios estão guardados nesta aba."; pintarOnline(); return; }
+  if (!cfg.servico) { ONL.estado = "gravado"; ONL.erro = "Falta escolher o serviço de transcrição em Ajustes › Transcrição pelo áudio. Os áudios estão guardados nesta aba: escolha e toque em Transcrever."; pintarOnline(); return; }
+  if (cfg.servico === "openai" && !cfg.chave) { ONL.estado = "gravado"; ONL.erro = "Falta a chave do serviço de transcrição em Ajustes › Transcrição pelo áudio. Os áudios estão guardados nesta aba."; pintarOnline(); return; }
   ONL.estado = "transcrevendo"; ONL.erro = ""; ONL.pct = 0; ONL.progresso = "Separando as falas…"; pintarOnline(); pintarIlha();
   try {
     // a) turnos de fala de cada parte, com o áudio já cortado
@@ -1329,19 +1565,22 @@ function wav16k(som) {
   for (let i = 0; i < som.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, som[i])) * 0x7fff, true);
   return new Blob([b], { type: "audio/wav" });
 }
-async function transcreverOpenAI(som, cfg) {
+async function transcreverOpenAI(som, cfg, extra) {
+  let simples = false;   // vira true se o modelo recusar o idioma ou o contexto: manda só o áudio
   for (let tentativa = 0; ; tentativa++) {
     const fd = new FormData();
     fd.append("file", wav16k(som), "trecho.wav"); fd.append("model", cfg.modeloOpenAI || TRANSC_PADRAO.modeloOpenAI); fd.append("response_format", "json");
+    if (!simples) { fd.append("language", "pt"); if (extra && extra.prompt) fd.append("prompt", extra.prompt); }
     let r;
     try { r = await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: "Bearer " + cfg.chave }, body: fd }); }
     catch (_) { if (tentativa < 2) { await esperar(4000); continue; } throw new Error("Sem internet para falar com o serviço de transcrição. Os áudios continuam guardados nesta aba: toque em Transcrever de novo."); }
     if (r.ok) { const j = await r.json(); return j.text || ""; }
     const j = await r.json().catch(() => ({})), m = String((j.error && j.error.message) || "");
+    if (r.status === 400 && !simples && /prompt|language|param/i.test(m)) { simples = true; continue; }
     if ((r.status === 429 && !/quota|billing|credit/i.test(m)) || r.status >= 500) { if (tentativa < 3) { await esperar([4000, 12000, 30000][tentativa]); continue; } }
-    throw new Error(r.status === 401 ? "A chave do serviço de transcrição não foi aceita. Confira em Ajustes › Reunião online."
+    throw new Error(r.status === 401 ? "A chave do serviço de transcrição não foi aceita. Confira em Ajustes › Transcrição pelo áudio."
       : r.status === 429 ? (/quota|billing|credit/i.test(m) ? "Acabou o crédito do serviço de transcrição." : "O serviço de transcrição pediu para esperar. Tente de novo em alguns minutos.")
-      : r.status === 404 || /model/i.test(m) ? `O serviço não reconheceu o modelo “${cfg.modeloOpenAI}”. Confira em Ajustes › Reunião online.`
+      : r.status === 404 || /model/i.test(m) ? `O serviço não reconheceu o modelo “${cfg.modeloOpenAI}”. Confira em Ajustes › Transcrição pelo áudio.`
       : `O serviço de transcrição respondeu com erro (${r.status}). ${m}`);
   }
 }
@@ -1519,8 +1758,8 @@ function pintarOnline() {
 function htmlAreaOnline() {
   const e = ONL.estado, cfg = cfgTranscricao(), outra = FORM && ONL.reuniaoId && FORM.id !== ONL.reuniaoId && e !== "idle";
   if (outra) { const r = reuniao(ONL.reuniaoId); return `<div class="aviso info" style="margin:0">${ICO.info}<div>Há uma gravação online da reunião <b>${esc((r && r.titulo) || "anterior")}</b> em andamento. <a href="#editar-${esc(ONL.reuniaoId)}">Abrir</a></div></div>`; }
-  const servico = !cfg.servico ? `<b>Falta escolher o serviço de transcrição</b> em <a href="#ajustes">Ajustes › Reunião online</a> (decisão dos sócios). Dá para gravar antes e transcrever depois, sem fechar esta aba.`
-    : cfg.servico === "openai" ? (cfg.chave ? "Transcrição: serviço OpenAI (pago por minuto de áudio)." : `<b>Falta a chave do serviço de transcrição</b> em <a href="#ajustes">Ajustes › Reunião online</a>.`)
+  const servico = !cfg.servico ? `<b>Falta escolher o serviço de transcrição</b> em <a href="#ajustes">Ajustes › Transcrição pelo áudio</a> (decisão dos sócios). Dá para gravar antes e transcrever depois, sem fechar esta aba.`
+    : cfg.servico === "openai" ? (cfg.chave ? "Transcrição: serviço OpenAI (pago por minuto de áudio)." : `<b>Falta a chave do serviço de transcrição</b> em <a href="#ajustes">Ajustes › Transcrição pelo áudio</a>.`)
     : "Transcrição: neste computador (sem custo, mais demorada; na primeira vez baixa o modelo).";
   const passos = `<ol class="onl-passos"><li>Abra a reunião (Meet, Teams, Zoom) numa <b>aba do Chrome</b>. No Windows também pode ser o aplicativo, escolhendo “Tela inteira”.</li><li>Toque no botão vermelho, escolha a aba da reunião e ligue <b>“Compartilhar áudio da guia”</b>.</li><li>Use fone de ouvido: assim o seu microfone não grava a voz do cliente de novo.</li><li>Não feche esta aba do Quórum enquanto grava e transcreve.</li></ol>`;
   const bt = (acao, rot, cls) => `<button type="button" class="bt peq ${cls || ""}" data-acao="${acao}">${rot}</button>`;
@@ -1575,7 +1814,7 @@ $("#ilha").addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-ilha]"), el = $("#ilha");
   if (!b) { if (gravando()) { el.classList.toggle("aberta"); pintarIlha(); } return; }
   const a = b.dataset.ilha;
-  if (a === "parar") { if (gravandoOnline()) encerrarOnline(); else if (DIT.obj) DIT.obj.stop().catch(() => {}); }
+  if (a === "parar") { if (gravandoOnline()) encerrarOnline(); else { pararGarantida(); if (DIT.obj) DIT.obj.stop().catch(() => {}); } }
   else if (a === "continuar") { if (ONL.estado === "pausado") pausarOnline(); else alternarGravacao(); }
   else if (a === "voltar") location.hash = FORM && FORM.id ? "editar-" + FORM.id : "nova";
   else if (a === "ver") { pronto = null; location.hash = "r-" + b.dataset.id; }
@@ -1797,6 +2036,7 @@ function telaForm(R) {
           <label class="bt peq">${ICO.subir}Subir arquivo<input type="file" id="fArquivo" accept=".txt,.vtt,.srt,.md,text/plain,text/vtt" hidden></label></div>
         <textarea id="fTransc" rows="12" placeholder="Aperte o botão vermelho e fale. Ou cole aqui o texto da reunião.">${esc(t)}</textarea>
         <p class="parcial" id="parcial" aria-live="polite">${esc(DIT.parcial)}</p>
+        ${online ? "" : `<div id="garArea" class="gar-area">${htmlGar()}</div>`}
       </div></section>`;
   const acoes = `<div class="vidro cartao" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <span class="meta" id="fSalvo">${F.salvoEm ? "Salvo" : "Ainda não salvo"}${S.modo === "local" ? " · neste aparelho" : " · na nuvem da equipe"}</span>
@@ -1815,7 +2055,8 @@ function pintarGravador() {
   const z = $("#fZerar"); if (z) z.hidden = segundosGravados() < 1;
   const temTexto = FORM && FORM.transcricao;
   $("#recRot").textContent = DIT.obj === undefined ? "Ligando o microfone…" : DIT.obj === null ? "Este navegador não grava" : st === "starting" ? "Abrindo o microfone…" : st === "listening" ? "Gravando" : st === "finishing" ? "Terminando…" : temTexto ? "Continuar gravando" : "Gravar";
-  $("#recAjuda").textContent = DIT.obj === null ? "Abra no Chrome ou no Safari. Ou cole a transcrição abaixo." : gr ? "Fale normalmente e deixe a tela ligada. Toque no quadrado para parar." : temTexto ? "Grava em seguida do texto que já existe." : "Toque no botão vermelho. Grava sem limite de tempo; precisa de internet.";
+  $("#recAjuda").textContent = DIT.obj === null ? "Abra no Chrome ou no Safari. Ou cole a transcrição abaixo." : gr ? (garTranscreve() ? "Gravando o áudio inteiro. O texto sai dele a cada 30 segundos, mais ou menos." : "Fale normalmente e deixe a tela ligada. Toque no quadrado para parar.") : temTexto ? "Grava em seguida do texto que já existe." : "Toque no botão vermelho. Grava sem limite de tempo; precisa de internet.";
+  pintarGar();
 }
 
 function pintarGravadorOnline(rec) {
@@ -3008,7 +3249,7 @@ function telaAjustes() {
   </div></div>
   <section class="vidro cartao sobre"><h2>Sobre o Quórum</h2>
     <p><b>O que faz:</b> grava a reunião, transcreve na hora e entrega a conversa a seis analistas e a uma Síntese, que montam a inteligência e o relatório da Real Forte.</p>
-    <p><b>Do que precisa:</b> Chrome (Android ou computador) ou Safari (iPhone), microfone liberado e internet para transcrever e analisar. Reunião online: Chrome ou Edge do computador e o serviço escolhido em Ajustes › Reunião online.</p>
+    <p><b>Do que precisa:</b> Chrome (Android ou computador) ou Safari (iPhone), microfone liberado e internet para transcrever e analisar. Reunião online: Chrome ou Edge do computador e o serviço escolhido em Ajustes › Transcrição pelo áudio.</p>
     <p><b>O que devolve:</b> resumo executivo, linha do tempo, diagnóstico, decisões, plano de ação, riscos, números citados e o relatório em arquivo ou PDF.</p>
     <p><b>Regra dos analistas:</b> todo achado traz o trecho da conversa que o prova. Sem trecho na conversa, o item sai.</p>
     <p><b>Se der erro:</b> a transcrição fica salva; grave de novo, cole o texto ou toque em Analisar de novo.</p></section>`;
@@ -3017,7 +3258,7 @@ function telaAjustes() {
 // Reunião online: qual serviço transcreve os áudios e como cada lado aparece na conversa
 function telaAjustesOnline(naNuvem, mascara) {
   const c = cfgTranscricao(), local = AJ.ler("transcricao", {});
-  return `<section class="vidro cartao" id="ajOnline"><div class="cartao-cab"><div><h2>Reunião online</h2><p>Gravar Meet, Teams ou Zoom pelo Chrome ou Edge do computador. Os dois áudios (o seu e o da reunião) precisam de um serviço para virar texto.</p></div></div>
+  return `<section class="vidro cartao" id="ajOnline"><div class="cartao-cab"><div><h2>Transcrição pelo áudio</h2><p>Serviço que passa o áudio gravado para texto, sem perder fala. Vale para a reunião presencial (em qualquer navegador) e para a reunião online (Chrome ou Edge do computador). Sem serviço escolhido, a presencial usa só o ditado do navegador, que pode perder trechos.</p></div></div>
     <div class="campos">
       <label class="campo largo">Serviço de transcrição <small>(decisão dos sócios)</small><select id="ajTServ">
         <option value="" ${!c.servico ? "selected" : ""}>Ainda não escolhido</option>
@@ -3111,6 +3352,8 @@ document.addEventListener("click", async (ev) => {
     if (!FORM) return;
     if (!FORM.empresaId) { toast("Escolha a empresa antes de salvar."); $("#fEmpresa") && $("#fEmpresa").focus(); return; }
     if (gravando()) { toast("Pare a gravação antes de salvar."); return; }
+    const faltam = GAR.reuniaoId === FORM.id ? GAR.trechos.filter((t) => t.estado === "fila" || t.estado === "indo").length : 0;
+    if (acao === "salvarAnalisar" && faltam) { toast(`Espere: ${plural(faltam, "trecho", "trechos")} do áudio ainda virando texto.`); return; }
     try { a.disabled = true; await salvarReuniao(acao === "salvar"); const rid = FORM.id; FORM = null;
       if (acao === "salvarAnalisar") { location.hash = "r-" + rid; setTimeout(() => analisar(rid), 50); } else location.hash = "r-" + rid; }
     catch (x) { a.disabled = false; toast("Não deu para salvar: " + ((x && x.message) || "tente de novo.")); }
@@ -3145,14 +3388,16 @@ document.addEventListener("click", async (ev) => {
   else if (acao === "encerrarOnline") encerrarOnline();
   else if (acao === "transcreverOnline") transcreverOnline();
   else if (acao === "baixarAudios") baixarAudios();
+  else if (acao === "garTentar") garTentarDeNovo();
+  else if (acao === "baixarAudioPresencial") baixarAudioPresencial();
   else if (acao === "transcEquipe" || acao === "transcAparelho") {
     const v = { servico: $("#ajTServ").value, chave: $("#ajTChave").value.trim(), modeloOpenAI: $("#ajTModO").value.trim() || TRANSC_PADRAO.modeloOpenAI, identificar: $("#ajTId").value, modeloLocal: $("#ajTMod").value, nomeMic: $("#ajTMic").value.trim() || TRANSC_PADRAO.nomeMic, nomeAba: $("#ajTAba").value.trim() || TRANSC_PADRAO.nomeAba };
     if (!v.chave) delete v.chave;   // campo em branco: mantém a chave que já estava salva
     if (acao === "transcAparelho") AJ.gravar("transcricao", Object.assign({}, AJ.ler("transcricao", {}), v));
     else { try { await db.doc("config/transcricao").set(Object.assign({}, TRANSC_EQUIPE, v, { por: S.usuario, em: new Date().toISOString() })); TRANSC_EQUIPE = Object.assign({}, TRANSC_EQUIPE, v); } catch (_) { toast("Não deu para salvar na nuvem."); return; } }
-    render(); toast("Reunião online: ajustes salvos.");
+    render(); toast("Transcrição pelo áudio: ajustes salvos.");
   }
-  else if (acao === "tirarTransc") { AJ.gravar("transcricao", {}); render(); toast("Ajustes da reunião online tirados deste aparelho."); }
+  else if (acao === "tirarTransc") { AJ.gravar("transcricao", {}); render(); toast("Ajustes da transcrição pelo áudio tirados deste aparelho."); }
   else if (acao === "salvarPerfil") salvarPerfil();
   else if (acao === "tirarFoto") { FOTO_NOVA = ""; render(); }
   else if (acao === "lerDoc") analisarDocumento(id);
